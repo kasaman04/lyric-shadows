@@ -5205,623 +5205,488 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "two independent local speech recognizers + sampled burned-in caption review + editorial English/Japanese review; not full human listening"
   },
   {
-    "id": "real-date-01",
+    "id": "real-date-05",
     "category": "date",
     "work": "リアル英会話",
     "displayWork": "デート · First Dates",
-    "title": "食べ物の好みから地元の話へ",
-    "description": "食事の好みを聞き、お互いの育った街の話へ。",
-    "duration": 29.17,
-    "source": "https://www.youtube.com/watch?v=8iAKSiVMsHk",
-    "sourceStart": 62.49,
-    "sourceEnd": 91.66,
+    "title": "趣味を聞いたら、田舎暮らしの話に",
+    "description": "苦手な料理の話から、二人の好みを少しずつ知る。",
+    "duration": 26.3,
+    "source": "https://www.youtube.com/watch?v=1EFaUUGxh9I",
+    "sourceStart": 206.3,
+    "sourceEnd": 232.6,
     "creator": "First Dates",
-    "sourceVideoId": "8iAKSiVMsHk",
+    "sourceVideoId": "1EFaUUGxh9I",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-date-01.mp4",
-    "poster": "/real-shorts/posters/real-date-01.jpg",
+    "video": "/real-shorts/media/real-date-05.mp4",
+    "poster": "/real-shorts/posters/real-date-05.jpg",
     "captions": [
       {
-        "id": "real-date-01-cue-001",
-        "start": 0.21,
-        "end": 1.65,
-        "speechText": "Are you a meat eater?",
+        "id": "real-date-05-cue-001",
+        "start": 0.38,
+        "end": 3.75,
+        "speechText": "So, have you, um, any hobbies?",
         "language": "en",
-        "en": "Are you a meat eater?",
-        "ja": "お肉は食べる？"
+        "en": "So, have you, um, any hobbies?",
+        "ja": "それで、えっと、何か趣味はある？"
       },
       {
-        "id": "real-date-01-cue-002",
-        "start": 2.17,
-        "end": 3.25,
-        "speechText": "Are you a veggie?",
+        "id": "real-date-05-cue-002",
+        "start": 4.16,
+        "end": 6.23,
+        "speechText": "Do you know what? I don't know. No idea.",
         "language": "en",
-        "en": "Are you a veggie?",
-        "ja": "それともベジタリアン？"
+        "en": "Do you know what? I don't know. No idea.",
+        "ja": "そうだな、分かんない。思いつかない。"
       },
       {
-        "id": "real-date-01-cue-003",
-        "start": 3.75,
-        "end": 4.42,
-        "speechText": "I'm a veggie.",
+        "id": "real-date-05-cue-003",
+        "start": 6.5,
+        "end": 9.17,
+        "speechText": "I can't say cooking, because I'm so crap.",
         "language": "en",
-        "en": "I'm a veggie.",
-        "ja": "ベジタリアンだよ。"
+        "en": "I can't say cooking, because I'm so crap.",
+        "ja": "料理とは言えないな。私、すごく下手だから。"
       },
       {
-        "id": "real-date-01-cue-004",
-        "start": 4.78,
-        "end": 6.16,
-        "speechText": "Are you a picky eater?",
+        "id": "real-date-05-cue-004",
+        "start": 9.74,
+        "end": 11.45,
+        "speechText": "If I was to do anything for myself,",
         "language": "en",
-        "en": "Are you a picky eater?",
-        "ja": "好き嫌いは多い方？"
+        "en": "If I was to do anything for myself,",
+        "ja": "自分で何か作るとしたら、"
       },
       {
-        "id": "real-date-01-cue-005",
-        "start": 6.49,
-        "end": 8.04,
-        "speechText": "I wouldn't say picky.",
+        "id": "real-date-05-cue-005",
+        "start": 11.45,
+        "end": 13.89,
+        "speechText": "It would probably just be a fish cake.",
         "language": "en",
-        "en": "I wouldn't say picky.",
-        "ja": "好き嫌いが多いってほどじゃないかな。"
+        "en": "It would probably just be a fish cake.",
+        "ja": "フィッシュケーキくらいかな。"
       },
       {
-        "id": "real-date-01-cue-006",
-        "start": 8.69,
-        "end": 13.28,
-        "speechText": "I'd say I'm more kind of, like, not eating meat.",
+        "id": "real-date-05-cue-006",
+        "start": 14.14,
+        "end": 15.69,
+        "speechText": "Yeah, I've got fish cakes for tomorrow night, actually.",
         "language": "en",
-        "en": "I'd say I'm more kind of, like, not eating meat.",
-        "ja": "どっちかというと、お肉を食べないだけかな。"
+        "en": "Yeah, I've got fish cakes for tomorrow night, actually.",
+        "ja": "実は明日の夕飯用にフィッシュケーキがあるよ。"
       },
       {
-        "id": "real-date-01-cue-007",
-        "start": 13.75,
-        "end": 16.76,
-        "speechText": "Unless that's kind of picky in and of itself.",
+        "id": "real-date-05-cue-007",
+        "start": 15.76,
+        "end": 16.57,
+        "speechText": "Oh, have you?",
         "language": "en",
-        "en": "Unless that's kind of picky in and of itself.",
-        "ja": "それ自体が好き嫌いって言われたら、そうかもだけど。"
+        "en": "Oh, have you?",
+        "ja": "あ、そうなの？"
       },
       {
-        "id": "real-date-01-cue-008",
-        "start": 17.31,
-        "end": 19.28,
-        "speechText": "We never had that conversation. Where are you from?",
+        "id": "real-date-05-cue-008",
+        "start": 18.14,
+        "end": 19.23,
+        "speechText": "But yeah, what about you?",
         "language": "en",
-        "en": "We never had that conversation. Where are you from?",
-        "ja": "そういえば、まだ聞いてなかったね。どこ出身？"
+        "en": "But yeah, what about you?",
+        "ja": "で、あなたは？"
       },
       {
-        "id": "real-date-01-cue-009",
-        "start": 19.73,
-        "end": 21.37,
-        "speechText": "Originally, Wolverhampton.",
+        "id": "real-date-05-cue-009",
+        "start": 19.24,
+        "end": 20.61,
+        "speechText": "Hobbies? I love the countryside,",
         "language": "en",
-        "en": "Originally, Wolverhampton.",
-        "ja": "もともとはウルヴァーハンプトン。"
+        "en": "Hobbies? I love the countryside,",
+        "ja": "趣味？ 田舎が好きなんだ。"
       },
       {
-        "id": "real-date-01-cue-010",
-        "start": 21.39,
-        "end": 21.63,
-        "speechText": "Okay.",
+        "id": "real-date-05-cue-010",
+        "start": 21.13,
+        "end": 22.8,
+        "speechText": "And I love people who love the countryside too.",
         "language": "en",
-        "en": "Okay.",
-        "ja": "そうなんだ。"
+        "en": "And I love people who love the countryside too.",
+        "ja": "田舎が好きな人も好き。"
       },
       {
-        "id": "real-date-01-cue-011",
-        "start": 21.87,
-        "end": 23.7,
-        "speechText": "And I'm now living in Portsmouth.",
+        "id": "real-date-05-cue-011",
+        "start": 22.96,
+        "end": 25.95,
+        "speechText": "I'm definitely a country girl at heart. Definitely.",
         "language": "en",
-        "en": "And I'm now living in Portsmouth.",
-        "ja": "今はポーツマスに住んでるよ。"
-      },
-      {
-        "id": "real-date-01-cue-012",
-        "start": 24.48,
-        "end": 25.65,
-        "speechText": "I grew up in South East London.",
-        "language": "en",
-        "en": "I grew up in South East London.",
-        "ja": "私はロンドンの南東部で育ったの。"
-      },
-      {
-        "id": "real-date-01-cue-013",
-        "start": 25.69,
-        "end": 28.94,
-        "speechText": "In a mythical place called Catford, which no one's ever heard of, apparently.",
-        "language": "en",
-        "en": "In a mythical place called Catford, which no one's ever heard of, apparently.",
-        "ja": "キャットフォードっていう幻の街。誰も聞いたことがないみたい。"
+        "en": "I'm definitely a country girl at heart. Definitely.",
+        "ja": "やっぱり田舎が性に合うんだ。本当に。"
       }
     ],
-    "subtitleVerification": "local acoustic recognition and editorial English/Japanese review"
+    "subtitleVerification": "English captions cross-checked against source captions and local word-level recognition; Japanese translation reviewed; no full human listening audit"
   },
   {
-    "id": "real-date-02",
+    "id": "real-date-06",
     "category": "date",
     "work": "リアル英会話",
     "displayWork": "デート · First Dates Ireland",
-    "title": "はじめまして。何を飲む？",
-    "description": "出会いの挨拶と、レストランで飲み物を選ぶ会話。",
-    "duration": 15.8,
-    "source": "https://www.youtube.com/watch?v=h3qY0cbOGlE",
-    "sourceStart": 100.96,
-    "sourceEnd": 116.76,
+    "title": "行き先を聞いたら、思い出の場所だった",
+    "description": "翌日の旅行の予定から、同じ国で過ごした夏の話へ。",
+    "duration": 25.47,
+    "source": "https://www.youtube.com/watch?v=h1J5vIVn57o",
+    "sourceStart": 146.55,
+    "sourceEnd": 172.02,
     "creator": "First Dates Ireland",
-    "sourceVideoId": "h3qY0cbOGlE",
+    "sourceVideoId": "h1J5vIVn57o",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-date-02.mp4",
-    "poster": "/real-shorts/posters/real-date-02.jpg",
+    "video": "/real-shorts/media/real-date-06.mp4",
+    "poster": "/real-shorts/posters/real-date-06.jpg",
     "captions": [
       {
-        "id": "real-date-02-cue-001",
-        "start": 0.49,
-        "end": 1.05,
-        "speechText": "Hello.",
+        "id": "real-date-06-cue-001",
+        "start": 0.07,
+        "end": 3.85,
+        "speechText": "Yeah, I'm actually, like, so I'm flying out tomorrow from Dublin Airport.",
         "language": "en",
-        "en": "Hello.",
-        "ja": "こんにちは。"
+        "en": "Yeah, I'm actually, like, so I'm flying out tomorrow from Dublin Airport.",
+        "ja": "うん、実は明日、ダブリン空港から飛ぶんだ。"
       },
       {
-        "id": "real-date-02-cue-002",
-        "start": 1.43,
-        "end": 3.39,
-        "speechText": "How are you?",
+        "id": "real-date-06-cue-002",
+        "start": 4.01,
+        "end": 4.93,
+        "speechText": "Oh, what? Where?",
         "language": "en",
-        "en": "How are you?",
-        "ja": "お元気ですか？"
+        "en": "Oh, what? Where?",
+        "ja": "えっ、どこへ？"
       },
       {
-        "id": "real-date-02-cue-003",
-        "start": 3.76,
-        "end": 4.86,
-        "speechText": "Pleased to meet you.",
+        "id": "real-date-06-cue-003",
+        "start": 5.33,
+        "end": 6.33,
+        "speechText": "Greece and Turkey.",
         "language": "en",
-        "en": "Pleased to meet you.",
-        "ja": "はじめまして。"
+        "en": "Greece and Turkey.",
+        "ja": "ギリシャとトルコ。"
       },
       {
-        "id": "real-date-02-cue-004",
-        "start": 5.59,
-        "end": 5.89,
-        "speechText": "Hi.",
+        "id": "real-date-06-cue-004",
+        "start": 6.41,
+        "end": 7.74,
+        "speechText": "I'm going travelling, backpacking for two weeks.",
         "language": "en",
-        "en": "Hi.",
-        "ja": "こんにちは。"
+        "en": "I'm going travelling, backpacking for two weeks.",
+        "ja": "バックパックで2週間旅するんだ。"
       },
       {
-        "id": "real-date-02-cue-005",
-        "start": 6.76,
-        "end": 7.14,
-        "speechText": "Maureen.",
+        "id": "real-date-06-cue-005",
+        "start": 7.85,
+        "end": 9.44,
+        "speechText": "Turkey, as you can tell.",
         "language": "en",
-        "en": "Maureen.",
-        "ja": "モーリーンです。"
+        "en": "Turkey, as you can tell.",
+        "ja": "トルコね。このネックレスで分かるでしょ。"
       },
       {
-        "id": "real-date-02-cue-006",
-        "start": 7.39,
-        "end": 8.26,
-        "speechText": "Maureen, how are you?",
+        "id": "real-date-06-cue-006",
+        "start": 9.69,
+        "end": 10.31,
+        "speechText": "Oh, is it?",
         "language": "en",
-        "en": "Maureen, how are you?",
-        "ja": "モーリーンさん、お元気ですか？"
+        "en": "Oh, is it?",
+        "ja": "あ、そうなの？"
       },
       {
-        "id": "real-date-02-cue-007",
-        "start": 8.96,
-        "end": 10.0,
-        "speechText": "Do you not drink?",
+        "id": "real-date-06-cue-007",
+        "start": 10.49,
+        "end": 11.07,
+        "speechText": "Oh, do you know that?",
         "language": "en",
-        "en": "Do you not drink?",
-        "ja": "お酒は飲まないんですか？"
+        "en": "Oh, do you know that?",
+        "ja": "あ、分かる？"
       },
       {
-        "id": "real-date-02-cue-008",
-        "start": 10.52,
-        "end": 11.05,
-        "speechText": "No, no.",
+        "id": "real-date-06-cue-008",
+        "start": 11.11,
+        "end": 13.12,
+        "speechText": "Oh, it's the crescent moon, yeah.",
         "language": "en",
-        "en": "No, no.",
-        "ja": "いいえ。"
+        "en": "Oh, it's the crescent moon, yeah.",
+        "ja": "ああ、三日月だね。"
       },
       {
-        "id": "real-date-02-cue-009",
-        "start": 11.59,
-        "end": 12.09,
-        "speechText": "Yes, and…?",
+        "id": "real-date-06-cue-009",
+        "start": 13.41,
+        "end": 14.0,
+        "speechText": "Yeah.",
         "language": "en",
-        "en": "Yes, and…?",
-        "ja": "はい、ご注文は？"
+        "en": "Yeah.",
+        "ja": "うん。"
       },
       {
-        "id": "real-date-02-cue-010",
-        "start": 12.1,
-        "end": 14.16,
-        "speechText": "I'd like a gin and tonic, yes.",
+        "id": "real-date-06-cue-010",
+        "start": 15.05,
+        "end": 19.13,
+        "speechText": "I, like, literally spent most of my summer there,",
         "language": "en",
-        "en": "I'd like a gin and tonic, yes.",
-        "ja": "ジントニックをお願いします。"
+        "en": "I, like, literally spent most of my summer there,",
+        "ja": "私、夏休みのほとんどをそこで過ごしてたの。"
       },
       {
-        "id": "real-date-02-cue-011",
-        "start": 14.2,
-        "end": 14.74,
-        "speechText": "Lovely. Why not?",
+        "id": "real-date-06-cue-011",
+        "start": 19.17,
+        "end": 22.67,
+        "speechText": "From when I was 12 till I think I was, like, 16, 17.",
         "language": "en",
-        "en": "Lovely. Why not?",
-        "ja": "いいですね。もちろん。"
+        "en": "From when I was 12 till I think I was, like, 16, 17.",
+        "ja": "12歳から、たしか16、17歳くらいまで。"
       },
       {
-        "id": "real-date-02-cue-012",
-        "start": 14.88,
-        "end": 15.18,
-        "speechText": "Yes.",
+        "id": "real-date-06-cue-012",
+        "start": 22.89,
+        "end": 25.41,
+        "speechText": "Like four or five years in a row, every summer.",
         "language": "en",
-        "en": "Yes.",
-        "ja": "はい。"
+        "en": "Like four or five years in a row, every summer.",
+        "ja": "4、5年続けて、毎年夏にね。"
       }
     ],
-    "subtitleVerification": "local acoustic recognition and editorial English/Japanese review"
+    "subtitleVerification": "English captions cross-checked against source captions and local word-level recognition; Japanese translation reviewed; no full human listening audit"
   },
   {
-    "id": "real-date-03",
+    "id": "real-date-07",
     "category": "date",
     "work": "リアル英会話",
     "displayWork": "デート · First Dates",
-    "title": "父の住む街まで同じだった",
-    "description": "思いがけない共通点から、今日出会った偶然の話へ。",
-    "duration": 20.98,
-    "source": "https://www.youtube.com/watch?v=NVO8ivsJaNA",
-    "sourceStart": 28.97,
-    "sourceEnd": 49.95,
+    "title": "犬の話になったら一気に打ち解けた",
+    "description": "犬の名前と犬種を聞いて、冗談が飛び出す。",
+    "duration": 20.11,
+    "source": "https://www.youtube.com/watch?v=GjUv3GYYvYI",
+    "sourceStart": 18.37,
+    "sourceEnd": 38.48,
     "creator": "First Dates",
-    "sourceVideoId": "NVO8ivsJaNA",
+    "sourceVideoId": "GjUv3GYYvYI",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-date-03.mp4",
-    "poster": "/real-shorts/posters/real-date-03.jpg",
+    "video": "/real-shorts/media/real-date-07.mp4",
+    "poster": "/real-shorts/posters/real-date-07.jpg",
     "captions": [
       {
-        "id": "real-date-03-cue-001",
-        "start": 0.11,
-        "end": 1.92,
-        "speechText": "We live just outside Geneva.",
+        "id": "real-date-07-cue-001",
+        "start": 0.03,
+        "end": 1.21,
+        "speechText": "Have you got kids?",
         "language": "en",
-        "en": "We live just outside Geneva.",
-        "ja": "ジュネーブのすぐ郊外に住んでるの。"
+        "en": "Have you got kids?",
+        "ja": "子どもはいる？"
       },
       {
-        "id": "real-date-03-cue-002",
-        "start": 2.66,
-        "end": 3.8,
-        "speechText": "Oh my God, so is my dad.",
+        "id": "real-date-07-cue-002",
+        "start": 1.33,
+        "end": 2.87,
+        "speechText": "No, no children. How about you?",
         "language": "en",
-        "en": "Oh my God, so is my dad.",
-        "ja": "うそ、僕の父もそう。"
+        "en": "No, no children. How about you?",
+        "ja": "ううん、いないよ。そっちは？"
       },
       {
-        "id": "real-date-03-cue-003",
-        "start": 3.8,
-        "end": 4.53,
-        "speechText": "Really?",
+        "id": "real-date-07-cue-003",
+        "start": 3.03,
+        "end": 3.76,
+        "speechText": "No, none so far.",
         "language": "en",
-        "en": "Really?",
-        "ja": "ほんとに？"
+        "en": "No, none so far.",
+        "ja": "ううん、今のところは。"
       },
       {
-        "id": "real-date-03-cue-004",
-        "start": 5.14,
-        "end": 6.52,
-        "speechText": "We are, like, the same person.",
+        "id": "real-date-07-cue-004",
+        "start": 3.77,
+        "end": 4.97,
+        "speechText": "No? — No, no.",
         "language": "en",
-        "en": "We are, like, the same person.",
-        "ja": "なんか、私たちってそっくりだね。"
+        "en": "No? — No, no.",
+        "ja": "いない？ — うん、いない。"
       },
       {
-        "id": "real-date-03-cue-005",
-        "start": 6.87,
-        "end": 7.3,
-        "speechText": "Pretty much.",
+        "id": "real-date-07-cue-005",
+        "start": 5.35,
+        "end": 6.88,
+        "speechText": "I've just got a dog called Bruce.",
         "language": "en",
-        "en": "Pretty much.",
-        "ja": "ほぼね。"
+        "en": "I've just got a dog called Bruce.",
+        "ja": "ブルースっていう犬がいるだけ。"
       },
       {
-        "id": "real-date-03-cue-006",
-        "start": 7.46,
-        "end": 8.22,
-        "speechText": "Oh my God.",
+        "id": "real-date-07-cue-006",
+        "start": 6.97,
+        "end": 7.69,
+        "speechText": "Have you? Have you got a dog?",
         "language": "en",
-        "en": "Oh my God.",
-        "ja": "びっくり。"
+        "en": "Have you? Have you got a dog?",
+        "ja": "そうなの？ 犬を飼ってるの？"
       },
       {
-        "id": "real-date-03-cue-007",
+        "id": "real-date-07-cue-007",
+        "start": 7.91,
+        "end": 9.81,
+        "speechText": "Yeah. — What sort of dog is he?",
+        "language": "en",
+        "en": "Yeah. — What sort of dog is he?",
+        "ja": "うん。 — どんな犬？"
+      },
+      {
+        "id": "real-date-07-cue-008",
+        "start": 9.85,
+        "end": 11.0,
+        "speechText": "I'm really excited.",
+        "language": "en",
+        "en": "I'm really excited.",
+        "ja": "すごくわくわくしてきた。"
+      },
+      {
+        "id": "real-date-07-cue-009",
+        "start": 11.21,
+        "end": 13.47,
+        "speechText": "What is he? — He's, um, an English bull.",
+        "language": "en",
+        "en": "What is he? — He's, um, an English bull.",
+        "ja": "犬種は？ — えっと、イングリッシュ・ブルだよ。"
+      },
+      {
+        "id": "real-date-07-cue-010",
+        "start": 13.68,
+        "end": 14.18,
+        "speechText": "Is he?",
+        "language": "en",
+        "en": "Is he?",
+        "ja": "そうなの？"
+      },
+      {
+        "id": "real-date-07-cue-011",
+        "start": 14.27,
+        "end": 15.41,
+        "speechText": "Crossed with a bullmastiff.",
+        "language": "en",
+        "en": "Crossed with a bullmastiff.",
+        "ja": "ブルマスティフとのミックス。"
+      },
+      {
+        "id": "real-date-07-cue-012",
+        "start": 15.43,
+        "end": 18.15,
+        "speechText": "Should we go now? Should we leave?",
+        "language": "en",
+        "en": "Should we go now? Should we leave?",
+        "ja": "もう行こうか？ そろそろ出る？"
+      },
+      {
+        "id": "real-date-07-cue-013",
+        "start": 18.19,
+        "end": 19.68,
+        "speechText": "You like dogs? — Yeah. Should we go now?",
+        "language": "en",
+        "en": "You like dogs? — Yeah. Should we go now?",
+        "ja": "犬が好き？ — うん。もう行こうか？"
+      }
+    ],
+    "subtitleVerification": "English captions cross-checked against source captions and local word-level recognition; Japanese translation reviewed; no full human listening audit"
+  },
+  {
+    "id": "real-date-08",
+    "category": "date",
+    "work": "リアル英会話",
+    "displayWork": "デート · First Dates Ireland",
+    "title": "初めてのブラインドデートで緊張をほぐす",
+    "description": "初対面で相手を褒め、手探りの気持ちを伝える。",
+    "duration": 19.05,
+    "source": "https://www.youtube.com/watch?v=h68mAxAdbO4",
+    "sourceStart": 139.9,
+    "sourceEnd": 158.95,
+    "creator": "First Dates Ireland",
+    "sourceVideoId": "h68mAxAdbO4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-date-08.mp4",
+    "poster": "/real-shorts/posters/real-date-08.jpg",
+    "captions": [
+      {
+        "id": "real-date-08-cue-001",
+        "start": 0.36,
+        "end": 1.73,
+        "speechText": "You look… you look gorgeous.",
+        "language": "en",
+        "en": "You look… you look gorgeous.",
+        "ja": "すごく…すごくきれいだね。"
+      },
+      {
+        "id": "real-date-08-cue-002",
+        "start": 2.06,
+        "end": 2.91,
+        "speechText": "Thank you so much.",
+        "language": "en",
+        "en": "Thank you so much.",
+        "ja": "本当にありがとう。"
+      },
+      {
+        "id": "real-date-08-cue-003",
+        "start": 4.04,
+        "end": 6.05,
+        "speechText": "I've never been on a blind date before.",
+        "language": "en",
+        "en": "I've never been on a blind date before.",
+        "ja": "ブラインドデートって初めてなんだ。"
+      },
+      {
+        "id": "real-date-08-cue-004",
+        "start": 6.46,
+        "end": 7.56,
+        "speechText": "Well, neither have I, so…",
+        "language": "en",
+        "en": "Well, neither have I, so…",
+        "ja": "私も初めてだよ。だから…"
+      },
+      {
+        "id": "real-date-08-cue-005",
+        "start": 7.72,
+        "end": 8.53,
+        "speechText": "You look great.",
+        "language": "en",
+        "en": "You look great.",
+        "ja": "素敵だね。"
+      },
+      {
+        "id": "real-date-08-cue-006",
         "start": 8.56,
-        "end": 12.37,
-        "speechText": "But do you believe that you're meant to cross paths with people and that everything happens for a reason?",
+        "end": 11.22,
+        "speechText": "Yeah, I didn't really know what to expect from a blind date.",
         "language": "en",
-        "en": "But do you believe that you're meant to cross paths with people and that everything happens for a reason?",
-        "ja": "人と出会うのは運命で、何事にも理由があるって思う？"
+        "en": "Yeah, I didn't really know what to expect from a blind date.",
+        "ja": "うん、ブラインドデートってどうなるか分からなくて。"
       },
       {
-        "id": "real-date-03-cue-008",
-        "start": 12.49,
-        "end": 14.26,
-        "speechText": "Do you think this guy stood me up for a reason?",
+        "id": "real-date-08-cue-007",
+        "start": 11.46,
+        "end": 13.45,
+        "speechText": "I wasn't sure, but…",
         "language": "en",
-        "en": "Do you think this guy stood me up for a reason?",
-        "ja": "今日の相手にすっぽかされたのにも、理由があったと思う？"
+        "en": "I wasn't sure, but…",
+        "ja": "ちょっと不安だったけど…"
       },
       {
-        "id": "real-date-03-cue-009",
-        "start": 14.81,
-        "end": 17.14,
-        "speechText": "The situation has definitely turned around.",
+        "id": "real-date-08-cue-008",
+        "start": 14.9,
+        "end": 18.14,
+        "speechText": "Pleasant… pleasant experience so far.",
         "language": "en",
-        "en": "The situation has definitely turned around.",
-        "ja": "状況が好転したのは確かだね。"
+        "en": "Pleasant… pleasant experience so far.",
+        "ja": "楽しい…ここまでは楽しいよ。"
       },
       {
-        "id": "real-date-03-cue-010",
-        "start": 17.25,
-        "end": 17.64,
-        "speechText": "Yeah.",
+        "id": "real-date-08-cue-009",
+        "start": 18.18,
+        "end": 18.92,
+        "speechText": "Thank you very much.",
         "language": "en",
-        "en": "Yeah.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-date-03-cue-011",
-        "start": 18.02,
-        "end": 18.49,
-        "speechText": "So you're happy?",
-        "language": "en",
-        "en": "So you're happy?",
-        "ja": "うれしい？"
-      },
-      {
-        "id": "real-date-03-cue-012",
-        "start": 18.68,
-        "end": 18.96,
-        "speechText": "Yeah.",
-        "language": "en",
-        "en": "Yeah.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-date-03-cue-013",
-        "start": 19.6,
-        "end": 20.51,
-        "speechText": "Yeah, I'm happy.",
-        "language": "en",
-        "en": "Yeah, I'm happy.",
-        "ja": "うん、うれしい。"
-      },
-      {
-        "id": "real-date-03-cue-014",
-        "start": 20.63,
-        "end": 20.92,
-        "speechText": "Good.",
-        "language": "en",
-        "en": "Good.",
-        "ja": "よかった。"
+        "en": "Thank you very much.",
+        "ja": "本当にありがとう。"
       }
     ],
-    "subtitleVerification": "local acoustic recognition and editorial English/Japanese review"
-  },
-  {
-    "id": "real-date-04",
-    "category": "date",
-    "work": "リアル英会話",
-    "displayWork": "デート · First Dates",
-    "title": "また会いたい？ 気持ちを伝える",
-    "description": "デートのあと、互いに率直な気持ちを伝える。",
-    "duration": 43.88,
-    "source": "https://www.youtube.com/watch?v=OoHIiLVcDfs",
-    "sourceStart": 75.29,
-    "sourceEnd": 119.17,
-    "creator": "First Dates",
-    "sourceVideoId": "OoHIiLVcDfs",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-date-04.mp4",
-    "poster": "/real-shorts/posters/real-date-04.jpg",
-    "captions": [
-      {
-        "id": "real-date-04-cue-001",
-        "start": 0.11,
-        "end": 2.63,
-        "speechText": "Would you guys like to see each other again?",
-        "language": "en",
-        "en": "Would you guys like to see each other again?",
-        "ja": "お二人はまた会いたいですか？"
-      },
-      {
-        "id": "real-date-04-cue-002",
-        "start": 3.81,
-        "end": 4.69,
-        "speechText": "Can I go first?",
-        "language": "en",
-        "en": "Can I go first?",
-        "ja": "私から言ってもいい？"
-      },
-      {
-        "id": "real-date-04-cue-003",
-        "start": 5.13,
-        "end": 5.72,
-        "speechText": "Go for it.",
-        "language": "en",
-        "en": "Go for it.",
-        "ja": "どうぞ。"
-      },
-      {
-        "id": "real-date-04-cue-004",
-        "start": 6.35,
-        "end": 6.83,
-        "speechText": "Okay.",
-        "language": "en",
-        "en": "Okay.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-date-04-cue-005",
-        "start": 9.49,
-        "end": 10.46,
-        "speechText": "I don't think this is for me.",
-        "language": "en",
-        "en": "I don't think this is for me.",
-        "ja": "私は、ちょっと違うかなって思った。"
-      },
-      {
-        "id": "real-date-04-cue-006",
-        "start": 11.81,
-        "end": 12.49,
-        "speechText": "That's it.",
-        "language": "en",
-        "en": "That's it.",
-        "ja": "そうなんだね。"
-      },
-      {
-        "id": "real-date-04-cue-007",
-        "start": 12.94,
-        "end": 13.81,
-        "speechText": "I could…",
-        "language": "en",
-        "en": "I could…",
-        "ja": "うまく言えないけど…。"
-      },
-      {
-        "id": "real-date-04-cue-008",
-        "start": 13.83,
-        "end": 14.3,
-        "speechText": "Yeah.",
-        "language": "en",
-        "en": "Yeah.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-date-04-cue-009",
-        "start": 15.28,
-        "end": 17.45,
-        "speechText": "I just don't feel the spark that I really wanted.",
-        "language": "en",
-        "en": "I just don't feel the spark that I really wanted.",
-        "ja": "私が期待してた、ときめきがなかったの。"
-      },
-      {
-        "id": "real-date-04-cue-010",
-        "start": 18.03,
-        "end": 18.96,
-        "speechText": "Just don't feel it.",
-        "language": "en",
-        "en": "Just don't feel it.",
-        "ja": "そういう気持ちになれなかった。"
-      },
-      {
-        "id": "real-date-04-cue-011",
-        "start": 19.67,
-        "end": 20.26,
-        "speechText": "You're a nice guy.",
-        "language": "en",
-        "en": "You're a nice guy.",
-        "ja": "あなたは素敵な人だよ。"
-      },
-      {
-        "id": "real-date-04-cue-012",
-        "start": 20.71,
-        "end": 22.49,
-        "speechText": "But I feel really bad for saying this.",
-        "language": "en",
-        "en": "But I feel really bad for saying this.",
-        "ja": "こんなこと言って本当に悪いんだけど。"
-      },
-      {
-        "id": "real-date-04-cue-013",
-        "start": 23.73,
-        "end": 24.79,
-        "speechText": "I think you're a really nice guy.",
-        "language": "en",
-        "en": "I think you're a really nice guy.",
-        "ja": "本当にいい人だと思う。"
-      },
-      {
-        "id": "real-date-04-cue-014",
-        "start": 25.57,
-        "end": 25.97,
-        "speechText": "Okay.",
-        "language": "en",
-        "en": "Okay.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-date-04-cue-015",
-        "start": 26.81,
-        "end": 28.25,
-        "speechText": "Okay. Okay.",
-        "language": "en",
-        "en": "Okay. Okay.",
-        "ja": "うん、分かった。"
-      },
-      {
-        "id": "real-date-04-cue-016",
-        "start": 28.97,
-        "end": 29.79,
-        "speechText": "There you go.",
-        "language": "en",
-        "en": "There you go.",
-        "ja": "大丈夫だよ。"
-      },
-      {
-        "id": "real-date-04-cue-017",
-        "start": 31.35,
-        "end": 33.07,
-        "speechText": "Obviously, I would have liked to see you again.",
-        "language": "en",
-        "en": "Obviously, I would have liked to see you again.",
-        "ja": "僕はもちろん、また会いたかったよ。"
-      },
-      {
-        "id": "real-date-04-cue-018",
-        "start": 33.08,
-        "end": 35.36,
-        "speechText": "But don't feel awkward,",
-        "language": "en",
-        "en": "But don't feel awkward,",
-        "ja": "でも、気まずく思わなくていいよ。"
-      },
-      {
-        "id": "real-date-04-cue-019",
-        "start": 35.65,
-        "end": 39.47,
-        "speechText": "Because I'm glad I've met you, because you're a lovely person.",
-        "language": "en",
-        "en": "Because I'm glad I've met you, because you're a lovely person.",
-        "ja": "君に会えてよかった。素敵な人だから。"
-      },
-      {
-        "id": "real-date-04-cue-020",
-        "start": 39.48,
-        "end": 42.12,
-        "speechText": "And I hope you do find someone you get that spark with.",
-        "language": "en",
-        "en": "And I hope you do find someone you get that spark with.",
-        "ja": "ときめきを感じられる相手に出会えるといいね。"
-      },
-      {
-        "id": "real-date-04-cue-021",
-        "start": 42.77,
-        "end": 43.79,
-        "speechText": "Thank you.",
-        "language": "en",
-        "en": "Thank you.",
-        "ja": "ありがとう。"
-      }
-    ],
-    "subtitleVerification": "local acoustic recognition and editorial English/Japanese review"
+    "subtitleVerification": "English captions cross-checked against source captions and local word-level recognition; Japanese translation reviewed; no full human listening audit"
   }
 ];
