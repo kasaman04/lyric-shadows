@@ -5688,5 +5688,281 @@ window.REAL_SHORT_SCENES = [
       }
     ],
     "subtitleVerification": "English captions cross-checked against source captions and local word-level recognition; Japanese translation reviewed; no full human listening audit"
+  },
+  {
+    "id": "real-date-09",
+    "category": "date",
+    "work": "リアル英会話",
+    "displayWork": "デート · ラブ・イズ・ブラインド S2",
+    "title": "壁越しに「声が好き」と伝える",
+    "description": "相手の声を褒めると、打ち明けてくれたのはポッドに入る前の不安。",
+    "duration": 11.3,
+    "source": "https://www.youtube.com/watch?v=O2NiU4Pwkps",
+    "sourceStart": 8.48,
+    "sourceEnd": 19.78,
+    "creator": "Netflix",
+    "sourceVideoId": "O2NiU4Pwkps",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-date-09.mp4",
+    "poster": "/real-shorts/posters/real-date-09.jpg",
+    "captions": [
+      {
+        "id": "real-date-09-cue-001",
+        "start": 0.22,
+        "end": 2.8,
+        "speechText": "I actually, like, really enjoy your voice.",
+        "language": "en",
+        "en": "I actually, like, really enjoy your voice.",
+        "ja": "君の声、ほんとに好きだな。"
+      },
+      {
+        "id": "real-date-09-cue-002",
+        "start": 2.86,
+        "end": 3.29,
+        "speechText": "Really?",
+        "language": "en",
+        "en": "Really?",
+        "ja": "ほんと？"
+      },
+      {
+        "id": "real-date-09-cue-003",
+        "start": 3.3,
+        "end": 4.27,
+        "speechText": "Yeah, of course.",
+        "language": "en",
+        "en": "Yeah, of course.",
+        "ja": "うん、もちろん。"
+      },
+      {
+        "id": "real-date-09-cue-004",
+        "start": 4.34,
+        "end": 5.91,
+        "speechText": "And I was, like, so scared.",
+        "language": "en",
+        "en": "And I was, like, so scared.",
+        "ja": "私、すごく不安だったの。"
+      },
+      {
+        "id": "real-date-09-cue-005",
+        "start": 5.94,
+        "end": 7.63,
+        "speechText": "I was like, what if I come in here and everyone's like,",
+        "language": "en",
+        "en": "I was like, what if I come in here and everyone's like,",
+        "ja": "ここに来て、みんなにこう思われたらどうしようって。"
+      },
+      {
+        "id": "real-date-09-cue-006",
+        "start": 7.64,
+        "end": 9.52,
+        "speechText": "\"Wow, that girl has such an unattractive voice.\".",
+        "language": "en",
+        "en": "\"Wow, that girl has such an unattractive voice.\".",
+        "ja": "「うわ、あの子の声、全然魅力がない」って。"
+      },
+      {
+        "id": "real-date-09-cue-007",
+        "start": 9.56,
+        "end": 11.18,
+        "speechText": "And that's all I have right now.",
+        "language": "en",
+        "en": "And that's all I have right now.",
+        "ja": "今は声しか頼れるものがないし。"
+      }
+    ],
+    "subtitleVerification": "Netflix English captions cross-checked against local word-level recognition and source frames; Japanese translation reviewed; no full human listening audit"
+  },
+  {
+    "id": "real-date-10",
+    "category": "date",
+    "work": "リアル英会話",
+    "displayWork": "デート · ラブ・イズ・ブラインド S5",
+    "title": "仕事を聞いたら、地質学で意気投合",
+    "description": "名前と出身地を伝え、仕事の話から共通の興味が見つかる。",
+    "duration": 23.14,
+    "source": "https://www.youtube.com/watch?v=ZBF81iMl4YE",
+    "sourceStart": 66.59,
+    "sourceEnd": 89.73,
+    "creator": "Netflix",
+    "sourceVideoId": "ZBF81iMl4YE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-date-10.mp4",
+    "poster": "/real-shorts/posters/real-date-10.jpg",
+    "captions": [
+      {
+        "id": "real-date-10-cue-001",
+        "start": 0.25,
+        "end": 1.23,
+        "speechText": "Hey, what's going on?",
+        "language": "en",
+        "en": "Hey, what's going on?",
+        "ja": "やあ、元気？"
+      },
+      {
+        "id": "real-date-10-cue-002",
+        "start": 1.39,
+        "end": 3.78,
+        "speechText": "Who is the lovely guy that I'm talking to?",
+        "language": "en",
+        "en": "Who is the lovely guy that I'm talking to?",
+        "ja": "お話ししてる素敵な方、お名前は？"
+      },
+      {
+        "id": "real-date-10-cue-003",
+        "start": 3.79,
+        "end": 6.05,
+        "speechText": "This is Milton. Who is this?",
+        "language": "en",
+        "en": "This is Milton. Who is this?",
+        "ja": "ミルトンだよ。そっちは？"
+      },
+      {
+        "id": "real-date-10-cue-004",
+        "start": 6.43,
+        "end": 8.93,
+        "speechText": "My name is Lydia. I am from Puerto Rico.",
+        "language": "en",
+        "en": "My name is Lydia. I am from Puerto Rico.",
+        "ja": "リディアよ。プエルトリコ出身なの。"
+      },
+      {
+        "id": "real-date-10-cue-005",
+        "start": 9.01,
+        "end": 10.01,
+        "speechText": "So, what do you do?",
+        "language": "en",
+        "en": "So, what do you do?",
+        "ja": "それで、仕事は何をしてるの？"
+      },
+      {
+        "id": "real-date-10-cue-006",
+        "start": 10.09,
+        "end": 11.39,
+        "speechText": "I'm a geologist.",
+        "language": "en",
+        "en": "I'm a geologist.",
+        "ja": "地質学者よ。"
+      },
+      {
+        "id": "real-date-10-cue-007",
+        "start": 11.51,
+        "end": 14.94,
+        "speechText": "Oh my God, I'm really big into metamorphic rock.",
+        "language": "en",
+        "en": "Oh my God, I'm really big into metamorphic rock.",
+        "ja": "うわ、僕、変成岩が大好きなんだ。"
+      },
+      {
+        "id": "real-date-10-cue-008",
+        "start": 14.95,
+        "end": 16.9,
+        "speechText": "— Metamorphic facies. — You are? Why?",
+        "language": "en",
+        "en": "— Metamorphic facies. — You are? Why?",
+        "ja": "— 変成相とかね。 — ほんと？ どうして？"
+      },
+      {
+        "id": "real-date-10-cue-009",
+        "start": 16.95,
+        "end": 18.68,
+        "speechText": "Are you a geologist?",
+        "language": "en",
+        "en": "Are you a geologist?",
+        "ja": "あなたも地質学者なの？"
+      },
+      {
+        "id": "real-date-10-cue-010",
+        "start": 18.91,
+        "end": 21.65,
+        "speechText": "I'm an engineer in the middle of geology.",
+        "language": "en",
+        "en": "I'm an engineer in the middle of geology.",
+        "ja": "地質学の分野でエンジニアをしてる。"
+      },
+      {
+        "id": "real-date-10-cue-011",
+        "start": 21.69,
+        "end": 23.03,
+        "speechText": "You're an engineer!",
+        "language": "en",
+        "en": "You're an engineer!",
+        "ja": "エンジニアなのね！"
+      }
+    ],
+    "subtitleVerification": "Netflix English captions cross-checked against local word-level recognition and source frames; Japanese translation reviewed; no full human listening audit"
+  },
+  {
+    "id": "real-date-11",
+    "category": "date",
+    "work": "リアル英会話",
+    "displayWork": "デート · ラブ・イズ・ブラインド S6",
+    "title": "顔が見えない相手と、外見の話をする",
+    "description": "相手の意図を確かめながら、見た目の好みについて話す。",
+    "duration": 22.39,
+    "source": "https://www.youtube.com/watch?v=Yc0szq1N3Ls",
+    "sourceStart": 25.08,
+    "sourceEnd": 47.47,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "Yc0szq1N3Ls",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-date-11.mp4",
+    "poster": "/real-shorts/posters/real-date-11.jpg",
+    "captions": [
+      {
+        "id": "real-date-11-cue-001",
+        "start": 0.42,
+        "end": 2.94,
+        "speechText": "In what way do you wanna talk about appearance…",
+        "language": "en",
+        "en": "In what way do you wanna talk about appearance…",
+        "ja": "見た目について、何を話したいの？"
+      },
+      {
+        "id": "real-date-11-cue-002",
+        "start": 2.94,
+        "end": 7.16,
+        "speechText": "…in an experiment where we're not talking about appearance?",
+        "language": "en",
+        "en": "…in an experiment where we're not talking about appearance?",
+        "ja": "見た目の話はしないっていう企画で。"
+      },
+      {
+        "id": "real-date-11-cue-003",
+        "start": 7.62,
+        "end": 9.37,
+        "speechText": "I just have to be attracted to you.",
+        "language": "en",
+        "en": "I just have to be attracted to you.",
+        "ja": "君に魅力を感じられることが大事なんだ。"
+      },
+      {
+        "id": "real-date-11-cue-004",
+        "start": 9.78,
+        "end": 14.02,
+        "speechText": "Do you have, like, a specific thing that you're hoping comes through that door,",
+        "language": "en",
+        "en": "Do you have, like, a specific thing that you're hoping comes through that door,",
+        "ja": "あのドアからどんな人が現れてほしいか、具体的なイメージがある？"
+      },
+      {
+        "id": "real-date-11-cue-005",
+        "start": 14.04,
+        "end": 18.91,
+        "speechText": "Or are you open to, like, a beauty that maybe you've never explored?",
+        "language": "en",
+        "en": "Or are you open to, like, a beauty that maybe you've never explored?",
+        "ja": "それとも、今まで知らなかった魅力にも心を開ける？"
+      },
+      {
+        "id": "real-date-11-cue-006",
+        "start": 19.38,
+        "end": 22.36,
+        "speechText": "Naturally, I would say, I've kind of leaned towards more, like, petite.",
+        "language": "en",
+        "en": "Naturally, I would say, I've kind of leaned towards more, like, petite.",
+        "ja": "どちらかといえば、小柄な人に惹かれてきたかな。"
+      }
+    ],
+    "subtitleVerification": "Netflix English captions cross-checked against local word-level recognition and source frames; Japanese translation reviewed; no full human listening audit"
   }
 ];
