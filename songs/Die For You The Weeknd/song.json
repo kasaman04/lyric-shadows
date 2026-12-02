@@ -299,24 +299,19 @@
   ],
   "lyricConnections": [
     {
+      "lyricExpression": "know what I'm thinking",
+      "conversationExpression": "know what you're thinking",
+      "explanationJa": "know what + 主語 + 動詞で「〜が何を…するか分かる」。会話では、連絡が途切れた相手が何を考えているのか分からないと伝えている。"
+    },
+    {
+      "lyricExpression": "I'm scared that I'll miss you",
+      "conversationExpression": "I was scared you'd ask",
+      "explanationJa": "be scared (that) + 文で「〜するのが怖い・〜になるのが不安だ」。会話では that を省き、相手にあることを聞かれるのが怖かったと伝えている。"
+    },
+    {
       "lyricExpression": "I can't walk away",
-      "conversationExpression": "I do not want to walk away",
-      "explanationJa": "「立ち去る・関係を終わらせる」。つらくても続けたい気持ちを表す。"
-    },
-    {
-      "lyricExpression": "see it in your eyes",
-      "conversationExpression": "I could see it in your eyes",
-      "explanationJa": "「目を見れば分かる」。言葉にしなくても感情が伝わるときに使う。"
-    },
-    {
-      "lyricExpression": "It'll never change my mind",
-      "conversationExpression": "The time between us will not change my mind",
-      "explanationJa": "「気持ちは変わらない」。意志が揺らがないことを伝える。"
-    },
-    {
-      "lyricExpression": "you're worth it",
-      "conversationExpression": "You are worth it",
-      "explanationJa": "「君にはその価値がある」。相手のために努力したい理由を伝える。"
+      "conversationExpression": "I don't want to walk away",
+      "explanationJa": "walk away は、その場を立ち去るほかに、関係から身を引く意味でも使える。会話では「別れたくない」と伝えている。"
     }
   ],
   "conversation": [
@@ -326,11 +321,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "I know the distance has been hard on us, but I do not want to walk away.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/0-0.mp3"
+          "text": "Sorry I'm calling so late.",
+          "displayHtml": "Sorry I'm calling so late.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/0-0.mp3"
+        },
+        {
+          "text": "Did I wake you?",
+          "displayHtml": "Did I wake you?",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/0-1.mp3"
         }
       ],
-      "japanese": "離れているのがつらいのは分かってる。でも僕は別れたくない。"
+      "japanese": "こんな時間にごめん。起こしちゃった？"
     },
     {
       "speaker": "B",
@@ -338,11 +339,17 @@
       "speakerType": "女性",
       "sentences": [
         {
-          "text": "I was scared to tell you how lonely I felt.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/1-0.mp3"
+          "text": "No, I've been waiting for you to call.",
+          "displayHtml": "No, I've been waiting for you to call.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/1-0.mp3"
+        },
+        {
+          "text": "I never know what you're thinking when you go quiet.",
+          "displayHtml": "I never <span class=\"lyric-phrase\">know what you're thinking</span> when you go quiet.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/1-1.mp3"
         }
       ],
-      "japanese": "寂しかった気持ちを伝えるのが怖かった。"
+      "japanese": "ううん、電話を待ってた。連絡が途切れると、何を考えてるのか全然わからないよ。"
     },
     {
       "speaker": "A",
@@ -350,11 +357,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "I could see it in your eyes. I should have asked you sooner.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/2-0.mp3"
+          "text": "I didn't know what to say.",
+          "displayHtml": "I didn't know what to say.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/2-0.mp3"
+        },
+        {
+          "text": "I was scared you'd ask if this was still working.",
+          "displayHtml": "I <span class=\"lyric-phrase\">was scared you'd ask</span> if this was still working.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/2-1.mp3"
         }
       ],
-      "japanese": "君の目を見れば分かった。もっと早く聞くべきだった。"
+      "japanese": "何て言えばいいかわからなかった。このまま付き合っていけるのかって聞かれるのが怖くて。"
     },
     {
       "speaker": "B",
@@ -362,11 +375,17 @@
       "speakerType": "女性",
       "sentences": [
         {
-          "text": "I just need to know that we are both willing to try.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/3-0.mp3"
+          "text": "I was going to.",
+          "displayHtml": "I was going to.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/3-0.mp3"
+        },
+        {
+          "text": "I miss you, but I can't keep waiting for you to call.",
+          "displayHtml": "I miss you, but I can't keep waiting for you to call.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/3-1.mp3"
         }
       ],
-      "japanese": "二人とも続けるために努力したいのか、知りたいだけ。"
+      "japanese": "聞こうと思ってたよ。会いたいけど、いつまでも電話を待ってるわけにはいかない。"
     },
     {
       "speaker": "A",
@@ -374,11 +393,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "I am. The time between us will not change my mind. You are worth it.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/4-0.mp3"
+          "text": "I don't want to walk away.",
+          "displayHtml": "I don't want to <span class=\"lyric-phrase\">walk away</span>.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/4-0.mp3"
+        },
+        {
+          "text": "Could we pick a night to talk every week?",
+          "displayHtml": "Could we pick a night to talk every week?",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/4-1.mp3"
         }
       ],
-      "japanese": "僕は努力したい。離れている時間があっても気持ちは変わらない。君は大切な人だから。"
+      "japanese": "別れたくないよ。毎週、何曜日の夜に話すか決めない？"
     },
     {
       "speaker": "B",
@@ -386,14 +411,21 @@
       "speakerType": "女性",
       "sentences": [
         {
-          "text": "Then let us be honest with each other and keep trying.",
-          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/734eb70dd50b9a4a/5-0.mp3"
+          "text": "Sunday at eight?",
+          "displayHtml": "Sunday at eight?",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/5-0.mp3"
+        },
+        {
+          "text": "And if you can't make it, just text me.",
+          "displayHtml": "And if you can't make it, just text me.",
+          "audio": "/songs/Die%20For%20You%20The%20Weeknd/conversation-audio/c38fc4030a26196a/5-1.mp3"
         }
       ],
-      "japanese": "それなら、お互いに本音で話して、続けてみよう。"
+      "japanese": "日曜の夜8時は？ あと、無理なときはメッセージしてね。"
     }
   ],
   "createdAt": "2026-10-18T03:03:45.554Z",
   "conversationAudioStatus": "ready",
-  "conversationAudioModel": "eleven_v4"
+  "conversationAudioModel": "eleven_v4",
+  "dialogueUpdatedAt": "2026-12-02T06:56:30.723Z"
 }
