@@ -32,6 +32,15 @@ test('movie counts persist across midnight and server restarts, with idempotent 
   const dates=ledgerCounts(await (await fetch(url)).json());
   assert.equal(dates['real-date-04'],20);
   for(const id of ['real-date-05','real-date-06','real-date-07','real-date-08'])assert.equal(dates[id],1);
+  const latestDateIds=['real-date-12','real-date-13','real-date-14','real-date-15','real-date-16'];
+  const newDatePlays=Object.fromEntries(latestDateIds.map(id=>[id,1]));
+  const latestDates={baseline:{'real-date-09':20,'real-date-10':20,'real-date-11':20},replicas:{'movie-api-writer-0005':newDatePlays}};
+  const latestResponse=await post(latestDates);
+  assert.equal(latestResponse.status,200);
+  const latestCounts=ledgerCounts(await latestResponse.json());
+  assert.equal(latestCounts['real-date-11'],20);
+  for(const id of latestDateIds)assert.equal(latestCounts[id],1);
+  assert.equal((await post({baseline:{'real-date-99':1}})).status,400);
   assert.equal((await post({baseline:{'eternal-train':70,'real-random-06':49,'real-random-11':3,'real-random-14':7,'real-random-19':8,'real-random-21':2,'real-street-10':50,'real-daily-10':100}})).status,200);
   const expanded=ledgerCounts(await (await fetch(url)).json());
   assert.equal(expanded['eternal-train'],75);assert.equal(expanded['real-random-06'],49);assert.equal(expanded['real-random-11'],3);
