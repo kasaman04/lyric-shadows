@@ -4,7 +4,7 @@
   "songName": "Always",
   "artist": "Daniel Caesar",
   "relationship": "別れた恋人同士",
-  "setting": "引っ越しの荷造りで見つけた本を返すため、別れた相手と久しぶりに会う",
+  "setting": "別れたデイビッドが荷物をまとめて合鍵を返す日。エマと、今後の距離の取り方を話す",
   "speakerA": {
     "name": "David",
     "gender": "male",
@@ -202,19 +202,19 @@
   ],
   "lyricConnections": [
     {
-      "lyricExpression": "time and space",
-      "conversationExpression": "time and space",
-      "explanationJa": "time and space は、気持ちを整理するための「時間と距離」。相手を大切に思いながら、考える余裕を認める場面で使っています。"
-    },
-    {
       "lyricExpression": "stay the same",
       "conversationExpression": "stay the same",
-      "explanationJa": "stay the same は「同じ状態のままでいる」。歌では変わらないでほしいという願い、会話では変わらないとは約束できないという本音になっています。"
+      "explanationJa": "stay the same は「変わらないままでいる」。会話では、引っ越しの荷造りをしながら、これまでの暮らしが変わってほしくない気持ちを伝えている。"
     },
     {
-      "lyricExpression": "look back and laugh",
-      "conversationExpression": "look back and laugh",
-      "explanationJa": "look back and laugh は「振り返って笑う」。今はつらい出来事も、いつか笑って話せるかもしれないという気持ちを表しています。"
+      "lyricExpression": "give you time and space",
+      "conversationExpression": "give me a little time and space",
+      "explanationJa": "give someone time and space は「気持ちを整理するための時間と距離を相手に与える」。会話では you を me に替えて、自分には少し距離を置く時間が必要だと伝えている。"
+    },
+    {
+      "lyricExpression": "can count on it",
+      "conversationExpression": "can still count on me",
+      "explanationJa": "count on は「当てにする、頼りにする」。会話では it を me に替え、count on me to + 動詞で「〜することは僕に任せて」と約束している。"
     }
   ],
   "conversation": [
@@ -224,17 +224,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "I found your book while I was packing.",
-          "displayHtml": "I found your book while I was packing.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/0-0.mp3"
+          "text": "I left my key on the counter.",
+          "displayHtml": "I left my key on the counter.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/0-0.mp3"
         },
         {
-          "text": "I wasn't sure whether to call.",
-          "displayHtml": "I wasn't sure whether to call.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/0-1.mp3"
+          "text": "Can I take the blue mug?",
+          "displayHtml": "Can I take the blue mug?",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/0-1.mp3"
         }
       ],
-      "japanese": "荷造りしていたら、君の本が出てきたんだ。電話していいか迷ったよ。"
+      "japanese": "鍵、カウンターに置いといたよ。青いマグ、持ってっていい？"
     },
     {
       "speaker": "B",
@@ -242,17 +242,17 @@
       "speakerType": "女性",
       "sentences": [
         {
-          "text": "I'm glad you did.",
-          "displayHtml": "I'm glad you did.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/1-0.mp3"
+          "text": "Of course.",
+          "displayHtml": "Of course.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/1-0.mp3"
         },
         {
-          "text": "I've missed talking to you.",
-          "displayHtml": "I've missed talking to you.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/1-1.mp3"
+          "text": "You always said coffee tasted better out of that one.",
+          "displayHtml": "You always said coffee tasted better out of that one.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/1-1.mp3"
         }
       ],
-      "japanese": "連絡してくれてうれしい。あなたと話せなくて寂しかった。"
+      "japanese": "もちろん。あのマグで飲むとコーヒーがおいしいって、いつも言ってたもんね。"
     },
     {
       "speaker": "A",
@@ -260,12 +260,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "I still care about you, but I think we both need time and space.",
-          "displayHtml": "I still care about you, but I think we both need <span class=\"lyric-phrase\">time and space</span>.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/2-0.mp3"
+          "text": "It's weird packing it up.",
+          "displayHtml": "It's weird packing it up.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/2-0.mp3"
+        },
+        {
+          "text": "Part of me still wants everything to stay the same.",
+          "displayHtml": "Part of me still wants everything to <span class=\"lyric-phrase\">stay the same</span>.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/2-1.mp3"
         }
       ],
-      "japanese": "今も君を大切に思ってる。でも、お互いに時間と距離が必要だと思う。"
+      "japanese": "これを荷物に入れるの、なんか変な感じだよ。何も変わらないでほしいって気持ちも、まだあるんだ。"
     },
     {
       "speaker": "B",
@@ -275,15 +280,15 @@
         {
           "text": "I know.",
           "displayHtml": "I know.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/3-0.mp3"
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/3-0.mp3"
         },
         {
-          "text": "I can't promise things will stay the same.",
-          "displayHtml": "I can't promise things will <span class=\"lyric-phrase\">stay the same</span>.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/3-1.mp3"
+          "text": "But I need you to give me a little time and space.",
+          "displayHtml": "But I need you to <span class=\"lyric-phrase\">give me a little time and space</span>.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/3-1.mp3"
         }
       ],
-      "japanese": "わかってる。ずっと同じでいられるとは約束できないけど。"
+      "japanese": "わかるよ。でも今は、気持ちを整理できるように、少しそっとしておいてほしいの。"
     },
     {
       "speaker": "A",
@@ -291,12 +296,17 @@
       "speakerType": "男性",
       "sentences": [
         {
-          "text": "Maybe one day we'll look back and laugh about how awkward this is.",
-          "displayHtml": "Maybe one day we'll <span class=\"lyric-phrase\">look back and laugh</span> about how awkward this is.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/4-0.mp3"
+          "text": "I can do that.",
+          "displayHtml": "I can do that.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/4-0.mp3"
+        },
+        {
+          "text": "And you can still count on me to feed Milo this weekend.",
+          "displayHtml": "And you can still <span class=\"lyric-phrase\">count on me</span> to feed Milo this weekend.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/4-1.mp3"
         }
       ],
-      "japanese": "いつか、こんなにぎこちなかったことを振り返って笑えるかもしれないね。"
+      "japanese": "わかった。今週末のマイロのごはんは、約束どおり任せて。"
     },
     {
       "speaker": "B",
@@ -304,17 +314,17 @@
       "speakerType": "女性",
       "sentences": [
         {
-          "text": "I hope so.",
-          "displayHtml": "I hope so.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/5-0.mp3"
+          "text": "Thanks.",
+          "displayHtml": "Thanks.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/5-0.mp3"
         },
         {
-          "text": "For now, let's just take things slowly.",
-          "displayHtml": "For now, let's just take things slowly.",
-          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/c7834113fb0b0684/5-1.mp3"
+          "text": "His food's in the usual spot.",
+          "displayHtml": "His food's in the usual spot.",
+          "audio": "/songs/Always%20Daniel%20Caesar/conversation-audio/f81dc96278bbfd58/5-1.mp3"
         }
       ],
-      "japanese": "そうだといいな。今は、焦らずゆっくりいこう。"
+      "japanese": "ありがとう。マイロのごはんはいつものところにあるよ。"
     }
   ],
   "conversationAudioStatus": "ready",
@@ -324,5 +334,6 @@
   "learningSummaryJa": "別れた相手への思いが消えず、時間や距離を置いても、いつかまたつながれることを願う曲。",
   "createdAt": "2026-11-17T11:52:07.921Z",
   "conversationAudioModel": "eleven_v4",
-  "conversationAudioUpdatedAt": "2026-11-17T11:52:55.347Z"
+  "conversationAudioUpdatedAt": "2026-11-17T11:52:55.347Z",
+  "dialogueUpdatedAt": "2026-12-06T21:45:53.784Z"
 }
