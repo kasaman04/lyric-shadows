@@ -5,13 +5,13 @@ const {createCloudStore,mergeLedger,ledgerCounts}=require('../public/movie-study
 function storage(){const values=new Map();return {getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};}
 function sample(pass,time,options={}){pass.sample({time,wall:time*1000,playing:true,audible:true,active:true,seeking:false,rate:1,...options});}
 
-test('49 completed plays remain visible; the 50th is hidden and persists across reloads',()=>{
+test('29 completed movie plays remain visible; the 30th hides the scene across reloads',()=>{
   const data=storage(),first=createStore(data);
-  for(let n=0;n<49;n++)first.complete('eternal-train');
-  assert.equal(first.count('eternal-train'),49);assert.equal(first.hidden('eternal-train'),false);
-  const reload=createStore(data);assert.equal(reload.count('eternal-train'),49);
-  const last=reload.complete('eternal-train');assert.equal(last.count,50);assert.equal(last.hidden,true);
-  assert.equal(createStore(data).hidden('eternal-train'),true);assert.equal(reload.complete('eternal-train').count,50);
+  for(let n=0;n<29;n++)first.complete('eternal-train');
+  assert.equal(first.count('eternal-train'),29);assert.equal(first.hidden('eternal-train'),false);
+  const reload=createStore(data);assert.equal(reload.count('eternal-train'),29);
+  const last=reload.complete('eternal-train');assert.equal(last.count,30);assert.equal(last.hidden,true);
+  assert.equal(createStore(data).hidden('eternal-train'),true);assert.equal(reload.complete('eternal-train').count,30);
   assert.equal(reload.count('eternal-wait'),0);
 });
 test('a complete pass counts once and repeat starts a new independent pass',()=>{
@@ -72,10 +72,10 @@ test('concurrent browsers add independent plays and late responses never roll pr
   assert.equal(ledgerCounts(mergeLedger({baseline:{'eternal-train':8}},{baseline:{'eternal-train':2}}))['eternal-train'],8);
 });
 test('each recovered identity keeps its own movie history and 100 plays remain hidden',async()=>{
-  const data=storage(),server=cloud();data.setItem(key,'{"eternal-train":99}');const first=client(data,server);
-  first.complete('eternal-train');await first.sync();assert.equal(first.hidden('eternal-train'),true);
+  const data=storage(),server=cloud();data.setItem(key,'{"eternal-train":100}');const first=client(data,server);
+  assert.equal(first.complete('eternal-train').count,100);await first.sync();assert.equal(first.hidden('eternal-train'),true);
   const other=client(data,cloud(),'movie-test-writer-0002','other-movie-device-001');assert.equal(other.count('eternal-train'),0);
-  const restored=client(data,server,'movie-test-writer-0003');await restored.sync();assert.equal(restored.hidden('eternal-train'),true);
+  const restored=client(data,server,'movie-test-writer-0003');await restored.sync();assert.equal(restored.hidden('eternal-train'),true);assert.equal(restored.count('eternal-train'),100);
 });
 
 test('a corrupted primary ledger restores the same plays from the backup without adding them twice',async()=>{
@@ -112,12 +112,13 @@ test('unconfirmed empty history has loading/error states and retries restore the
   assert.equal(recovered.count('eternal-train'),7);
 });
 
-test('the lower Real target preserves saved totals and leaves the movie target at 50',async()=>{
-  const data=storage();data.setItem(key,JSON.stringify({'eternal-train':75,'eternal-bike':20,'real-random-11':100,'real-random-12':24,'real-street-01':19}));
+test('the movie and Real targets preserve saved totals and apply to synced progress',async()=>{
+  const data=storage();data.setItem(key,JSON.stringify({'eternal-train':75,'eternal-bike':29,'eternal-wait':30,'real-random-11':100,'real-random-12':24,'real-street-01':19}));
   const local=createStore(data);
   assert.equal(local.count('eternal-train'),75);assert.equal(local.hidden('eternal-train'),true);
   assert.equal(local.complete('eternal-train').count,75);
   assert.equal(local.hidden('eternal-bike'),false);
+  assert.equal(local.hidden('eternal-wait'),true);
   assert.equal(local.hidden('real-random-12'),true);
   assert.equal(local.complete('real-random-11').count,100);
   assert.equal(local.hidden('real-street-01'),false);
@@ -125,8 +126,11 @@ test('the lower Real target preserves saved totals and leaves the movie target a
   assert.equal(local.hidden('real-street-01'),true);
   const server=cloud();const first=client(data,server);await first.sync();
   assert.equal(first.count('eternal-train'),75);assert.equal(first.count('real-random-11'),100);
+  assert.equal(first.hidden('eternal-bike'),false);
+  assert.equal(first.complete('eternal-bike').count,30);await first.sync();
   const restored=client(storage(),server,'movie-test-writer-0020');await restored.sync();
-  assert.equal(restored.count('eternal-train'),75);assert.equal(restored.hidden('eternal-bike'),false);
+  assert.equal(restored.count('eternal-train'),75);assert.equal(restored.hidden('eternal-bike'),true);
+  assert.equal(restored.count('eternal-wait'),30);assert.equal(restored.hidden('eternal-wait'),true);
   assert.equal(restored.hidden('real-random-11'),true);assert.equal(restored.count('real-random-12'),24);
   assert.equal(restored.count('real-street-01'),20);assert.equal(restored.hidden('real-street-01'),true);
 });
