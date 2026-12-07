@@ -40,6 +40,12 @@ test('movie counts persist across midnight and server restarts, with idempotent 
   const latestCounts=ledgerCounts(await latestResponse.json());
   assert.equal(latestCounts['real-date-11'],20);
   for(const id of latestDateIds)assert.equal(latestCounts[id],1);
+  const netflixDates=Array.from({length:10},(_,index)=>'real-date-'+(17+index));
+  const netflixDateResponse=await post({baseline:{'real-date-16':19},replicas:{'movie-api-writer-0006':Object.fromEntries(netflixDates.map(id=>[id,1]))}});
+  assert.equal(netflixDateResponse.status,200);
+  const netflixCounts=ledgerCounts(await netflixDateResponse.json());
+  assert.equal(netflixCounts['real-date-16'],20);
+  for(const id of netflixDates)assert.equal(netflixCounts[id],1);
   assert.equal((await post({baseline:{'real-date-99':1}})).status,400);
   assert.equal((await post({baseline:{'eternal-train':70,'real-random-06':49,'real-random-11':3,'real-random-14':7,'real-random-19':8,'real-random-21':2,'real-street-10':50,'real-daily-10':100}})).status,200);
   const expanded=ledgerCounts(await (await fetch(url)).json());
