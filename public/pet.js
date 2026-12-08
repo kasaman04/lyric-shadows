@@ -5,7 +5,7 @@
   let flushTask = null, loadTask = null, queued = 0, networkError = '', designStatus = '', designKey = '', previousFocus;
   let designTimer = null;
   let careReaction = null;
-  let careSeconds = 300, careSource = 'coins', chosenElement = 'fire', framePlayer = null, farewellTimer = null;
+  let careAmount = 300, careSource = 'coins', chosenElement = 'fire', framePlayer = null, farewellTimer = null;
   let store, cacheKey, offset = 0, collector = null, writing = Promise.resolve();
   const pendingPlayback = new Map();
   let persistenceError = null;
@@ -13,6 +13,10 @@
   const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const now = () => Date.now() + offset;
   function minutes(seconds) { return seconds < 60 ? `${Math.max(0, Math.ceil(seconds))}秒` : seconds < 3600 ? `${Math.floor(seconds / 60)}分` : `${Math.floor(seconds / 3600)}時間${Math.floor(seconds % 3600 / 60) ? Math.floor(seconds % 3600 / 60) + '分' : ''}`; }
+  function selectedCareSeconds() {
+    const unit = rules.careAmounts[0];
+    return careAmount === 'all' ? Math.floor(save.bankSeconds / unit) * unit : careAmount;
+  }
   function remaining(seconds) { return seconds < 60 ? `${Math.ceil(seconds)}秒` : minutes(Math.ceil(seconds / 60) * 60); }
   const listened = seconds => window.ListeningTime.format(seconds);
   const listening = () => window.ListeningTime.totals(save, pendingPlayback.values(), now());
@@ -279,13 +283,18 @@
     const pet = current(); let content = '';
     if (sheet === 'care') {
       const coins = save.conversationGame?.coins || 0, useCoins = careSource === 'coins';
-      const seconds = useCoins ? 300 : careSeconds, gain = seconds / 300;
+      const seconds = useCoins ? 300 : selectedCareSeconds() || rules.careAmounts[0], gain = seconds / 300;
+      const timeAmounts = useCoins ? '' : [...rules.careAmounts, 'all'].map(amount => {
+        const all = amount === 'all';
+        const disabled = busy || save.bankSeconds < (all ? rules.careAmounts[0] : amount);
+        return `<button data-action="care-amount" data-seconds="${amount}" aria-pressed="${amount === careAmount}" ${disabled ? 'disabled' : ''}>${all ? '全部使う' : minutes(amount)}</button>`;
+      }).join('');
       const enough = useCoins ? coins >= 100 : save.bankSeconds >= seconds;
       const before = rules.progress(rules.growth(pet)), after = rules.progress(rules.growth(pet) + seconds);
       const preview = !enough ? (useCoins ? `あと${100 - coins}コインで、お世話1回。初回正解${Math.ceil((100 - coins) / 10)}問ぶん！` : `あと ${remaining(seconds - save.bankSeconds)}聴くと、お世話できます`) : before.level === 10 ? '最終レベル · お世話で数値を育てよう' : `お世話で成長${after.level > before.level ? ` · Lv.${before.level} → ${after.level}` : ''}`;
-      content = `<p class="pet-eyebrow">TIME TO CARE</p><h2 id="petSheetTitle">どんな子に育てる？</h2><div class="pet-care-amounts" role="group" aria-label="お世話の支払い方法"><button data-action="care-source" data-source="coins" aria-pressed="${useCoins}" ${busy ? 'disabled' : ''}>コインでお世話</button><button data-action="care-source" data-source="time" aria-pressed="${!useCoins}" ${busy ? 'disabled' : ''}>聴いた時間でお世話</button></div><p class="pet-sheet-sub">${useCoins ? `所持 <b>🪙 ${coins} コイン</b> · 1回100コイン` : `使える時間 <b>${listened(save.bankSeconds)}</b>`}</p>${useCoins ? '' : `<div class="pet-care-amounts" role="group" aria-label="お世話に使う時間">${rules.careAmounts.map(amount => `<button data-action="care-amount" data-seconds="${amount}" aria-pressed="${amount === careSeconds}" ${busy || save.bankSeconds < amount ? 'disabled' : ''}>${minutes(amount)}</button>`).join('')}</div>`}<p class="pet-care-preview">${preview}</p><div class="pet-care-list">${[['food','◒','ごはん',`体格 +${gain} · 大きな体に育つ`],['power','✦','パワー',`パワー +${gain} · 力強い姿に育つ`],['brain','✿','かしこさ',`かしこさ +${gain} · 不思議な姿に育つ`]].map(([type,icon,title,desc]) => `<button class="pet-care-row" data-action="spend" data-type="${type}" ${busy || rules.ended(pet) || !enough ? 'disabled' : ''}><span class="pet-care-icon ${type}">${icon}</span><span><b>${title}</b><small>${desc}</small></span><strong>${busy ? '…' : useCoins ? '100コイン' : minutes(seconds) + '使う'}</strong></button>`).join('')}</div><p class="pet-sheet-note">アイテムで能力と進化の方向が育ちます。<br>生存時間は、英語を聴くと回復します。</p><p class="pet-sheet-note">${useCoins ? '会話チャレンジの初回正解10問で、お世話1回ぶん。<br>不正解は−3コイン。一度間違えた問題は正解しても加算なし。残高は0未満になりません。' : 'お世話に使った時間でレベルが上がる。<br>残った時間は、明日にも持ち越せる。'}</p>`;
+      content = `<p class="pet-eyebrow">TIME TO CARE</p><h2 id="petSheetTitle">どんな子に育てる？</h2><div class="pet-care-amounts" role="group" aria-label="お世話の支払い方法"><button data-action="care-source" data-source="coins" aria-pressed="${useCoins}" ${busy ? 'disabled' : ''}>コインでお世話</button><button data-action="care-source" data-source="time" aria-pressed="${!useCoins}" ${busy ? 'disabled' : ''}>聴いた時間でお世話</button></div><p class="pet-sheet-sub">${useCoins ? `所持 <b>🪙 ${coins} コイン</b> · 1回100コイン` : `使える時間 <b>${listened(save.bankSeconds)}</b>`}</p>${useCoins ? '' : `<div class="pet-care-amounts" role="group" aria-label="お世話に使う時間">${timeAmounts}</div>`}<p class="pet-care-preview">${preview}</p><div class="pet-care-list">${[['food','◒','ごはん',`体格 +${gain} · 大きな体に育つ`],['power','✦','パワー',`パワー +${gain} · 力強い姿に育つ`],['brain','✿','かしこさ',`かしこさ +${gain} · 不思議な姿に育つ`]].map(([type,icon,title,desc]) => `<button class="pet-care-row" data-action="spend" data-type="${type}" ${busy || rules.ended(pet) || !enough ? 'disabled' : ''}><span class="pet-care-icon ${type}">${icon}</span><span><b>${title}</b><small>${desc}</small></span><strong>${busy ? '…' : useCoins ? '100コイン' : minutes(seconds) + '使う'}</strong></button>`).join('')}</div><p class="pet-sheet-note">アイテムで能力と進化の方向が育ちます。<br>生存時間は、英語を聴くと回復します。</p><p class="pet-sheet-note">${useCoins ? '会話チャレンジの初回正解10問で、お世話1回ぶん。<br>不正解は−3コイン。一度間違えた問題は正解しても加算なし。残高は0未満になりません。' : 'お世話に使った時間でレベルが上がる。<br>残った時間は、明日にも持ち越せる。'}</p>`;
     }
-    if (sheet === 'rules') content = `<h2 id="petSheetTitle">この子との暮らし</h2><p>会話チャレンジは初回正解＋10・不正解−3コイン。一度間違えた問題は、その後に正解してもコインは増えません。100コインでお世話1回、選んだ数値＋1になります。ごはんは体格、パワーは力強さ、かしこさは不思議な姿への成長を助けます。30分聴くと生存時間が12時間ぶん回復します（上限24時間）。</p><p>英語を聴くと、使える時間が貯まります。その時間をお世話に使うと成長します。5分・30分・1時間から選べて、5分ごとに選んだ数値が1増えます。例えば30分を貯めて5分のお世話を6回すると、Lv.1からLv.2になります。アイテムで選んだ能力が育ち、進化した姿に反映されます。生存時間は経過時間に合わせて減り、0になると死亡します。30分未満も秒単位で回復します。5分なら2時間、10分なら4時間、1時間なら24時間ぶん回復します。聴いている間も時間は進みます。ごはん・パワー・かしこさのお世話では生存時間は回復しません。最初は24時間から始まります。アプリを閉じている間も時間は進みます。</p><p>レベルが上がるほどお部屋は荒廃します。体格・パワー・かしこさの育て方で進化が分岐。1レベルごとに姿が進化し、10段階すべてを図鑑に残します。Lv.10で旅立ちを見送ったら、次の相棒を10属性から選べます。コイン・使える時間・学習記録は引き継ぎます。</p><table class="pet-rules-table"><caption>次の1レベルに必要なお世話の時間</caption>${rules.bands.map((min, i) => `<tr><th>Lv.${i + 1} → ${i + 2}</th><td>${minutes(min * 60)}</td></tr>`).join('')}</table><p class="pet-sheet-note">端末ごとに保存。ブラウザのデータを消すと、この端末の図鑑に戻れなくなります。外部YouTubeの埋め込み再生は集計に含みません。</p>`;
+    if (sheet === 'rules') content = `<h2 id="petSheetTitle">この子との暮らし</h2><p>会話チャレンジは初回正解＋10・不正解−3コイン。一度間違えた問題は、その後に正解してもコインは増えません。100コインでお世話1回、選んだ数値＋1になります。ごはんは体格、パワーは力強さ、かしこさは不思議な姿への成長を助けます。30分聴くと生存時間が12時間ぶん回復します（上限24時間）。</p><p>英語を聴くと、使える時間が貯まります。その時間をお世話に使うと成長します。5分・30分・1時間か「全部使う」を選べます。5分ごとに選んだ数値が1増え、5分未満の端数は残ります。例えば30分を貯めて5分のお世話を6回すると、Lv.1からLv.2になります。アイテムで選んだ能力が育ち、進化した姿に反映されます。生存時間は経過時間に合わせて減り、0になると死亡します。30分未満も秒単位で回復します。5分なら2時間、10分なら4時間、1時間なら24時間ぶん回復します。聴いている間も時間は進みます。ごはん・パワー・かしこさのお世話では生存時間は回復しません。最初は24時間から始まります。アプリを閉じている間も時間は進みます。</p><p>レベルが上がるほどお部屋は荒廃します。体格・パワー・かしこさの育て方で進化が分岐。1レベルごとに姿が進化し、10段階すべてを図鑑に残します。Lv.10で旅立ちを見送ったら、次の相棒を10属性から選べます。コイン・使える時間・学習記録は引き継ぎます。</p><table class="pet-rules-table"><caption>次の1レベルに必要なお世話の時間</caption>${rules.bands.map((min, i) => `<tr><th>Lv.${i + 1} → ${i + 2}</th><td>${minutes(min * 60)}</td></tr>`).join('')}</table><p class="pet-sheet-note">端末ごとに保存。ブラウザのデータを消すと、この端末の図鑑に戻れなくなります。外部YouTubeの埋め込み再生は集計に含みません。</p>`;
     if (sheet === 'records') {
       const days = Array.from({ length: 7 }, (_, i) => rules.dayKey(now() - (6 - i) * 86400000));
       const today = rules.dayKey(now()), daily = { ...save.daily, [today]: listening().today };
@@ -301,7 +310,7 @@
     if(sheet === 'departure') content='<h2 id="petSheetTitle">そろそろ、旅に出よう。</h2><div class="pet-departure-portrait">'+portrait(pet,pet.forms.at(-1),{still:true})+'</div><p class="pet-sheet-sub">Lv.10まで育ててくれて、ありがとう。<br>この子と過ごした時間と、進化した姿は図鑑に残ります。</p><button data-action="depart" class="pet-primary" '+(busy?'disabled':'')+'>いってらっしゃい</button><p class="pet-sheet-note">使える時間 '+listened(save.bankSeconds)+' は次の相棒へ。</p>';
     return `<div class="pet-sheet-backdrop" data-action="dismiss"><section class="pet-sheet" role="dialog" aria-modal="true" aria-labelledby="petSheetTitle"><div class="pet-sheet-handle"></div><button class="pet-sheet-close" data-action="dismiss" aria-label="閉じる">×</button>${content}</section></div>`;
   }
-  function showSheet(type) { if (type === 'care') { careSeconds = 300; careSource = 'coins'; } sheet = type; render(); overlay.querySelector('.pet-sheet button:not(:disabled)')?.focus(); }
+  function showSheet(type) { if (type === 'care') { careAmount = 300; careSource = 'coins'; } sheet = type; render(); overlay.querySelector('.pet-sheet button:not(:disabled)')?.focus(); }
   function toast(text) { const el = document.getElementById('petToast'); if (!el) return; el.textContent = text; el.classList.add('visible'); setTimeout(() => el.classList.remove('visible'), 3000); }
   async function care(type) {
     if (busy) return;
@@ -310,20 +319,25 @@
     const key = 'petAction:' + device + ':' + petId + ':' + type + ':' + careSource;
     const pending = local(key), requestId = (typeof pending === 'string' ? pending : pending?.requestId) || uid();
     const payment = pending?.payment || careSource;
-    const seconds = payment === 'coins' ? 300 : typeof pending === 'string' ? 300 : pending?.seconds || careSeconds;
-    local(key, { requestId, seconds, payment });
+    const useAll = pending?.useAll ?? (!pending && payment === 'time' && careAmount === 'all');
+    const seconds = payment === 'coins' || typeof pending === 'string' ? 300 : pending?.seconds ?? selectedCareSeconds();
+    local(key, { requestId, seconds, payment, useAll });
     const beforeLevel = rules.progress(rules.growth(current())).level;
     let notice = '', reward = '', succeeded = false;
     try {
       await flush();
-      const value = await request('/care', { type, petId, requestId, seconds, payment });
+      const value = await request('/care', { type, petId, requestId, seconds, payment, useAll });
       local(key, null); accept(value); sheet = ''; render();
       succeeded = true;
       reward = `${{ food: '体格', power: 'パワー', brain: 'かしこさ' }[type]} +${seconds / 300}`;
       const afterLevel = rules.progress(rules.growth(current())).level;
       if (type !== 'restart' && afterLevel > beforeLevel) reward += ` · Lv.${afterLevel}！`;
       notice = type === 'restart' ? '新しい子を迎えました。' : reward;
-    } catch (e) { if (e.status && e.status < 500) local(key, null); notice = e.status ? e.message : '操作を確認できませんでした。もう一度押すと同じ操作を確認します。'; }
+    } catch (e) {
+      if (e.status && e.status < 500) local(key, null);
+      if (useAll && e.status === 409) await load();
+      notice = e.status ? e.message : '操作を確認できませんでした。もう一度押すと同じ操作を確認します。';
+    }
     finally {
       busy = false; render();
       if (succeeded && type !== 'restart' && overlay && mode === 'room' && !sheet && current()?.id === petId) {
@@ -379,7 +393,12 @@
     else if (action === 'spend') care(button.dataset.type);
     else if (action === 'care-source' && !busy) { careSource = button.dataset.source; render(); }
     else if (action === 'challenge') { close(); window.startConversationGame?.(); }
-    else if (action === 'care-amount' && !busy) { careSeconds = Number(button.dataset.seconds); render(); overlay.querySelector(`[data-action="care-amount"][data-seconds="${careSeconds}"]`)?.focus({ preventScroll: true }); }
+    else if (action === 'care-amount' && !busy) {
+      const amount = button.dataset.seconds;
+      careAmount = amount === 'all' ? amount : Number(amount);
+      render();
+      overlay.querySelector(`[data-action="care-amount"][data-seconds="${amount}"]`)?.focus({ preventScroll: true });
+    }
     else if (action === 'restart') { mode='choose';sheet='';render(); }
     else if (action === 'choose-element' && !busy) { chosenElement=button.dataset.element;render(); }
     else if (action === 'select') lifecycle('select');

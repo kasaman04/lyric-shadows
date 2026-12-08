@@ -7,7 +7,7 @@ class Clock extends Date {static now(){return stamp;}}
 function fixture(hours=24){const s=createState(stamp),p=newPet(stamp-24*HOUR,'grass');p.lifeExpiresAt=stamp+hours*HOUR;s.pets.push(p);s.bankSeconds=3600;return s;}
 function ui(state){
  const badge={textContent:''},context={window:{PetRules:rules,PetArt:art,ListeningTime:require('../public/listening-time')},Date:Clock,crypto:{randomUUID:()=> 'test-id'},document:{querySelectorAll:selector=>selector==='[data-listening-time]'?[]:[badge],getElementById:()=>null}};
- const source=fs.readFileSync(require.resolve('../public/pet.js'),'utf8').replace('  window.PetGame = { initialize,','  window.PetTest={setState(s){save=s;},room,sheetContent,updateBadge,setSheet(s){sheet=s;},setSource(s){careSource=s;},pendingPlayback};\n  window.PetGame = { initialize,');
+ const source=fs.readFileSync(require.resolve('../public/pet.js'),'utf8').replace('  window.PetGame = { initialize,','  window.PetTest={setState(s){save=s;},room,sheetContent,updateBadge,setSheet(s){sheet=s;},setSource(s){careSource=s;},setAmount(amount){careAmount=amount;},pendingPlayback};\n  window.PetGame = { initialize,');
  vm.runInNewContext(source,context);const view=context.window.PetTest;view.setState(state);view.badge=badge;return view;
 }
 test('survival percentage follows the listening deadline and clamps at 0 and 100',()=>{
@@ -48,6 +48,34 @@ test('care choices and rules explain growth instead of hunger, for both payment 
   assert.match(html,/アイテムで能力と進化の方向が育ちます/);assert.match(html,/生存時間は、英語を聴くと回復/);assert.doesNotMatch(html,/おなか|全回復/);
  }
  view.setSheet('rules');assert.doesNotMatch(view.sheetContent(),/おなか|お腹/);assert.match(view.sheetContent(),/30分未満も秒単位で回復/);
+});
+test('all listening time spends whole five-minute units and previews the chosen item', () => {
+ const state = fixture(), pet = state.pets[0], view = ui(state);
+ view.setSheet('care');
+ assert.doesNotMatch(view.sheetContent(), /全部使う/);
+ view.setSource('time');
+ state.bankSeconds = 299.5;
+ assert.match(view.sheetContent(), /data-seconds="all"[^>]*disabled[^>]*>全部使う/);
+
+ state.bankSeconds = 5825.5;
+ view.setAmount('all');
+ const html = view.sheetContent();
+ assert.match(html, /data-seconds="all" aria-pressed="true"[ ]*>全部使う/);
+ assert.match(html, /Lv[.]1 → 3/);
+ assert.match(html, /かしこさ [+]19/);
+ assert.match(html, /1時間35分使う/);
+
+ const care = { type: 'brain', payment: 'time', useAll: true, seconds: 5700, petId: pet.id, requestId: 'spend-all-listening-001' };
+ assert.throws(() => action(state, { ...care, seconds: 5825.5 }, stamp), { status: 400 });
+ assert.throws(() => action(state, { ...care, payment: 'coins' }, stamp), { status: 400 });
+ assert.throws(() => action(state, { ...care, seconds: 6000 }, stamp), { status: 409 });
+ assert.equal(state.bankSeconds, 5825.5);
+ action(state, care, stamp);
+ action(state, care, stamp);
+ assert.equal(state.bankSeconds, 125.5);
+ assert.equal(pet.growthSeconds, 5700);
+ assert.equal(pet.stats.brain, 19);
+ assert.deepEqual(pet.forms.map(form => form.stats.brain), [0, 6, 18]);
 });
 test('eating animation rewards body growth without animating the survival gauge',()=>{
  let meterQueries=0;const reward={textContent:''},speech={textContent:''};
