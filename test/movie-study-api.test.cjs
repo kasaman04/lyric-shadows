@@ -22,10 +22,11 @@ test('movie counts persist across midnight and server restarts, with idempotent 
   const reloaded=await new PetStore({remote,clock:()=>now}).transact('movie-api-device-0001');
   assert.equal(ledgerCounts(reloaded.movieStudy)['eternal-train'],17);
   assert.equal(reloaded.totalSeconds,0);assert.equal(reloaded.pets.length,0);
-  const shorts={baseline:{'real-random-01':4},replicas:{'movie-api-writer-0003':{'real-street-01':2,'real-daily-01':1,'real-date-01':1}}};
+  const shorts={baseline:{'real-random-01':4},replicas:{'movie-api-writer-0003':{'real-street-01':2,'real-daily-01':1,'real-date-01':1,'real-phrase-01':1}}};
   assert.equal((await post(shorts)).status,200);
   const mixed=ledgerCounts(await (await fetch(url)).json());
   assert.equal(mixed['real-random-01'],4);assert.equal(mixed['real-street-01'],2);assert.equal(mixed['real-daily-01'],1);assert.equal(mixed['real-date-01'],1);
+  assert.equal(mixed['real-phrase-01'],1);
   assert.equal(mixed['eternal-train'],17,'shorts preserve existing movie counts');
   const refreshedDates={baseline:{'real-date-01':20,'real-date-02':20,'real-date-03':20,'real-date-04':20},replicas:{'movie-api-writer-0004':{'real-date-05':1,'real-date-06':1,'real-date-07':1,'real-date-08':1}}};
   assert.equal((await post(refreshedDates)).status,200);
