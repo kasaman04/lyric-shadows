@@ -24,6 +24,23 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void progress.sync?.();});
   setInterval(()=>{if(deviceId&&!document.hidden)void progress.sync?.();},15000);
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function phrasePattern(scene){
+    if(scene.category!=='phrase')return null;
+    const phrase=scene.title.trim().replace(/[.!?]+$/,'');
+    const words=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’']").replace(/\s+/g,'\\s+');
+    return words?new RegExp('(\\b'+words+'\\b)','i'):null;
+  }
+  function renderEnglishCaption(element,text,pattern){
+    const parts=pattern?text.split(pattern):[text];
+    if(parts.length===1){element.textContent=text;return;}
+    element.replaceChildren(...parts.map((part,index)=>{
+      if(index%2===0)return part;
+      const phrase=document.createElement('strong');
+      phrase.className='caption-target-phrase';
+      phrase.textContent=part;
+      return phrase;
+    }));
+  }
   function mount(root,options){
     let destroyed=false;
     const lifetime=new AbortController();
@@ -104,7 +121,7 @@
     window.PetPlayback?.watch(video);
     q('.topbar').insertAdjacentHTML('afterbegin','<button class="movie-back" type="button" aria-label="映画一覧に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>');q('.movie-back').setAttribute('aria-label',options.backLabel||'映画一覧に戻る');q('.movie-back').onclick=()=>options.home();
     q('.work-title').textContent=scene.displayWork||scene.work;q('.scene-title').textContent=scene.title;q('.scene-description').textContent=`${scene.description} · ${format(Math.ceil(scene.duration))}`;
-    const player={scene,index,section,q,video,lastCue:-2,userPaused:false,pass:progressApi.createPass()};
+    const player={scene,index,section,q,video,phrasePattern:phrasePattern(scene),lastCue:-2,userPaused:false,pass:progressApi.createPass()};
     q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
     q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce((options.kind==='shorts'?{both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:'アプリの字幕を非表示（英語は動画内）'}:{both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:'字幕を非表示'})[captionMode]);};
@@ -131,7 +148,9 @@
     const time=p.video.currentTime;p.q('.elapsed').textContent=format(time);p.q('.seek').value=time;p.q('.seek').setAttribute('aria-valuetext',`${format(time)} / ${format(Math.ceil(p.scene.duration))}`);
     const index=p.scene.captions.findIndex(c=>time>=c.start&&time<c.end);
     if(index===p.lastCue)return;p.lastCue=index;
-    const cue=p.scene.captions[index];p.q('.caption-en').textContent=cue?.en||'';p.q('.caption-ja').textContent=cue?.ja||'';
+    const cue=p.scene.captions[index];
+    renderEnglishCaption(p.q('.caption-en'),cue?.en||'',p.phrasePattern);
+    p.q('.caption-ja').textContent=cue?.ja||'';
     const foreign=Boolean(cue?.language&&cue.language!=='en');
     p.q('.caption-en').hidden=!cue||foreign||!cue.en||!['both','en'].includes(captionMode);
     p.q('.caption-ja').hidden=!cue||captionMode==='off'||(!foreign&&!['both','ja'].includes(captionMode));
