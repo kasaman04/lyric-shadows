@@ -5891,644 +5891,599 @@
     "subtitleVerification": "Public English captions checked against local word-level recognition and source frames; Japanese translation reviewed; no full human listening audit"
   },
   {
-    "id": "real-phrase-01",
+    "id": "real-phrase-11",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Late Night with Seth Meyers",
-    "title": "Fair enough.",
-    "description": "相手の理由を聞いて納得するとき",
-    "duration": 7.49,
-    "source": "https://www.youtube.com/watch?v=YCUCVXUln1E&t=169s",
-    "sourceStart": 169.94,
-    "sourceEnd": 177.43,
-    "creator": "Late Night with Seth Meyers",
-    "sourceVideoId": "YCUCVXUln1E",
+    "displayWork": "フレーズ · Good Mythical Morning",
+    "title": "I'll be honest with you.",
+    "description": "率直な感想を伝えるとき",
+    "duration": 9.38,
+    "source": "https://www.youtube.com/watch?v=qB0DeQ9SJY4&t=1295s",
+    "sourceStart": 1295.76,
+    "sourceEnd": 1305.14,
+    "creator": "Good Mythical Morning",
+    "sourceVideoId": "qB0DeQ9SJY4",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-01.mp4",
-    "poster": "/real-shorts/posters/real-phrase-01.jpg",
+    "video": "/real-shorts/media/real-phrase-11.mp4",
+    "poster": "/real-shorts/posters/real-phrase-11.jpg",
     "captions": [
       {
-        "id": "real-phrase-01-cue-001",
-        "start": 0.16,
-        "end": 1.66,
-        "speechText": "But you know what made it easier?",
+        "id": "real-phrase-11-cue-001",
+        "start": 0.26,
+        "end": 4.91,
+        "speechText": "There were a couple of bites in there where I felt like I got too much chocolate.",
         "language": "en",
-        "en": "But you know what made it easier?",
-        "ja": "でも、何で気が楽になったと思う？"
+        "en": "There were a couple of bites in there where I felt like I got too much chocolate.",
+        "ja": "何口か、チョコが多すぎるって感じたんだ。"
       },
       {
-        "id": "real-phrase-01-cue-002",
-        "start": 1.85,
-        "end": 3.18,
-        "speechText": "Being a younger dad.",
+        "id": "real-phrase-11-cue-002",
+        "start": 6.34,
+        "end": 7.49,
+        "speechText": "I'll be honest with you.",
         "language": "en",
-        "en": "Being a younger dad.",
-        "ja": "自分のほうが若いパパになれるってこと。"
+        "en": "I'll be honest with you.",
+        "ja": "正直そう思ったよ。"
       },
       {
-        "id": "real-phrase-01-cue-003",
-        "start": 5.12,
-        "end": 6.79,
-        "speechText": "Fair enough, fair enough.",
+        "id": "real-phrase-11-cue-003",
+        "start": 7.65,
+        "end": 9.22,
+        "speechText": "So, all right. I agree. Right there.",
         "language": "en",
-        "en": "Fair enough, fair enough.",
-        "ja": "そっか、なるほどね。"
+        "en": "So, all right. I agree. Right there.",
+        "ja": "うん、そうだね。ちょうどその辺だね。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-02",
+    "id": "real-phrase-12",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · The Tonight Show Starring Jimmy Fallon",
-    "title": "Here's the thing.",
-    "description": "事情を切り出すとき",
-    "duration": 12.5,
-    "source": "https://www.youtube.com/watch?v=9qDW_ZKpvxI&t=1100s",
-    "sourceStart": 1100.98,
-    "sourceEnd": 1113.48,
-    "creator": "The Tonight Show Starring Jimmy Fallon",
-    "sourceVideoId": "9qDW_ZKpvxI",
+    "displayWork": "フレーズ · The Hollywood Reporter",
+    "title": "That rings a bell.",
+    "description": "名前などに聞き覚えがあるとき",
+    "duration": 6.85,
+    "source": "https://www.youtube.com/watch?v=OSZufYmx4yg&t=360s",
+    "sourceStart": 360.84,
+    "sourceEnd": 367.69,
+    "creator": "The Hollywood Reporter",
+    "sourceVideoId": "OSZufYmx4yg",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-02.mp4",
-    "poster": "/real-shorts/posters/real-phrase-02.jpg",
+    "video": "/real-shorts/media/real-phrase-12.mp4",
+    "poster": "/real-shorts/posters/real-phrase-12.jpg",
     "captions": [
       {
-        "id": "real-phrase-02-cue-001",
-        "start": 0.14,
-        "end": 3.58,
-        "speechText": "So you didn't turn down the Super Bowl because of performance footage?",
+        "id": "real-phrase-12-cue-001",
+        "start": 0.15,
+        "end": 1.26,
+        "speechText": "Oh, would that be Milo?",
         "language": "en",
-        "en": "So you didn't turn down the Super Bowl because of performance footage?",
-        "ja": "じゃあ、パフォーマンス映像のことでスーパーボウルを断ったわけじゃない？"
+        "en": "Oh, would that be Milo?",
+        "ja": "あ、それってマイロかな？"
       },
       {
-        "id": "real-phrase-02-cue-002",
-        "start": 4.24,
-        "end": 4.76,
+        "id": "real-phrase-12-cue-002",
+        "start": 1.56,
+        "end": 1.78,
         "speechText": "No.",
         "language": "en",
         "en": "No.",
-        "ja": "ううん。"
+        "ja": "違う。"
       },
       {
-        "id": "real-phrase-02-cue-003",
-        "start": 5.29,
-        "end": 7.0,
-        "speechText": "No, no. Well, here's the thing.",
+        "id": "real-phrase-12-cue-003",
+        "start": 1.94,
+        "end": 3.34,
+        "speechText": "Oh, would it be Chrissy?",
         "language": "en",
-        "en": "No, no. Well, here's the thing.",
-        "ja": "ううん、違うよ。事情を話すとね。"
+        "en": "Oh, would it be Chrissy?",
+        "ja": "あ、クリッシーかな？"
       },
       {
-        "id": "real-phrase-02-cue-004",
-        "start": 7.82,
-        "end": 10.36,
-        "speechText": "Like, Jay-Z has always been very good to me.",
+        "id": "real-phrase-12-cue-004",
+        "start": 3.54,
+        "end": 4.03,
+        "speechText": "It was Chrissy, yeah.",
         "language": "en",
-        "en": "Like, Jay-Z has always been very good to me.",
-        "ja": "ジェイ・Zにはずっとよくしてもらってるの。"
+        "en": "It was Chrissy, yeah.",
+        "ja": "そう、クリッシー。"
       },
       {
-        "id": "real-phrase-02-cue-005",
-        "start": 10.41,
-        "end": 12.34,
-        "speechText": "Yes. Our teams are really close.",
+        "id": "real-phrase-12-cue-005",
+        "start": 4.07,
+        "end": 6.53,
+        "speechText": "Okay, maybe that rings a bell.",
         "language": "en",
-        "en": "Yes. Our teams are really close.",
-        "ja": "うん。お互いのチームもすごく仲がいいし。"
+        "en": "Okay, maybe that rings a bell.",
+        "ja": "ああ、なんか聞き覚えあるかも。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-03",
+    "id": "real-phrase-13",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · First Dates",
-    "title": "Go for it.",
-    "description": "相手に「どうぞ」と促すとき",
-    "duration": 10.77,
-    "source": "https://www.youtube.com/watch?v=OoHIiLVcDfs&t=75s",
-    "sourceStart": 75.29,
-    "sourceEnd": 86.06,
-    "creator": "First Dates",
-    "sourceVideoId": "OoHIiLVcDfs",
+    "displayWork": "フレーズ · The Tonight Show Starring Jimmy Fallon",
+    "title": "Long story short",
+    "description": "長い経緯を手短にまとめるとき",
+    "duration": 12.6,
+    "source": "https://www.youtube.com/watch?v=FdtEisi8Krw&t=51s",
+    "sourceStart": 51.17,
+    "sourceEnd": 63.77,
+    "creator": "The Tonight Show Starring Jimmy Fallon",
+    "sourceVideoId": "FdtEisi8Krw",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-03.mp4",
-    "poster": "/real-shorts/posters/real-phrase-03.jpg",
+    "video": "/real-shorts/media/real-phrase-13.mp4",
+    "poster": "/real-shorts/posters/real-phrase-13.jpg",
     "captions": [
       {
-        "id": "real-phrase-03-cue-001",
-        "start": 0.11,
-        "end": 2.63,
-        "speechText": "Would you guys like to see each other again?",
+        "id": "real-phrase-13-cue-001",
+        "start": 0.12,
+        "end": 2.41,
+        "speechText": "But if you didn't finish the puzzle,",
         "language": "en",
-        "en": "Would you guys like to see each other again?",
-        "ja": "お二人はまた会いたいですか？"
+        "en": "But if you didn't finish the puzzle,",
+        "ja": "でも、パズルを完成できなかったら、"
       },
       {
-        "id": "real-phrase-03-cue-002",
-        "start": 3.81,
-        "end": 4.69,
-        "speechText": "Can I go first?",
+        "id": "real-phrase-13-cue-002",
+        "start": 2.49,
+        "end": 4.85,
+        "speechText": "You had to write your own name down at Tribal.",
         "language": "en",
-        "en": "Can I go first?",
-        "ja": "私から言ってもいい？"
+        "en": "You had to write your own name down at Tribal.",
+        "ja": "部族会議で自分の名前に投票しなきゃいけなかった。"
       },
       {
-        "id": "real-phrase-03-cue-003",
-        "start": 5.13,
-        "end": 5.72,
-        "speechText": "Go for it.",
+        "id": "real-phrase-13-cue-003",
+        "start": 6.67,
+        "end": 11.34,
+        "speechText": "Long story short, you voted yourself off of Survivor 50.",
         "language": "en",
-        "en": "Go for it.",
-        "ja": "どうぞ。"
+        "en": "Long story short, you voted yourself off of Survivor 50.",
+        "ja": "要するに、自分に投票して『サバイバー50』を脱落したってことだね。"
       },
       {
-        "id": "real-phrase-03-cue-004",
-        "start": 6.35,
-        "end": 6.83,
-        "speechText": "Okay.",
+        "id": "real-phrase-13-cue-004",
+        "start": 11.84,
+        "end": 12.38,
+        "speechText": "Yeah.",
         "language": "en",
-        "en": "Okay.",
-        "ja": "うん。"
-      },
-      {
-        "id": "real-phrase-03-cue-005",
-        "start": 9.49,
-        "end": 10.46,
-        "speechText": "I don't think this is for me.",
-        "language": "en",
-        "en": "I don't think this is for me.",
-        "ja": "私は、ちょっと違うかなって思った。"
+        "en": "Yeah.",
+        "ja": "そう。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-04",
+    "id": "real-phrase-14",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Yes Theory",
-    "title": "I hear you.",
-    "description": "相手の事情を受け止めるとき",
-    "duration": 12.5,
-    "source": "https://www.youtube.com/watch?v=2Qrxj5N_eYE&t=1180s",
-    "sourceStart": 1180.54,
-    "sourceEnd": 1193.04,
-    "creator": "Yes Theory",
-    "sourceVideoId": "2Qrxj5N_eYE",
+    "displayWork": "フレーズ · Ink Master",
+    "title": "Hang in there.",
+    "description": "大変そうな相手にもう少しと励ますとき",
+    "duration": 6.47,
+    "source": "https://www.youtube.com/watch?v=ZqUZfg3TKvk&t=1032s",
+    "sourceStart": 1032.27,
+    "sourceEnd": 1038.74,
+    "creator": "Ink Master",
+    "sourceVideoId": "ZqUZfg3TKvk",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-04.mp4",
-    "poster": "/real-shorts/posters/real-phrase-04.jpg",
+    "video": "/real-shorts/media/real-phrase-14.mp4",
+    "poster": "/real-shorts/posters/real-phrase-14.jpg",
     "captions": [
       {
-        "id": "real-phrase-04-cue-001",
-        "start": 0.18,
-        "end": 3.33,
-        "speechText": "Is there any chance you would host me tonight?",
+        "id": "real-phrase-14-cue-001",
+        "start": 0.21,
+        "end": 1.27,
+        "speechText": "Dude, hang in there.",
         "language": "en",
-        "en": "Is there any chance you would host me tonight?",
-        "ja": "今夜、泊めてもらえたりしませんか？"
+        "en": "Dude, hang in there.",
+        "ja": "ねえ、もうちょっと頑張って。"
       },
       {
-        "id": "real-phrase-04-cue-002",
-        "start": 4.08,
-        "end": 4.76,
-        "speechText": "Probably not.",
+        "id": "real-phrase-14-cue-002",
+        "start": 1.29,
+        "end": 2.26,
+        "speechText": "You're twitching.",
         "language": "en",
-        "en": "Probably not.",
-        "ja": "たぶん無理かな。"
+        "en": "You're twitching.",
+        "ja": "体がピクッと動いてるよ。"
       },
       {
-        "id": "real-phrase-04-cue-003",
-        "start": 4.82,
-        "end": 5.3,
-        "speechText": "Probably not?",
-        "language": "en",
-        "en": "Probably not?",
-        "ja": "無理そうですか？"
-      },
-      {
-        "id": "real-phrase-04-cue-004",
-        "start": 5.32,
-        "end": 6.37,
-        "speechText": "My girlfriend is not into…",
-        "language": "en",
-        "en": "My girlfriend is not into…",
-        "ja": "彼女がそういうのはちょっと……"
-      },
-      {
-        "id": "real-phrase-04-cue-005",
-        "start": 6.38,
-        "end": 8.9,
-        "speechText": "Ah, your girlfriend. Yeah, I hear you.",
-        "language": "en",
-        "en": "Ah, your girlfriend. Yeah, I hear you.",
-        "ja": "ああ、彼女さんが。うん、事情は分かります。"
-      },
-      {
-        "id": "real-phrase-04-cue-006",
-        "start": 8.96,
-        "end": 12.2,
-        "speechText": "You saved me anyways here on the run, so I appreciate you.",
-        "language": "en",
-        "en": "You saved me anyways here on the run, so I appreciate you.",
-        "ja": "とにかく、ここまで助けてくれて感謝してます。"
-      }
-    ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
-  },
-  {
-    "id": "real-phrase-05",
-    "category": "phrase",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · JOLLY",
-    "title": "I wouldn't say that.",
-    "description": "やわらかく異議を伝えるとき",
-    "duration": 7.06,
-    "source": "https://www.youtube.com/watch?v=_7qNqt_nn-Q&t=46s",
-    "sourceStart": 46.8,
-    "sourceEnd": 53.86,
-    "creator": "JOLLY",
-    "sourceVideoId": "_7qNqt_nn-Q",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-05.mp4",
-    "poster": "/real-shorts/posters/real-phrase-05.jpg",
-    "captions": [
-      {
-        "id": "real-phrase-05-cue-001",
-        "start": 0.2,
-        "end": 2.3,
-        "speechText": "I've never had pizza like this.",
-        "language": "en",
-        "en": "I've never had pizza like this.",
-        "ja": "こんなピザ、食べたことないよ。"
-      },
-      {
-        "id": "real-phrase-05-cue-002",
-        "start": 2.66,
-        "end": 3.84,
-        "speechText": "This is standard for Chicago?",
-        "language": "en",
-        "en": "This is standard for Chicago?",
-        "ja": "シカゴではこれが普通なの？"
-      },
-      {
-        "id": "real-phrase-05-cue-003",
-        "start": 3.86,
-        "end": 5.18,
-        "speechText": "Uh, I wouldn't say that.",
-        "language": "en",
-        "en": "Uh, I wouldn't say that.",
-        "ja": "うーん、普通とまでは言わないかな。"
-      },
-      {
-        "id": "real-phrase-05-cue-004",
-        "start": 5.32,
-        "end": 5.99,
-        "speechText": "Okay, okay.",
-        "language": "en",
-        "en": "Okay, okay.",
-        "ja": "そっか、そっか。"
-      },
-      {
-        "id": "real-phrase-05-cue-005",
-        "start": 6.14,
-        "end": 6.89,
-        "speechText": "All right, let's dig.",
-        "language": "en",
-        "en": "All right, let's dig.",
-        "ja": "じゃあ、食べよう。"
-      }
-    ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
-  },
-  {
-    "id": "real-phrase-06",
-    "category": "phrase",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Jubilee",
-    "title": "It happens.",
-    "description": "謝っている相手を安心させるとき",
-    "duration": 8.36,
-    "source": "https://www.youtube.com/watch?v=jR6EfvAeIQU&t=273s",
-    "sourceStart": 273.29,
-    "sourceEnd": 281.65,
-    "creator": "Jubilee",
-    "sourceVideoId": "jR6EfvAeIQU",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-06.mp4",
-    "poster": "/real-shorts/posters/real-phrase-06.jpg",
-    "captions": [
-      {
-        "id": "real-phrase-06-cue-001",
-        "start": 0.24,
-        "end": 2.32,
-        "speechText": "Are you crying already?",
-        "language": "en",
-        "en": "Are you crying already?",
-        "ja": "もう泣いちゃった？"
-      },
-      {
-        "id": "real-phrase-06-cue-002",
-        "start": 3.29,
-        "end": 4.23,
-        "speechText": "Oh, yeah.",
-        "language": "en",
-        "en": "Oh, yeah.",
-        "ja": "ああ、うん。"
-      },
-      {
-        "id": "real-phrase-06-cue-003",
-        "start": 4.73,
+        "id": "real-phrase-14-cue-003",
+        "start": 2.81,
         "end": 5.15,
-        "speechText": "Sorry.",
+        "speechText": "My canvas has been twitching this whole entire time.",
         "language": "en",
-        "en": "Sorry.",
-        "ja": "ごめん。"
+        "en": "My canvas has been twitching this whole entire time.",
+        "ja": "お客さんがずっとピクピクしちゃってるの。"
       },
       {
-        "id": "real-phrase-06-cue-004",
-        "start": 5.26,
-        "end": 6.33,
-        "speechText": "Sorry. It happens.",
+        "id": "real-phrase-14-cue-004",
+        "start": 5.54,
+        "end": 6.24,
+        "speechText": "You got it.",
         "language": "en",
-        "en": "Sorry. It happens.",
-        "ja": "ごめんね。よくあることだよ。"
-      },
-      {
-        "id": "real-phrase-06-cue-005",
-        "start": 6.39,
-        "end": 7.27,
-        "speechText": "It happens all the time.",
-        "language": "en",
-        "en": "It happens all the time.",
-        "ja": "しょっちゅうあるよ。"
-      },
-      {
-        "id": "real-phrase-06-cue-006",
-        "start": 7.48,
-        "end": 8.24,
-        "speechText": "It's okay.",
-        "language": "en",
-        "en": "It's okay.",
-        "ja": "大丈夫。"
+        "en": "You got it.",
+        "ja": "大丈夫、いけるよ。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-07",
+    "id": "real-phrase-15",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · First We Feast",
-    "title": "You've got this.",
-    "description": "不安な相手を励ますとき",
-    "duration": 9.51,
-    "source": "https://www.youtube.com/watch?v=d5uhih_I7Jw&t=783s",
-    "sourceStart": 783.51,
-    "sourceEnd": 793.02,
-    "creator": "First We Feast",
-    "sourceVideoId": "d5uhih_I7Jw",
+    "displayWork": "フレーズ · TheEllenShow",
+    "title": "Fingers crossed.",
+    "description": "うまくいくように願うとき",
+    "duration": 10.78,
+    "source": "https://www.youtube.com/watch?v=-dVqEBcxXAk&t=816s",
+    "sourceStart": 816.2,
+    "sourceEnd": 826.98,
+    "creator": "TheEllenShow",
+    "sourceVideoId": "-dVqEBcxXAk",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-07.mp4",
-    "poster": "/real-shorts/posters/real-phrase-07.jpg",
+    "video": "/real-shorts/media/real-phrase-15.mp4",
+    "poster": "/real-shorts/posters/real-phrase-15.jpg",
     "captions": [
       {
-        "id": "real-phrase-07-cue-001",
-        "start": 0.19,
-        "end": 0.92,
-        "speechText": "Am I in danger?",
+        "id": "real-phrase-15-cue-001",
+        "start": 0.17,
+        "end": 2.91,
+        "speechText": "But yeah, I always fluff that line for some reason.",
         "language": "en",
-        "en": "Am I in danger?",
-        "ja": "これ、私ヤバいかな？"
+        "en": "But yeah, I always fluff that line for some reason.",
+        "ja": "でも、なぜかいつもあのセリフを噛んじゃうんだ。"
       },
       {
-        "id": "real-phrase-07-cue-002",
-        "start": 1.22,
-        "end": 2.45,
-        "speechText": "No, no. You're gonna be okay.",
+        "id": "real-phrase-15-cue-002",
+        "start": 3.0,
+        "end": 4.03,
+        "speechText": "Well, you'll get it.",
         "language": "en",
-        "en": "No, no. You're gonna be okay.",
-        "ja": "いやいや、大丈夫。"
+        "en": "Well, you'll get it.",
+        "ja": "きっとうまく言えるよ。"
       },
       {
-        "id": "real-phrase-07-cue-003",
-        "start": 2.66,
-        "end": 4.84,
-        "speechText": "Remember, you've prepared for this your whole life, all right?",
+        "id": "real-phrase-15-cue-003",
+        "start": 4.14,
+        "end": 4.57,
+        "speechText": "I'll try.",
         "language": "en",
-        "en": "Remember, you've prepared for this your whole life, all right?",
-        "ja": "今日のために一生準備してきたと思えばいいんだよ。"
+        "en": "I'll try.",
+        "ja": "頑張ってみる。"
       },
       {
-        "id": "real-phrase-07-cue-004",
-        "start": 4.88,
-        "end": 5.09,
+        "id": "real-phrase-15-cue-004",
+        "start": 4.78,
+        "end": 6.96,
+        "speechText": "I asked them to change it, but they were like, “No, we can’t.”.",
+        "language": "en",
+        "en": "I asked them to change it, but they were like, “No, we can’t.”.",
+        "ja": "変えてほしいって頼んだんだけど、「無理です」って。"
+      },
+      {
+        "id": "real-phrase-15-cue-005",
+        "start": 7.16,
+        "end": 7.4,
         "speechText": "Yeah.",
         "language": "en",
         "en": "Yeah.",
         "ja": "うん。"
       },
       {
-        "id": "real-phrase-07-cue-005",
-        "start": 5.12,
-        "end": 6.28,
-        "speechText": "You've got this, you've got this.",
+        "id": "real-phrase-15-cue-006",
+        "start": 7.6,
+        "end": 8.84,
+        "speechText": "So, fingers crossed.",
         "language": "en",
-        "en": "You've got this, you've got this.",
-        "ja": "君ならいける。大丈夫。"
+        "en": "So, fingers crossed.",
+        "ja": "だから、うまくいくといいな。"
       },
       {
-        "id": "real-phrase-07-cue-006",
-        "start": 6.36,
-        "end": 9.45,
-        "speechText": "Wow, that really was a punch in the face. I asked for it.",
+        "id": "real-phrase-15-cue-007",
+        "start": 9.16,
+        "end": 10.66,
+        "speechText": "Well, it'll be fun and exciting.",
         "language": "en",
-        "en": "Wow, that really was a punch in the face. I asked for it.",
-        "ja": "うわ、顔を殴られたみたい。自分から食べたんだけどね。"
+        "en": "Well, it'll be fun and exciting.",
+        "ja": "でも、きっとワクワクするし楽しいよ。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-08",
+    "id": "real-phrase-16",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · The Late Late Show with James Corden",
-    "title": "Tell me about it.",
-    "description": "相手の不満に「ほんとそれ」と返すとき",
-    "duration": 9.92,
-    "source": "https://www.youtube.com/watch?v=80HHrF5SYJQ&t=225s",
-    "sourceStart": 225.74,
-    "sourceEnd": 235.66,
-    "creator": "The Late Late Show with James Corden",
-    "sourceVideoId": "80HHrF5SYJQ",
+    "displayWork": "フレーズ · Heart Starts Pounding w/ Kaelyn Moore",
+    "title": "Keep me posted.",
+    "description": "その後どうなったか知らせてほしいとき",
+    "duration": 9.55,
+    "source": "https://www.youtube.com/watch?v=umnOSSWWNps&t=2942s",
+    "sourceStart": 2942.5,
+    "sourceEnd": 2952.05,
+    "creator": "Heart Starts Pounding w/ Kaelyn Moore",
+    "sourceVideoId": "umnOSSWWNps",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-08.mp4",
-    "poster": "/real-shorts/posters/real-phrase-08.jpg",
+    "video": "/real-shorts/media/real-phrase-16.mp4",
+    "poster": "/real-shorts/posters/real-phrase-16.jpg",
     "captions": [
       {
-        "id": "real-phrase-08-cue-001",
-        "start": 0.2,
-        "end": 2.69,
-        "speechText": "But when do you get to have, like, a cheat meal?",
+        "id": "real-phrase-16-cue-001",
+        "start": 0.1,
+        "end": 1.36,
+        "speechText": "I know. The door was moving.",
         "language": "en",
-        "en": "But when do you get to have, like, a cheat meal?",
-        "ja": "でも、ダイエットを気にせず食べていいのはいつ？"
+        "en": "I know. The door was moving.",
+        "ja": "分かる。ドアが勝手に動いてたし、"
       },
       {
-        "id": "real-phrase-08-cue-002",
-        "start": 2.77,
-        "end": 3.68,
-        "speechText": "I don't, ever.",
+        "id": "real-phrase-16-cue-002",
+        "start": 1.39,
+        "end": 2.8,
+        "speechText": "I found a bone in the backyard.",
         "language": "en",
-        "en": "I don't, ever.",
-        "ja": "そんな日は一度もないよ。"
+        "en": "I found a bone in the backyard.",
+        "ja": "裏庭で骨も見つけたんだ。"
       },
       {
-        "id": "real-phrase-08-cue-003",
-        "start": 4.26,
-        "end": 6.39,
-        "speechText": "You had way too many snacks back there.",
+        "id": "real-phrase-16-cue-003",
+        "start": 2.83,
+        "end": 4.54,
+        "speechText": "I’m like, “This is not going well, guys.”.",
         "language": "en",
-        "en": "You had way too many snacks back there.",
-        "ja": "楽屋にお菓子、置きすぎだよ。"
+        "en": "I’m like, “This is not going well, guys.”.",
+        "ja": "「これ、先が思いやられるな」って思ったよ。"
       },
       {
-        "id": "real-phrase-08-cue-004",
-        "start": 7.67,
-        "end": 8.68,
-        "speechText": "Tell me about it.",
+        "id": "real-phrase-16-cue-004",
+        "start": 4.67,
+        "end": 6.17,
+        "speechText": "Yeah, it’s fine.",
         "language": "en",
-        "en": "Tell me about it.",
-        "ja": "ほんとそれ。"
+        "en": "Yeah, it’s fine.",
+        "ja": "うん、まあ大丈夫だよ。"
       },
       {
-        "id": "real-phrase-08-cue-005",
-        "start": 8.72,
-        "end": 9.58,
-        "speechText": "I put blinders on.",
+        "id": "real-phrase-16-cue-005",
+        "start": 6.19,
+        "end": 7.41,
+        "speechText": "You have to keep me posted on that.",
         "language": "en",
-        "en": "I put blinders on.",
-        "ja": "見ないようにしたよ。"
+        "en": "You have to keep me posted on that.",
+        "ja": "その後どうなったか、絶対教えてね。"
+      },
+      {
+        "id": "real-phrase-16-cue-006",
+        "start": 7.42,
+        "end": 9.46,
+        "speechText": "I know. I feel like you’re gonna see something in there.",
+        "language": "en",
+        "en": "I know. I feel like you’re gonna see something in there.",
+        "ja": "ね。あの家で何か見そうな気がする。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   },
   {
-    "id": "real-phrase-09",
+    "id": "real-phrase-17",
     "category": "phrase",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · The Late Late Show with James Corden",
-    "title": "I'll give it a shot.",
-    "description": "勧められたことをやってみるとき",
-    "duration": 7.79,
-    "source": "https://www.youtube.com/watch?v=YjCipcNNXlI&t=104s",
-    "sourceStart": 104.88,
-    "sourceEnd": 112.67,
-    "creator": "The Late Late Show with James Corden",
-    "sourceVideoId": "YjCipcNNXlI",
+    "displayWork": "フレーズ · Late Night with Seth Meyers",
+    "title": "Now that you mention it",
+    "description": "言われて初めて思い当たるとき",
+    "duration": 10.13,
+    "source": "https://www.youtube.com/watch?v=MOyaPeSg3eQ&t=617s",
+    "sourceStart": 617.04,
+    "sourceEnd": 627.17,
+    "creator": "Late Night with Seth Meyers",
+    "sourceVideoId": "MOyaPeSg3eQ",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-09.mp4",
-    "poster": "/real-shorts/posters/real-phrase-09.jpg",
+    "video": "/real-shorts/media/real-phrase-17.mp4",
+    "poster": "/real-shorts/posters/real-phrase-17.jpg",
     "captions": [
       {
-        "id": "real-phrase-09-cue-001",
-        "start": 0.12,
-        "end": 2.52,
-        "speechText": "I'm joining the pit crew. What do we do first?",
+        "id": "real-phrase-17-cue-001",
+        "start": 0.1,
+        "end": 5.18,
+        "speechText": "And she videoed me having contractions.",
         "language": "en",
-        "en": "I'm joining the pit crew. What do we do first?",
-        "ja": "ピットクルーに加わるんだけど、最初は何をするの？"
+        "en": "And she videoed me having contractions.",
+        "ja": "母が私の陣痛の様子を撮ったの。"
       },
       {
-        "id": "real-phrase-09-cue-002",
+        "id": "real-phrase-17-cue-002",
+        "start": 5.26,
+        "end": 6.79,
+        "speechText": "Did you give her consent for the videoing?",
+        "language": "en",
+        "en": "Did you give her consent for the videoing?",
+        "ja": "撮影していいって言ったの？"
+      },
+      {
+        "id": "real-phrase-17-cue-003",
+        "start": 6.8,
+        "end": 8.61,
+        "speechText": "No, you know, now that you mention it.",
+        "language": "en",
+        "en": "No, you know, now that you mention it.",
+        "ja": "ううん、言われてみれば、許可してないね。"
+      }
+    ],
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
+  },
+  {
+    "id": "real-phrase-18",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Joshua Weissman",
+    "title": "It is what it is.",
+    "description": "いまの状況をそのまま受け入れるとき",
+    "duration": 6.41,
+    "source": "https://www.youtube.com/watch?v=Fye5U5VtgzM&t=1851s",
+    "sourceStart": 1851.72,
+    "sourceEnd": 1858.13,
+    "creator": "Joshua Weissman",
+    "sourceVideoId": "Fye5U5VtgzM",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-18.mp4",
+    "poster": "/real-shorts/posters/real-phrase-18.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-18-cue-001",
+        "start": 0.1,
+        "end": 2.07,
+        "speechText": "Jokes aside, though, I don't think it's bad.",
+        "language": "en",
+        "en": "Jokes aside, though, I don't think it's bad.",
+        "ja": "冗談はさておき、悪くないと思う。"
+      },
+      {
+        "id": "real-phrase-18-cue-002",
+        "start": 2.12,
+        "end": 4.09,
+        "speechText": "No, it is not bad at all. It's good.",
+        "language": "en",
+        "en": "No, it is not bad at all. It's good.",
+        "ja": "うん、全然悪くない。おいしいよ。"
+      },
+      {
+        "id": "real-phrase-18-cue-003",
+        "start": 4.16,
+        "end": 5.97,
+        "speechText": "It is what it is. Doesn't blow my mind.",
+        "language": "en",
+        "en": "It is what it is. Doesn't blow my mind.",
+        "ja": "まあ、こんなもんだね。感動するほどじゃない。"
+      }
+    ],
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
+  },
+  {
+    "id": "real-phrase-19",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · First We Feast",
+    "title": "So far, so good.",
+    "description": "今のところ順調だと伝えるとき",
+    "duration": 8.45,
+    "source": "https://www.youtube.com/watch?v=HnqCfxMtQCw&t=187s",
+    "sourceStart": 187.74,
+    "sourceEnd": 196.19,
+    "creator": "First We Feast",
+    "sourceVideoId": "HnqCfxMtQCw",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-19.mp4",
+    "poster": "/real-shorts/posters/real-phrase-19.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-19-cue-001",
+        "start": 0.07,
+        "end": 1.62,
+        "speechText": "Also great. Okay.",
+        "language": "en",
+        "en": "Also great. Okay.",
+        "ja": "これもおいしい。うん。"
+      },
+      {
+        "id": "real-phrase-19-cue-002",
+        "start": 1.71,
+        "end": 3.08,
+        "speechText": "I see another affirming nod.",
+        "language": "en",
+        "en": "I see another affirming nod.",
+        "ja": "また、うなずいてるね。"
+      },
+      {
+        "id": "real-phrase-19-cue-003",
+        "start": 3.13,
+        "end": 3.52,
+        "speechText": "Yeah.",
+        "language": "en",
+        "en": "Yeah.",
+        "ja": "うん。"
+      },
+      {
+        "id": "real-phrase-19-cue-004",
+        "start": 3.6,
+        "end": 4.45,
+        "speechText": "So far, so good.",
+        "language": "en",
+        "en": "So far, so good.",
+        "ja": "今のところ順調だね。"
+      },
+      {
+        "id": "real-phrase-19-cue-005",
+        "start": 4.5,
+        "end": 7.21,
+        "speechText": "Delicious. I know it's going to get bad, but…",
+        "language": "en",
+        "en": "Delicious. I know it's going to get bad, but…",
+        "ja": "おいしい。この先はキツくなるって分かってるけど……。"
+      },
+      {
+        "id": "real-phrase-19-cue-006",
+        "start": 7.24,
+        "end": 8.34,
+        "speechText": "Enjoy it while you have it.",
+        "language": "en",
+        "en": "Enjoy it while you have it.",
+        "ja": "いまのうちに楽しんで。"
+      }
+    ],
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
+  },
+  {
+    "id": "real-phrase-20",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · The Daily Show",
+    "title": "Easier said than done.",
+    "description": "言うほど簡単じゃないと返すとき",
+    "duration": 9.79,
+    "source": "https://www.youtube.com/watch?v=gS5J24b05Jc&t=265s",
+    "sourceStart": 265.0,
+    "sourceEnd": 274.79,
+    "creator": "The Daily Show",
+    "sourceVideoId": "gS5J24b05Jc",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-20.mp4",
+    "poster": "/real-shorts/posters/real-phrase-20.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-20-cue-001",
+        "start": 0.04,
+        "end": 2.72,
+        "speechText": "Or how about even, you don't charge what you can't afford?",
+        "language": "en",
+        "en": "Or how about even, you don't charge what you can't afford?",
+        "ja": "それか、払えないものはカードで買わなきゃいいんじゃない？"
+      },
+      {
+        "id": "real-phrase-20-cue-002",
         "start": 2.76,
-        "end": 4.6,
-        "speechText": "First thing you need to do is join the warm-up.",
-        "language": "en",
-        "en": "First thing you need to do is join the warm-up.",
-        "ja": "まずはウォーミングアップに参加して。"
-      },
-      {
-        "id": "real-phrase-09-cue-003",
-        "start": 4.74,
-        "end": 7.2,
-        "speechText": "Hey, I'm already warm, but I'll give it a shot.",
-        "language": "en",
-        "en": "Hey, I'm already warm, but I'll give it a shot.",
-        "ja": "もう体は温まってるけど、やってみるよ。"
-      },
-      {
-        "id": "real-phrase-09-cue-004",
-        "start": 7.23,
-        "end": 7.54,
-        "speechText": "Let's go.",
-        "language": "en",
-        "en": "Let's go.",
-        "ja": "行こう。"
-      }
-    ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
-  },
-  {
-    "id": "real-phrase-10",
-    "category": "phrase",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Khan Academy",
-    "title": "You've got a point.",
-    "description": "相手の指摘に一理あると認めるとき",
-    "duration": 6.64,
-    "source": "https://www.youtube.com/watch?v=tVjWzSv-NSY&t=103s",
-    "sourceStart": 103.43,
-    "sourceEnd": 110.07,
-    "creator": "Khan Academy",
-    "sourceVideoId": "tVjWzSv-NSY",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-phrase-10.mp4",
-    "poster": "/real-shorts/posters/real-phrase-10.jpg",
-    "captions": [
-      {
-        "id": "real-phrase-10-cue-001",
-        "start": 0.13,
-        "end": 1.28,
-        "speechText": "And we have to pay it on our own.",
-        "language": "en",
-        "en": "And we have to pay it on our own.",
-        "ja": "費用は私たちが自腹で払うんです。"
-      },
-      {
-        "id": "real-phrase-10-cue-002",
-        "start": 1.31,
         "end": 3.98,
-        "speechText": "'Cause the principal does not understand what it is, right?",
+        "speechText": "I mean, that's the trick.",
         "language": "en",
-        "en": "'Cause the principal does not understand what it is, right?",
-        "ja": "校長が何のツールか分かっていないからです。"
+        "en": "I mean, that's the trick.",
+        "ja": "まあ、そこがコツだよ。"
       },
       {
-        "id": "real-phrase-10-cue-003",
-        "start": 4.04,
-        "end": 5.43,
-        "speechText": "Yeah, you've got a point.",
+        "id": "real-phrase-20-cue-003",
+        "start": 8.12,
+        "end": 9.74,
+        "speechText": "Easier said than done, obviously.",
         "language": "en",
-        "en": "Yeah, you've got a point.",
-        "ja": "ええ、確かに一理ありますね。"
-      },
-      {
-        "id": "real-phrase-10-cue-004",
-        "start": 5.46,
-        "end": 6.52,
-        "speechText": "So where is that opportunity?",
-        "language": "en",
-        "en": "So where is that opportunity?",
-        "ja": "じゃあ、どこに改善の余地があるんでしょうか？"
+        "en": "Easier said than done, obviously.",
+        "ja": "もちろん、言うのは簡単だけどね。"
       }
     ],
-    "subtitleVerification": "Local acoustic recognition and source caption comparison where available; Japanese translation reviewed."
+    "subtitleVerification": "Local acoustic recognition and source captions compared where available; Japanese translation reviewed."
   }
 ]

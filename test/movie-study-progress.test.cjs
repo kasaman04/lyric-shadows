@@ -145,7 +145,7 @@ test('the 20th real conversation play persists after offline recovery without du
   assert.equal(recovered.count('real-daily-01'),20);assert.equal(server.counts()['real-daily-01'],20);
 });
 
-for(const id of ['real-date-01','real-phrase-01']){
+for(const id of ['real-date-01','real-phrase-11']){
   test(id+' is hidden at 20 completed plays in local and synced progress',async()=>{
     const data=storage(),server=cloud();
     data.setItem(key,JSON.stringify({[id]:19}));
