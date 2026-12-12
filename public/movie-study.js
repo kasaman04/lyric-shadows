@@ -43,12 +43,13 @@
   }
   function mount(root,options){
     let destroyed=false;
+    const isReal=options.kind==='shorts';
     const lifetime=new AbortController();
     const listen=(target,type,handler,settings={})=>target.addEventListener(type,handler,{...settings,signal:lifetime.signal});
     progress.refresh();
     function samplePass(p){p.pass.sample({time:p.video.currentTime,wall:performance.now(),rate:p.video.playbackRate,playing:!p.video.paused,audible:!p.video.muted&&p.video.volume>0,active:active===p.index&&!document.hidden,seeking:p.video.seeking});}
     function showCompleted(){
-      const isReal=options.kind==='shorts',label=isReal?'ジャンル':'作品',target=isReal?progressApi.realLimit:progressApi.limit;
+      const label=isReal?'ジャンル':'作品',target=isReal?progressApi.realLimit:progressApi.limit;
       feed.insertAdjacentHTML('beforeend',`<section class="movie-empty"><p>この${label}の会話はすべて${target}回聞き終わりました。</p><p>上のメニューから、別の${label}を選べます。</p><button type="button" class="movie-empty-back">映画一覧に戻る</button></section>`);
       const back=root.querySelector('.movie-empty-back');back.textContent=options.backLabel||'映画一覧に戻る';back.onclick=()=>options.home();
     }
@@ -110,11 +111,12 @@
     const section=document.createElement('section');section.className='scene';section.dataset.scene=scene.id;section.setAttribute('aria-label',`会話${index+1} ${scene.title}`);section.style.setProperty('--poster',`url("${scene.poster}")`);
     section.innerHTML=`
       <header class="topbar"><span class="scene-index">${index+1} / ${scenes.length}</span><span class="app-title">映画で英会話</span><button class="sound" type="button" aria-label="音声をオフ"><span class="sound-icon">${icons.sound}</span><span class="sound-label">音声</span></button></header>
-      <div class="video-window" role="button" tabindex="0" aria-label="動画を一時停止"><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"><source src="${scene.video}" type="video/mp4"></video></div>
+      <div class="video-window"${isReal?'':' role="button" tabindex="0"'}><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"><source src="${scene.video}" type="video/mp4"></video></div>
       <div class="captions" aria-hidden="true"><div class="caption-en" lang="en"></div><div class="caption-ja"></div></div>
+      ${isReal?'<button type="button" class="playback-area"></button>':''}
       <nav class="actions" aria-label="会話の学習操作"><button type="button" class="action repeat on" aria-label="この会話をリピート" aria-pressed="true">${icons.repeat}<span class="action-label">リピート</span></button><button type="button" class="action translation" aria-label="字幕表示を切り替える"><span class="translation-symbol" aria-hidden="true">文A</span><span class="action-label mode-label">英日</span></button><button type="button" class="action save" aria-label="この会話を保存" aria-pressed="false"><span class="save-icon">${icons.save}</span><span class="action-label">保存</span></button></nav>
       <div class="scene-meta"><p class="watch-count" aria-live="polite"></p><p class="work-title"></p><h1 class="scene-title"></h1><p class="scene-description"></p></div>
-      <div class="transport"><span class="time elapsed">0:00</span><input class="seek" type="range" min="0" max="${scene.duration}" step="0.05" value="0" aria-label="会話の再生位置"><span class="time duration">${format(Math.ceil(scene.duration))}</span><button type="button" class="rewind" aria-label="5秒戻る" title="5秒戻る">${icons.rewind}<span>5秒戻る</span></button><button type="button" class="play" aria-label="一時停止">${icons.pause}</button></div>
+      <div class="transport"><span class="time elapsed">0:00</span><input class="seek" type="range" min="0" max="${scene.duration}" step="0.05" value="0" aria-label="会話の再生位置"><span class="time duration">${format(Math.ceil(scene.duration))}</span><button type="button" class="rewind" aria-label="5秒戻る" title="5秒戻る">${icons.rewind}<span>5秒戻る</span></button>${isReal?'':`<button type="button" class="play" aria-label="一時停止">${icons.pause}</button>`}</div>
       <button type="button" class="swipe">${index<scenes.length-1?icons.up:icons.down}<span class="swipe-text">${index<scenes.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span></button>`;
     const q=selector=>section.querySelector(selector),video=q('video');
     // Register before movie handlers can rewind/repeat or detach the video.
@@ -126,14 +128,19 @@
       link.className='scene-source';link.href=scene.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='元動画';
       q('.work-title').append(' ',link);
     }
-    const player={scene,index,section,q,video,phrasePattern:phrasePattern(scene),lastCue:-2,userPaused:false,pass:progressApi.createPass()};
+    const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
+    const player={scene,index,section,q,video,playbackArea,playButton,phrasePattern:phrasePattern(scene),lastCue:-2,userPaused:false,pass:progressApi.createPass()};
     q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
     q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
     q('.save').onclick=()=>{if(saved.has(scene.id))saved.delete(scene.id);else saved.add(scene.id);try{localStorage.setItem('movie-study-saved',JSON.stringify([...saved]));}catch{}renderControls(player);announce(saved.has(scene.id)?'この会話を保存しました':'保存を解除しました');};
     q('.rewind').onclick=()=>{samplePass(player);video.currentTime=Math.max(0,video.currentTime-5);renderTime(player);};
     const toggle=()=>{if(Date.now()<suppressClickUntil)return;if(video.paused){player.userPaused=false;start(player);}else{player.userPaused=true;video.pause();}};
-    q('.play').onclick=toggle;q('.video-window').onclick=toggle;q('.video-window').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}};
+    playbackArea.onclick=toggle;
+    if(playButton){
+      playButton.onclick=toggle;
+      playbackArea.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}};
+    }
     listen(q('.seek'),'input',e=>{video.currentTime=Number(e.target.value);renderTime(player);});
     q('.swipe').onclick=()=>{const position=visiblePlayers.indexOf(player);go(position<visiblePlayers.length-1?position+1:position-1);};
     listen(video,'timeupdate',()=>{samplePass(player);renderTime(player);});listen(video,'ended',()=>finishPass(player));listen(video,'seeking',()=>{samplePass(player);renderTime(player);});listen(video,'seeked',()=>samplePass(player));listen(video,'play',()=>{samplePass(player);renderControls(player);});listen(video,'pause',()=>{samplePass(player);renderControls(player);});listen(video,'volumechange',()=>samplePass(player));listen(video,'loadedmetadata',()=>renderTime(player));
@@ -147,7 +154,11 @@
     p.q('.repeat').classList.toggle('on',repeat);p.q('.repeat').setAttribute('aria-pressed',String(repeat));
     const isSaved=saved.has(p.scene.id);p.q('.save').classList.toggle('on',isSaved);p.q('.save').setAttribute('aria-pressed',String(isSaved));p.q('.save-icon').innerHTML=isSaved?icons.saved:icons.save;
     p.q('.mode-label').textContent=(options.kind==='shorts'?{both:'英日',en:'英語',ja:'日本語',off:'字幕オフ'}:{both:'英日',en:'英語',ja:'日本語',off:'字幕オフ'})[captionMode];
-    p.q('.play').innerHTML=p.video.paused?icons.play:icons.pause;p.q('.play').setAttribute('aria-label',p.video.paused?'再生':'一時停止');p.q('.video-window').setAttribute('aria-label',p.video.paused?'動画を再生':'動画を一時停止');
+    p.playbackArea.setAttribute('aria-label',p.video.paused?'動画を再生':'動画を一時停止');
+    if(p.playButton){
+      p.playButton.innerHTML=p.video.paused?icons.play:icons.pause;
+      p.playButton.setAttribute('aria-label',p.video.paused?'再生':'一時停止');
+    }
   }
   function renderTime(p){
     const time=p.video.currentTime;p.q('.elapsed').textContent=format(time);p.q('.seek').value=time;p.q('.seek').setAttribute('aria-valuetext',`${format(time)} / ${format(Math.ceil(p.scene.duration))}`);
@@ -207,7 +218,7 @@
   workSelect.addEventListener('change',()=>{applyFilter(workSelect.value);announce(`${filters.find(f=>f.key===selectedWork).label} · ${visiblePlayers.length}本`);});
   function go(index){index=Math.max(0,Math.min(visiblePlayers.length-1,index));feed.scrollTo({top:index*feed.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
   listen(feed,'scroll',()=>{clearTimeout(snapTimer);snapTimer=setTimeout(()=>{const top=Math.round(feed.scrollTop/feed.clientHeight)*feed.clientHeight;if(Math.abs(feed.scrollTop-top)>1)feed.scrollTo({top,behavior:'smooth'});},160);if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=null;const p=visiblePlayers[Math.round(feed.scrollTop/feed.clientHeight)];if(p)activate(p.index);});},{passive:true});
-  listen(feed,'pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button,input,a,select'))return;pointerStart={x:e.clientX,y:e.clientY};});
+  listen(feed,'pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button:not(.playback-area),input,a,select'))return;pointerStart={x:e.clientX,y:e.clientY};});
   listen(window,'pointerup',e=>{if(!pointerStart)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dy)>=60&&Math.abs(dy)>Math.abs(dx)*1.1){suppressClickUntil=Date.now()+400;go(visiblePlayers.indexOf(players[active])+(dy<0?1:-1));}});
   listen(window,'keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(['ArrowDown','PageDown','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(visiblePlayers.indexOf(players[active])+(['ArrowDown','PageDown'].includes(e.key)?1:-1));}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:visiblePlayers.length-1);}});
   listen(document,'visibilitychange',()=>{if(active<0)return;const p=players[active];if(document.hidden)p.video.pause();else if(!p.userPaused)start(p);});
