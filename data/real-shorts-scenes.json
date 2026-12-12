@@ -6287,5 +6287,424 @@
       }
     ],
     "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-idiom-21",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Penn State TLT",
+    "title": "It's a no-brainer.",
+    "description": "授業でテクノロジーを使う大切さについて話す",
+    "duration": 5.13,
+    "source": "https://www.youtube.com/watch?v=VSTOseTzsM4&t=92s",
+    "sourceStart": 92.35,
+    "sourceEnd": 97.48,
+    "creator": "Penn State TLT",
+    "sourceVideoId": "VSTOseTzsM4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-21.mp4",
+    "poster": "/real-shorts/posters/real-idiom-21.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-21-cue-001",
+        "start": 0.08,
+        "end": 3.43,
+        "speechText": "And increasingly, teaching with technology is becoming a primary skill.",
+        "language": "en",
+        "en": "And increasingly, teaching with technology is becoming a primary skill.",
+        "ja": "テクノロジーを使って教える力は、ますます基本のスキルになってきています。"
+      },
+      {
+        "id": "real-idiom-21-cue-002",
+        "start": 3.77,
+        "end": 4.95,
+        "speechText": "It's a no-brainer, really.",
+        "language": "en",
+        "en": "It's a no-brainer, really.",
+        "ja": "これはもう、考えるまでもないですよ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-22",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Harvard University",
+    "title": "It goes without saying.",
+    "description": "メディアに囲まれた暮らしを前提として話す",
+    "duration": 5.01,
+    "source": "https://www.youtube.com/watch?v=iUDagNFruRY&t=127s",
+    "sourceStart": 127.46,
+    "sourceEnd": 132.47,
+    "creator": "Harvard University",
+    "sourceVideoId": "iUDagNFruRY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-22.mp4",
+    "poster": "/real-shorts/posters/real-idiom-22.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-22-cue-001",
+        "start": 0.14,
+        "end": 1.33,
+        "speechText": "It goes without saying that.",
+        "language": "en",
+        "en": "It goes without saying that.",
+        "ja": "言うまでもありませんが、"
+      },
+      {
+        "id": "real-idiom-22-cue-002",
+        "start": 1.33,
+        "end": 4.91,
+        "speechText": "We have now been living in a saturated media culture for some time now.",
+        "language": "en",
+        "en": "We have now been living in a saturated media culture for some time now.",
+        "ja": "私たちはもうずいぶん長く、メディアがあふれる社会に暮らしています。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-23",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · How to Survive Show",
+    "title": "You can say that again.",
+    "description": "ほかに例のない遊園地だという発言に強く同意する",
+    "duration": 4.44,
+    "source": "https://www.youtube.com/watch?v=H9AFx_K0Uh4&t=82s",
+    "sourceStart": 82.1,
+    "sourceEnd": 86.54,
+    "creator": "How to Survive Show",
+    "sourceVideoId": "H9AFx_K0Uh4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-23.mp4",
+    "poster": "/real-shorts/posters/real-idiom-23.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-23-cue-001",
+        "start": 0.16,
+        "end": 2.47,
+        "speechText": "There's nothing in the world like Action Park.",
+        "language": "en",
+        "en": "There's nothing in the world like Action Park.",
+        "ja": "アクション・パークみたいな所は世界中どこにもないよ。"
+      },
+      {
+        "id": "real-idiom-23-cue-002",
+        "start": 3.08,
+        "end": 4.34,
+        "speechText": "You can say that again.",
+        "language": "en",
+        "en": "You can say that again.",
+        "ja": "ほんと、その通り。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-24",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · National Theatre",
+    "title": "We hit it off.",
+    "description": "初めて会った相手と気が合ったことを振り返る",
+    "duration": 4.83,
+    "source": "https://www.youtube.com/watch?v=yrA3-NcwsbY&t=251s",
+    "sourceStart": 251.72,
+    "sourceEnd": 256.55,
+    "creator": "National Theatre",
+    "sourceVideoId": "yrA3-NcwsbY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-24.mp4",
+    "poster": "/real-shorts/posters/real-idiom-24.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-24-cue-001",
+        "start": 0.05,
+        "end": 1.37,
+        "speechText": "And I said, ‘Sure.’.",
+        "language": "en",
+        "en": "And I said, ‘Sure.’.",
+        "ja": "それで『もちろん』と答えたんです。"
+      },
+      {
+        "id": "real-idiom-24-cue-002",
+        "start": 1.4,
+        "end": 4.77,
+        "speechText": "And he's a lovely man, and we hit it off.",
+        "language": "en",
+        "en": "And he's a lovely man, and we hit it off.",
+        "ja": "彼は本当に感じのいい人で、すぐに意気投合しました。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-25",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · BuzzFeedVideo",
+    "title": "I'm into you.",
+    "description": "相手に惹かれる気持ちについて話す",
+    "duration": 4.41,
+    "source": "https://www.youtube.com/watch?v=h9yCgf7YJx4&t=330s",
+    "sourceStart": 330.1,
+    "sourceEnd": 334.51,
+    "creator": "BuzzFeedVideo",
+    "sourceVideoId": "h9yCgf7YJx4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-25.mp4",
+    "poster": "/real-shorts/posters/real-idiom-25.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-25-cue-001",
+        "start": 0.07,
+        "end": 3.13,
+        "speechText": "So if I'm into you, I think you're hot and we got an emotional connection,",
+        "language": "en",
+        "en": "So if I'm into you, I think you're hot and we got an emotional connection,",
+        "ja": "君に惹かれてて、魅力的だと思って、気持ちも通じ合ってるなら、"
+      },
+      {
+        "id": "real-idiom-25-cue-002",
+        "start": 3.13,
+        "end": 4.37,
+        "speechText": "Wow, I'm into it.",
+        "language": "en",
+        "en": "Wow, I'm into it.",
+        "ja": "わあ、いいじゃんって思う。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-26",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Cut",
+    "title": "Let's see where this goes.",
+    "description": "好意を伝えたあと、これからの関係について話す",
+    "duration": 4.65,
+    "source": "https://www.youtube.com/watch?v=_BnU5a5z1J8&t=283s",
+    "sourceStart": 283.5,
+    "sourceEnd": 288.15,
+    "creator": "Cut",
+    "sourceVideoId": "_BnU5a5z1J8",
+    "bakedEnglish": true,
+    "video": "/real-shorts/media/real-idiom-26.mp4",
+    "poster": "/real-shorts/posters/real-idiom-26.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-26-cue-001",
+        "start": 0.05,
+        "end": 1.72,
+        "speechText": "Especially when we had that class together.",
+        "language": "en",
+        "en": "Especially when we had that class together.",
+        "ja": "特にあの授業で一緒だった頃からね。"
+      },
+      {
+        "id": "real-idiom-26-cue-002",
+        "start": 1.84,
+        "end": 3.05,
+        "speechText": "But yeah, let's see where this goes.",
+        "language": "en",
+        "en": "But yeah, let's see where this goes.",
+        "ja": "うん、これからどうなるか様子を見よう。"
+      },
+      {
+        "id": "real-idiom-26-cue-003",
+        "start": 3.19,
+        "end": 4.58,
+        "speechText": "Oh, this is gonna be fun. I'm excited.",
+        "language": "en",
+        "en": "Oh, this is gonna be fun. I'm excited.",
+        "ja": "わあ、楽しそう。わくわくする。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-27",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Zero Bucks Given",
+    "title": "Let's play it by ear.",
+    "description": "インタビューの流れは、その場で決めようと返す",
+    "duration": 5.59,
+    "source": "https://www.youtube.com/watch?v=iQvhQuvi4U8&t=103s",
+    "sourceStart": 103.36,
+    "sourceEnd": 108.95,
+    "creator": "Zero Bucks Given",
+    "sourceVideoId": "iQvhQuvi4U8",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-27.mp4",
+    "poster": "/real-shorts/posters/real-idiom-27.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-27-cue-001",
+        "start": 0.04,
+        "end": 1.48,
+        "speechText": "And then we'll get into the heavy stuff.",
+        "language": "en",
+        "en": "And then we'll get into the heavy stuff.",
+        "ja": "それから重い話題に入ろう。"
+      },
+      {
+        "id": "real-idiom-27-cue-002",
+        "start": 1.6,
+        "end": 4.02,
+        "speechText": "Or the not-so-heavy stuff. We'll see how it goes.",
+        "language": "en",
+        "en": "Or the not-so-heavy stuff. We'll see how it goes.",
+        "ja": "そんなに重くない話かも。流れ次第だね。"
+      },
+      {
+        "id": "real-idiom-27-cue-003",
+        "start": 4.07,
+        "end": 5.52,
+        "speechText": "Yeah, let's play it by ear.",
+        "language": "en",
+        "en": "Yeah, let's play it by ear.",
+        "ja": "うん、その場の流れで決めよう。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-28",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Lenny's Podcast",
+    "title": "I'm on the fence.",
+    "description": "Fitbitを返品して買い替えるか迷っている",
+    "duration": 3.69,
+    "source": "https://www.youtube.com/watch?v=dkVJnaxDlXE&t=3622s",
+    "sourceStart": 3622.59,
+    "sourceEnd": 3626.28,
+    "creator": "Lenny's Podcast",
+    "sourceVideoId": "dkVJnaxDlXE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-28.mp4",
+    "poster": "/real-shorts/posters/real-idiom-28.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-28-cue-001",
+        "start": 0.05,
+        "end": 1.4,
+        "speechText": "And I actually still am on the fence.",
+        "language": "en",
+        "en": "And I actually still am on the fence.",
+        "ja": "実はまだ迷ってて、"
+      },
+      {
+        "id": "real-idiom-28-cue-002",
+        "start": 1.41,
+        "end": 3.6,
+        "speechText": "Whether I bring it back to return it for the Apple Watch.",
+        "language": "en",
+        "en": "Whether I bring it back to return it for the Apple Watch.",
+        "ja": "返品してApple Watchに替えようかと思ってる。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
+    "targetPhrase": "on the fence"
+  },
+  {
+    "id": "real-idiom-29",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Darryl Vega TV",
+    "title": "Be on the same page.",
+    "description": "電話で話の認識がそろったか確かめる",
+    "duration": 3.47,
+    "source": "https://www.youtube.com/watch?v=SOvUZksa-v8&t=365s",
+    "sourceStart": 365.17,
+    "sourceEnd": 368.64,
+    "creator": "Darryl Vega TV",
+    "sourceVideoId": "SOvUZksa-v8",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-29.mp4",
+    "poster": "/real-shorts/posters/real-idiom-29.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-29-cue-001",
+        "start": 0.07,
+        "end": 1.64,
+        "speechText": "I think we're… I think we're on the same page now.",
+        "language": "en",
+        "en": "I think we're… I think we're on the same page now.",
+        "ja": "これで…これで認識はそろったと思う。"
+      },
+      {
+        "id": "real-idiom-29-cue-002",
+        "start": 1.65,
+        "end": 3.38,
+        "speechText": "Maybe, maybe not fully, but yeah.",
+        "language": "en",
+        "en": "Maybe, maybe not fully, but yeah.",
+        "ja": "まあ、完全にとは言えないかもしれないけどね。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
+    "targetPhrase": "on the same page"
+  },
+  {
+    "id": "real-idiom-30",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Duck Call Room",
+    "title": "Get cold feet.",
+    "description": "結婚を意識して怖じ気づいたのではと指摘する",
+    "duration": 5.54,
+    "source": "https://www.youtube.com/watch?v=a-kogUcq20w&t=3006s",
+    "sourceStart": 3006.6,
+    "sourceEnd": 3012.14,
+    "creator": "Duck Call Room",
+    "sourceVideoId": "a-kogUcq20w",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-30.mp4",
+    "poster": "/real-shorts/posters/real-idiom-30.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-30-cue-001",
+        "start": 0.1,
+        "end": 1.44,
+        "speechText": "You got cold feet, son.",
+        "language": "en",
+        "en": "You got cold feet, son.",
+        "ja": "なあ、怖じ気づいたんだろ。"
+      },
+      {
+        "id": "real-idiom-30-cue-002",
+        "start": 1.6,
+        "end": 2.76,
+        "speechText": "Now we know. Yeah.",
+        "language": "en",
+        "en": "Now we know. Yeah.",
+        "ja": "なるほどね。うん。"
+      },
+      {
+        "id": "real-idiom-30-cue-003",
+        "start": 2.9,
+        "end": 4.26,
+        "speechText": "This ain't about your birthday.",
+        "language": "en",
+        "en": "This ain't about your birthday.",
+        "ja": "誕生日の話じゃないんだよ。"
+      },
+      {
+        "id": "real-idiom-30-cue-004",
+        "start": 4.42,
+        "end": 5.47,
+        "speechText": "Nope. It's about commitment.",
+        "language": "en",
+        "en": "Nope. It's about commitment.",
+        "ja": "そう。真剣に向き合う覚悟の話だね。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
+    "targetPhrase": "got cold feet"
   }
 ]

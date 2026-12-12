@@ -5,7 +5,7 @@
   'use strict';
   // Keep saved totals even when they exceed the current completion target.
   const limit=30,realLimit=20,maxCount=100,key='movie-study-completions-v1';
-  const limitFor=id=>/^real-(?:random|date|street|daily|phrase)-\d+$/.test(id)?realLimit:limit;
+  const limitFor=id=>/^real-(?:random|date|street|daily|phrase|idiom)-\d+$/.test(id)?realLimit:limit;
   function createStore(storage){
     let counts={};
     function refresh(){

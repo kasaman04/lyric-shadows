@@ -25,8 +25,8 @@
   setInterval(()=>{if(deviceId&&!document.hidden)void progress.sync?.();},15000);
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function phrasePattern(scene){
-    if(scene.category!=='phrase')return null;
-    const phrase=scene.title.trim().replace(/[.!?]+$/,'');
+    if(scene.category!=='phrase'&&scene.category!=='idiom')return null;
+    const phrase=(scene.targetPhrase||scene.title).trim().replace(/[.!?]+$/,'');
     const words=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’']").replace(/\s+/g,'\\s+');
     return words?new RegExp('(\\b'+words+'\\b)','i'):null;
   }
@@ -123,13 +123,14 @@
     window.PetPlayback?.watch(video);
     q('.topbar').insertAdjacentHTML('afterbegin','<button class="movie-back" type="button" aria-label="映画一覧に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>');q('.movie-back').setAttribute('aria-label',options.backLabel||'映画一覧に戻る');q('.movie-back').onclick=()=>options.home();
     q('.work-title').textContent=scene.displayWork||scene.work;q('.scene-title').textContent=scene.title;q('.scene-description').textContent=`${scene.description} · ${format(Math.ceil(scene.duration))}`;
-    if(scene.category==='phrase'&&scene.source?.startsWith('https://')){
+    const pattern=phrasePattern(scene);
+    if(pattern&&scene.source?.startsWith('https://')){
       const link=document.createElement('a');
       link.className='scene-source';link.href=scene.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='元動画';
       q('.work-title').append(' ',link);
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
-    const player={scene,index,section,q,video,playbackArea,playButton,phrasePattern:phrasePattern(scene),lastCue:-2,userPaused:false,pass:progressApi.createPass()};
+    const player={scene,index,section,q,video,playbackArea,playButton,phrasePattern:pattern,lastCue:-2,userPaused:false,pass:progressApi.createPass()};
     q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
     q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
