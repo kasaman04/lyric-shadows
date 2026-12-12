@@ -5889,5 +5889,403 @@
       }
     ],
     "subtitleVerification": "Public English captions checked against local word-level recognition and source frames; Japanese translation reviewed; no full human listening audit"
+  },
+  {
+    "id": "real-phrase-21",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · The Wall Street Journal",
+    "title": "I would've done it differently.",
+    "description": "一人暮らしの選択を振り返る",
+    "duration": 4.68,
+    "source": "https://www.youtube.com/watch?v=yKzVxzPFTEM&t=184s",
+    "sourceStart": 184.2,
+    "sourceEnd": 188.88,
+    "creator": "The Wall Street Journal",
+    "sourceVideoId": "yKzVxzPFTEM",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-21.mp4",
+    "poster": "/real-shorts/posters/real-phrase-21.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-21-cue-001",
+        "start": 0.12,
+        "end": 1.89,
+        "speechText": "I mean, of course I would've done it differently.",
+        "language": "en",
+        "en": "I mean, of course I would've done it differently.",
+        "ja": "まあ、もちろん違うやり方をしてたと思う。"
+      },
+      {
+        "id": "real-phrase-21-cue-002",
+        "start": 1.9,
+        "end": 4.66,
+        "speechText": "Looking back, you know, just knowing what I know now.",
+        "language": "en",
+        "en": "Looking back, you know, just knowing what I know now.",
+        "ja": "今知っていることを踏まえて振り返ればね。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-22",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Tasty",
+    "title": "I would've loved to share this.",
+    "description": "作った料理を友達と分けたかった",
+    "duration": 5.13,
+    "source": "https://www.youtube.com/watch?v=mKeL5TmGjXg&t=692s",
+    "sourceStart": 692.35,
+    "sourceEnd": 697.48,
+    "creator": "Tasty",
+    "sourceVideoId": "mKeL5TmGjXg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-22.mp4",
+    "poster": "/real-shorts/posters/real-phrase-22.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-22-cue-001",
+        "start": 0.13,
+        "end": 1.98,
+        "speechText": "To be honest, I would've loved to share this.",
+        "language": "en",
+        "en": "To be honest, I would've loved to share this.",
+        "ja": "正直、これを分け合いたかったんだ。"
+      },
+      {
+        "id": "real-phrase-22-cue-002",
+        "start": 1.99,
+        "end": 5.02,
+        "speechText": "With friends and other people, because I just like feeding them food.",
+        "language": "en",
+        "en": "With friends and other people, because I just like feeding them food.",
+        "ja": "友達やほかの人とね。人に料理を振る舞うのが好きだから。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-23",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · TED",
+    "title": "They would have decided differently.",
+    "description": "別れる可能性を考えていたら、違う判断をしたかもしれない",
+    "duration": 5.92,
+    "source": "https://www.youtube.com/watch?v=2g8BeujckJY&t=520s",
+    "sourceStart": 520.71,
+    "sourceEnd": 526.63,
+    "creator": "TED",
+    "sourceVideoId": "2g8BeujckJY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-23.mp4",
+    "poster": "/real-shorts/posters/real-phrase-23.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-23-cue-001",
+        "start": 0.18,
+        "end": 3.14,
+        "speechText": "So if they had thought about their split,",
+        "language": "en",
+        "en": "So if they had thought about their split,",
+        "ja": "もし２人が別れる可能性を考えていたら、"
+      },
+      {
+        "id": "real-phrase-23-cue-002",
+        "start": 3.74,
+        "end": 5.8,
+        "speechText": "Maybe they would have decided differently.",
+        "language": "en",
+        "en": "Maybe they would have decided differently.",
+        "ja": "違う判断をしていたかもしれません。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-24",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Southern Living",
+    "title": "I would've never guessed.",
+    "description": "クリスマスの曲が長く愛されるとは思わなかった",
+    "duration": 4.42,
+    "source": "https://www.youtube.com/watch?v=A9h8gLF4f5M&t=4s",
+    "sourceStart": 4.42,
+    "sourceEnd": 8.84,
+    "creator": "Southern Living",
+    "sourceVideoId": "A9h8gLF4f5M",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-24.mp4",
+    "poster": "/real-shorts/posters/real-phrase-24.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-24-cue-001",
+        "start": 0.16,
+        "end": 1.63,
+        "speechText": "I would've never guessed.",
+        "language": "en",
+        "en": "I would've never guessed.",
+        "ja": "まさか思いもしませんでした。"
+      },
+      {
+        "id": "real-phrase-24-cue-002",
+        "start": 1.63,
+        "end": 4.34,
+        "speechText": "It was my Christmas music that would have the longest life.",
+        "language": "en",
+        "en": "It was my Christmas music that would have the longest life.",
+        "ja": "私のクリスマスの曲がいちばん長く聴かれ続けるなんて。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-25",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Vogue",
+    "title": "What would you have done?",
+    "description": "モデル以外ならどんな仕事を選んでいたか聞く",
+    "duration": 4.74,
+    "source": "https://www.youtube.com/watch?v=dGVVuoOarbs&t=267s",
+    "sourceStart": 267.58,
+    "sourceEnd": 272.32,
+    "creator": "Vogue",
+    "sourceVideoId": "dGVVuoOarbs",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-25.mp4",
+    "poster": "/real-shorts/posters/real-phrase-25.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-25-cue-001",
+        "start": 0.3,
+        "end": 0.96,
+        "speechText": "If you weren't a model,",
+        "language": "en",
+        "en": "If you weren't a model,",
+        "ja": "モデルじゃなかったら、"
+      },
+      {
+        "id": "real-phrase-25-cue-002",
+        "start": 1.34,
+        "end": 3.37,
+        "speechText": "What would you have done with your life?",
+        "language": "en",
+        "en": "What would you have done with your life?",
+        "ja": "どんな道に進んでたと思う？"
+      },
+      {
+        "id": "real-phrase-25-cue-003",
+        "start": 3.82,
+        "end": 4.44,
+        "speechText": "Teach.",
+        "language": "en",
+        "en": "Teach.",
+        "ja": "教師になってたかな。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-26",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Tom Scott",
+    "title": "What would you have gone for?",
+    "description": "クイズでどの航空会社を選んだかを聞く",
+    "duration": 5.83,
+    "source": "https://www.youtube.com/watch?v=WnxVOw1uhTw&t=278s",
+    "sourceStart": 278.11,
+    "sourceEnd": 283.94,
+    "creator": "Tom Scott",
+    "sourceVideoId": "WnxVOw1uhTw",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-26.mp4",
+    "poster": "/real-shorts/posters/real-phrase-26.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-26-cue-001",
+        "start": 0.13,
+        "end": 1.76,
+        "speechText": "But just out of interest, what would you have gone for?",
+        "language": "en",
+        "en": "But just out of interest, what would you have gone for?",
+        "ja": "ちなみに、君だったらどれを選んでた？"
+      },
+      {
+        "id": "real-phrase-26-cue-002",
+        "start": 1.9,
+        "end": 2.21,
+        "speechText": "Delta.",
+        "language": "en",
+        "en": "Delta.",
+        "ja": "デルタ航空。"
+      },
+      {
+        "id": "real-phrase-26-cue-003",
+        "start": 2.85,
+        "end": 5.71,
+        "speechText": "Delta is the second best answer on the board.",
+        "language": "en",
+        "en": "Delta is the second best answer on the board.",
+        "ja": "デルタ航空は２番目にいい答えです。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-27",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Arizona PBS",
+    "title": "We would've liked to try.",
+    "description": "お店で食べ損ねた限定メニューを話す",
+    "duration": 5.33,
+    "source": "https://www.youtube.com/watch?v=nNp5dN78jgY&t=359s",
+    "sourceStart": 359.39,
+    "sourceEnd": 364.72,
+    "creator": "Arizona PBS",
+    "sourceVideoId": "nNp5dN78jgY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-27.mp4",
+    "poster": "/real-shorts/posters/real-phrase-27.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-27-cue-001",
+        "start": 0.09,
+        "end": 2.74,
+        "speechText": "I'd say go earlier in the day 'cause we went for dinner.",
+        "language": "en",
+        "en": "I'd say go earlier in the day 'cause we went for dinner.",
+        "ja": "早めの時間に行くのがおすすめ。私たちは夕食に行ったから、"
+      },
+      {
+        "id": "real-phrase-27-cue-002",
+        "start": 2.74,
+        "end": 5.25,
+        "speechText": "And missed out on some specials we would've liked to try.",
+        "language": "en",
+        "en": "And missed out on some specials we would've liked to try.",
+        "ja": "食べてみたかった限定メニューを逃しちゃった。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-28",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · The National Gallery",
+    "title": "He would have loved.",
+    "description": "前に見た絵をきっと気に入っただろうと話す",
+    "duration": 4.38,
+    "source": "https://www.youtube.com/watch?v=HIRrAXiylEw&t=1787s",
+    "sourceStart": 1787.05,
+    "sourceEnd": 1791.43,
+    "creator": "The National Gallery",
+    "sourceVideoId": "HIRrAXiylEw",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-28.mp4",
+    "poster": "/real-shorts/posters/real-phrase-28.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-28-cue-001",
+        "start": 0.12,
+        "end": 2.01,
+        "speechText": "The painting we looked at before,",
+        "language": "en",
+        "en": "The painting we looked at before,",
+        "ja": "さっき見たあの絵は、"
+      },
+      {
+        "id": "real-phrase-28-cue-002",
+        "start": 2.01,
+        "end": 4.33,
+        "speechText": "That's just the sort of thing he would have loved.",
+        "language": "en",
+        "en": "That's just the sort of thing he would have loved.",
+        "ja": "彼が見ていたら、きっと気に入ったでしょうね。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-29",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · Victoria and Albert Museum",
+    "title": "She would have loved wandering around.",
+    "description": "展示を見て回るのが好きだっただろうと想像する",
+    "duration": 5.11,
+    "source": "https://www.youtube.com/watch?v=fxUPpYWuhEw&t=646s",
+    "sourceStart": 646.16,
+    "sourceEnd": 651.27,
+    "creator": "Victoria and Albert Museum",
+    "sourceVideoId": "fxUPpYWuhEw",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-29.mp4",
+    "poster": "/real-shorts/posters/real-phrase-29.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-29-cue-001",
+        "start": 0.13,
+        "end": 3.67,
+        "speechText": "I think she would have loved wandering around,",
+        "language": "en",
+        "en": "I think she would have loved wandering around,",
+        "ja": "彼女なら、きっとぶらぶら見て回るのを楽しんだでしょうね。"
+      },
+      {
+        "id": "real-phrase-29-cue-002",
+        "start": 3.8,
+        "end": 5.05,
+        "speechText": "Looking at the exhibits.",
+        "language": "en",
+        "en": "Looking at the exhibits.",
+        "ja": "展示を眺めながら。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
+  },
+  {
+    "id": "real-phrase-30",
+    "category": "phrase",
+    "work": "リアル英会話",
+    "displayWork": "Would have · KauffmanTopOfMind",
+    "title": "They wouldn't have voted.",
+    "description": "手続きが面倒なら投票しなかっただろうと話す",
+    "duration": 5.45,
+    "source": "https://www.youtube.com/watch?v=h6Dk3RgNOKI&t=667s",
+    "sourceStart": 667.59,
+    "sourceEnd": 673.04,
+    "creator": "KauffmanTopOfMind",
+    "sourceVideoId": "h6Dk3RgNOKI",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-phrase-30.mp4",
+    "poster": "/real-shorts/posters/real-phrase-30.jpg",
+    "captions": [
+      {
+        "id": "real-phrase-30-cue-001",
+        "start": 0.12,
+        "end": 3.39,
+        "speechText": "A lot of people don't like to give their email address and do that stuff.",
+        "language": "en",
+        "en": "A lot of people don't like to give their email address and do that stuff.",
+        "ja": "メールアドレスを入力したりするのが嫌な人は多いからね。"
+      },
+      {
+        "id": "real-phrase-30-cue-002",
+        "start": 3.48,
+        "end": 5.29,
+        "speechText": "They wouldn't have voted. So they made it really easy.",
+        "language": "en",
+        "en": "They wouldn't have voted. So they made it really easy.",
+        "ja": "それだと投票してなかったよ。だからすごく簡単にしたんだ。"
+      }
+    ],
+    "subtitleVerification": "Timed against local acoustic recognition and compared with indexed or publisher captions; editorial Japanese review."
   }
 ]

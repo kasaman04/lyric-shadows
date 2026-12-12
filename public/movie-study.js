@@ -121,10 +121,15 @@
     window.PetPlayback?.watch(video);
     q('.topbar').insertAdjacentHTML('afterbegin','<button class="movie-back" type="button" aria-label="映画一覧に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>');q('.movie-back').setAttribute('aria-label',options.backLabel||'映画一覧に戻る');q('.movie-back').onclick=()=>options.home();
     q('.work-title').textContent=scene.displayWork||scene.work;q('.scene-title').textContent=scene.title;q('.scene-description').textContent=`${scene.description} · ${format(Math.ceil(scene.duration))}`;
+    if(scene.category==='phrase'&&scene.source?.startsWith('https://')){
+      const link=document.createElement('a');
+      link.className='scene-source';link.href=scene.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='元動画';
+      q('.work-title').append(' ',link);
+    }
     const player={scene,index,section,q,video,phrasePattern:phrasePattern(scene),lastCue:-2,userPaused:false,pass:progressApi.createPass()};
     q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
     q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
-    q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce((options.kind==='shorts'?{both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:'アプリの字幕を非表示（英語は動画内）'}:{both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:'字幕を非表示'})[captionMode]);};
+    q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
     q('.save').onclick=()=>{if(saved.has(scene.id))saved.delete(scene.id);else saved.add(scene.id);try{localStorage.setItem('movie-study-saved',JSON.stringify([...saved]));}catch{}renderControls(player);announce(saved.has(scene.id)?'この会話を保存しました':'保存を解除しました');};
     q('.rewind').onclick=()=>{samplePass(player);video.currentTime=Math.max(0,video.currentTime-5);renderTime(player);};
     const toggle=()=>{if(Date.now()<suppressClickUntil)return;if(video.paused){player.userPaused=false;start(player);}else{player.userPaused=true;video.pause();}};

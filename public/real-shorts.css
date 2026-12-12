@@ -9,6 +9,7 @@
 .movie-study.real-shorts-study .caption-ja{font-size:clamp(16px,4.3vw,20px);line-height:1.4}
 .movie-study.real-shorts-study .scene-meta{bottom:13.7%;left:18px;right:76px}
 .movie-study.real-shorts-study .work-title{font-size:11px;line-height:1.3;margin:0 0 3px;color:#d3cbd0}
+.movie-study.real-shorts-study .scene-source{display:inline-block;margin-left:.45em;color:inherit;text-decoration:underline;pointer-events:auto}
 .movie-study.real-shorts-study .scene-title{font-size:13px;line-height:1.35;margin:0}
 .movie-study.real-shorts-study .scene-description{display:none}
 .movie-study.real-shorts-study .watch-count{font-size:10px;margin-bottom:3px}
