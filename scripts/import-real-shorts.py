@@ -21,7 +21,8 @@ for item in items:
     counts[item['category']]+=1
     item.setdefault('nativeId',f"real-{item['category']}-{counts[item['category']]:02}")
     sid=item['nativeId']
-    assert re.fullmatch(r'real-'+item['category']+r'-\d{2}',sid),sid
+    digits = r'\d{2,3}' if item['category'] == 'idiom' else r'\d{2}'
+    assert re.fullmatch(r'real-' + item['category'] + '-' + digits, sid), sid
     assert sid not in incoming_ids,('duplicate scene',sid)
     incoming_ids.add(sid)
     assert sid not in by_id or by_id[sid]['sourceVideoId']==item['id'],('existing progress belongs to another video',sid)
