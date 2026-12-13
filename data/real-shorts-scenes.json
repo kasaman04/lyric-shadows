@@ -6634,5 +6634,403 @@
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
     "targetPhrase": "get cold feet"
+  },
+  {
+    "id": "real-idiom-131",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Brave Wilderness",
+    "title": "That works for me.",
+    "description": "撮影チームが、クモを容器の中に置いたまま進める案に同意する。",
+    "duration": 3.72,
+    "source": "https://www.youtube.com/watch?v=460Ny35SbAg&t=344s",
+    "sourceStart": 344.78,
+    "sourceEnd": 348.5,
+    "creator": "Brave Wilderness",
+    "sourceVideoId": "460Ny35SbAg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-131.mp4",
+    "poster": "/real-shorts/posters/real-idiom-131.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-131-cue-001",
+        "start": 0.16,
+        "end": 2.27,
+        "speechText": "It seems to be more comfortable inside the container.",
+        "language": "en",
+        "en": "It seems to be more comfortable inside the container.",
+        "ja": "容器の中のほうが落ち着いてるみたいだね。"
+      },
+      {
+        "id": "real-idiom-131-cue-002",
+        "start": 2.41,
+        "end": 3.66,
+        "speechText": "Yeah, that works for me. How about you, Mario?",
+        "language": "en",
+        "en": "Yeah, that works for me. How about you, Mario?",
+        "ja": "うん、僕はそれでいいよ。マリオはどう？"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-132",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · AARP",
+    "title": "I'm down.",
+    "description": "ダンスチームの審査員が、候補者を残そうという提案に同意する場面。",
+    "duration": 2.72,
+    "source": "https://www.youtube.com/watch?v=6PwXlv1Qeiw&t=342s",
+    "sourceStart": 342.96,
+    "sourceEnd": 345.68,
+    "creator": "AARP",
+    "sourceVideoId": "6PwXlv1Qeiw",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-132.mp4",
+    "poster": "/real-shorts/posters/real-idiom-132.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-132-cue-001",
+        "start": 0.21,
+        "end": 1.46,
+        "speechText": "So yes to 664, huh?",
+        "language": "en",
+        "en": "So yes to 664, huh?",
+        "ja": "じゃあ、664番は合格でいい？"
+      },
+      {
+        "id": "real-idiom-132-cue-002",
+        "start": 1.47,
+        "end": 2.62,
+        "speechText": "Yeah, I'm down.",
+        "language": "en",
+        "en": "Yeah, I'm down.",
+        "ja": "うん、賛成。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-133",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Caught In Providence",
+    "title": "I'm all set.",
+    "description": "法廷で、これ以上言い争うつもりはなく、もう大丈夫だと返す場面。",
+    "duration": 3.76,
+    "source": "https://www.youtube.com/watch?v=m8sBAFoF2U4&t=218s",
+    "sourceStart": 218.74,
+    "sourceEnd": 222.5,
+    "creator": "Caught In Providence",
+    "sourceVideoId": "m8sBAFoF2U4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-133.mp4",
+    "poster": "/real-shorts/posters/real-idiom-133.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-133-cue-001",
+        "start": 0.12,
+        "end": 1.37,
+        "speechText": "You're not gonna be hostile to me, are you?",
+        "language": "en",
+        "en": "You're not gonna be hostile to me, are you?",
+        "ja": "私に食ってかかったりはしないよね？"
+      },
+      {
+        "id": "real-idiom-133-cue-002",
+        "start": 1.39,
+        "end": 3.68,
+        "speechText": "No, no, I'm all set. I'm done.",
+        "language": "en",
+        "en": "No, no, I'm all set. I'm done.",
+        "ja": "いえいえ、大丈夫です。もう言うことはありません。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-134",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Talks at Google",
+    "title": "My bad.",
+    "description": "記憶術の実演で観客の名前を間違えて、短く謝る場面。",
+    "duration": 2.98,
+    "source": "https://www.youtube.com/watch?v=nqON3w8E-d4&t=169s",
+    "sourceStart": 169.42,
+    "sourceEnd": 172.4,
+    "creator": "Talks at Google",
+    "sourceVideoId": "nqON3w8E-d4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-134.mp4",
+    "poster": "/real-shorts/posters/real-idiom-134.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-134-cue-001",
+        "start": 0.11,
+        "end": 1.64,
+        "speechText": "I memorized it as Evan.",
+        "language": "en",
+        "en": "I memorized it as Evan.",
+        "ja": "エヴァンって覚えてました。"
+      },
+      {
+        "id": "real-idiom-134-cue-002",
+        "start": 1.66,
+        "end": 2.89,
+        "speechText": "Sorry, my bad. Evonne.",
+        "language": "en",
+        "en": "Sorry, my bad. Evonne.",
+        "ja": "すみません、僕の間違いです。イヴォンヌですね。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-135",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Administration for Children and Families (ACF)",
+    "title": "It slipped my mind.",
+    "description": "質疑応答で、もう一つ聞きたかったことを忘れたと話す場面。",
+    "duration": 3.86,
+    "source": "https://www.youtube.com/watch?v=ogt5I9gljdA&t=3170s",
+    "sourceStart": 3170.42,
+    "sourceEnd": 3174.28,
+    "creator": "Administration for Children and Families (ACF)",
+    "sourceVideoId": "ogt5I9gljdA",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-135.mp4",
+    "poster": "/real-shorts/posters/real-idiom-135.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-135-cue-001",
+        "start": 0.21,
+        "end": 3.52,
+        "speechText": "And, oh shoot, I had another good question and it slipped my mind.",
+        "language": "en",
+        "en": "And, oh shoot, I had another good question and it slipped my mind.",
+        "ja": "あ、しまった。もう一つ聞きたいことがあったのに、ど忘れしちゃった。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-136",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Graham Bensinger",
+    "title": "I lost track of time.",
+    "description": "ジェームズ・キャメロンが、質問に答えるうちに時間を忘れたと振り返る。",
+    "duration": 7.49,
+    "source": "https://www.youtube.com/watch?v=qwQr6hK6mi4&t=206s",
+    "sourceStart": 206.82,
+    "sourceEnd": 214.31,
+    "creator": "Graham Bensinger",
+    "sourceVideoId": "qwQr6hK6mi4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-136.mp4",
+    "poster": "/real-shorts/posters/real-idiom-136.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-136-cue-001",
+        "start": 0.11,
+        "end": 4.17,
+        "speechText": "And then he peppered me with questions for about two and a half hours,",
+        "language": "en",
+        "en": "And then he peppered me with questions for about two and a half hours,",
+        "ja": "それから彼に、２時間半くらい質問攻めにされてね。"
+      },
+      {
+        "id": "real-idiom-136-cue-002",
+        "start": 4.72,
+        "end": 6.37,
+        "speechText": "Or three hours, whatever it was.",
+        "language": "en",
+        "en": "Or three hours, whatever it was.",
+        "ja": "いや、３時間だったかな。"
+      },
+      {
+        "id": "real-idiom-136-cue-003",
+        "start": 6.38,
+        "end": 7.42,
+        "speechText": "I lost track of time.",
+        "language": "en",
+        "en": "I lost track of time.",
+        "ja": "時間が経つのも忘れてたよ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-137",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · The Obama White House",
+    "title": "I'm just messing with you.",
+    "description": "登壇者がリンカーン大学について軽口をたたき、冗談だと伝える場面。",
+    "duration": 4.49,
+    "source": "https://www.youtube.com/watch?v=a56pSpCK8aE&t=1083s",
+    "sourceStart": 1083.83,
+    "sourceEnd": 1088.32,
+    "creator": "The Obama White House",
+    "sourceVideoId": "a56pSpCK8aE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-137.mp4",
+    "poster": "/real-shorts/posters/real-idiom-137.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-137-cue-001",
+        "start": 0.14,
+        "end": 3.13,
+        "speechText": "He is proud of his Lincoln experience.",
+        "language": "en",
+        "en": "He is proud of his Lincoln experience.",
+        "ja": "彼はリンカーン大学で過ごしたことを誇りに思ってますよ。"
+      },
+      {
+        "id": "real-idiom-137-cue-002",
+        "start": 3.21,
+        "end": 4.32,
+        "speechText": "I'm just messing with you.",
+        "language": "en",
+        "en": "I'm just messing with you.",
+        "ja": "ちょっとからかっただけだよ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-138",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · SoulPancake",
+    "title": "I'm not feeling it.",
+    "description": "太陽に行くという話に、やっぱり気が乗らないと答える軽いやり取り。",
+    "duration": 4.34,
+    "source": "https://www.youtube.com/watch?v=tZLp4h0V_mU&t=76s",
+    "sourceStart": 76.31,
+    "sourceEnd": 80.65,
+    "creator": "SoulPancake",
+    "sourceVideoId": "tZLp4h0V_mU",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-138.mp4",
+    "poster": "/real-shorts/posters/real-idiom-138.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-138-cue-001",
+        "start": 0.12,
+        "end": 0.72,
+        "speechText": "Boom!",
+        "language": "en",
+        "en": "Boom!",
+        "ja": "ドーン！"
+      },
+      {
+        "id": "real-idiom-138-cue-002",
+        "start": 2.19,
+        "end": 3.37,
+        "speechText": "I'm not feeling it.",
+        "language": "en",
+        "en": "I'm not feeling it.",
+        "ja": "なんか気が乗らないな。"
+      },
+      {
+        "id": "real-idiom-138-cue-003",
+        "start": 3.61,
+        "end": 4.3,
+        "speechText": "You're not feeling it?",
+        "language": "en",
+        "en": "You're not feeling it?",
+        "ja": "気が乗らない？"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-139",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · BuzzFeedVideo",
+    "title": "I can't put my finger on it.",
+    "description": "クッキーを食べ比べて、何が特別なのかうまく言えないと話す。",
+    "duration": 3.52,
+    "source": "https://www.youtube.com/watch?v=_yHnu58tIUg&t=803s",
+    "sourceStart": 803.34,
+    "sourceEnd": 806.86,
+    "creator": "BuzzFeedVideo",
+    "sourceVideoId": "_yHnu58tIUg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-139.mp4",
+    "poster": "/real-shorts/posters/real-idiom-139.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-139-cue-001",
+        "start": 0.1,
+        "end": 1.65,
+        "speechText": "It's the Mah-Ze-Dahr, you know?",
+        "language": "en",
+        "en": "It's the Mah-Ze-Dahr, you know?",
+        "ja": "あのマーズィーダーのクッキー、分かる？"
+      },
+      {
+        "id": "real-idiom-139-cue-002",
+        "start": 1.69,
+        "end": 2.87,
+        "speechText": "I can't put my finger on it.",
+        "language": "en",
+        "en": "I can't put my finger on it.",
+        "ja": "何がいいのか、うまく言えない。"
+      },
+      {
+        "id": "real-idiom-139-cue-003",
+        "start": 2.9,
+        "end": 3.35,
+        "speechText": "That's fair.",
+        "language": "en",
+        "en": "That's fair.",
+        "ja": "分かるよ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-140",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · TheReportOfTheWeek",
+    "title": "Let's not get ahead of ourselves.",
+    "description": "チャンネルが大きくなったら爪を切るかもと言って、すぐに先走らないよう冗談めかして話す。",
+    "duration": 5.45,
+    "source": "https://www.youtube.com/watch?v=ymo0WJd1w0w&t=725s",
+    "sourceStart": 725.98,
+    "sourceEnd": 731.43,
+    "creator": "TheReportOfTheWeek",
+    "sourceVideoId": "ymo0WJd1w0w",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-140.mp4",
+    "poster": "/real-shorts/posters/real-idiom-140.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-140-cue-001",
+        "start": 0.07,
+        "end": 2.57,
+        "speechText": "Maybe I'll cut the fingernails,",
+        "language": "en",
+        "en": "Maybe I'll cut the fingernails,",
+        "ja": "もしかしたら爪を切るかもしれません。"
+      },
+      {
+        "id": "real-idiom-140-cue-002",
+        "start": 2.57,
+        "end": 5.44,
+        "speechText": "But let's not get ahead of ourselves with that one.",
+        "language": "en",
+        "en": "But let's not get ahead of ourselves with that one.",
+        "ja": "でもまあ、その話は先走らないでおきましょう。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   }
 ]
