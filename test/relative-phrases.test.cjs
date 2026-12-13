@@ -77,7 +77,6 @@ test('pending automatic advance is canceled when playback stops or changes',()=>
 
 test('card playback selects only the displayed sentence, including middle and final turns',()=>{
  const b=browser();
- b.run('stopDramaAudio=()=>{};stopQuoteCardAudio=()=>{}');
  for(const index of [0,1,2]){
   b.ctx.phrase=phrases.find(p=>p.targetLineIndex===index);
   const src=b.run('getPhraseCardAudioSrc(phrase)');

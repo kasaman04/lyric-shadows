@@ -14,8 +14,10 @@ function harness(fetch) {
     setTimeout, clearTimeout,
     calls: { render: 0, audio: 0, home: 0 },
   });
-  const source = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8').replace(/\binit\(\);\s*$/, '');
-  vm.runInContext(source, context);
+  const source = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8');
+  const startup = source.lastIndexOf('\ninit()');
+  assert.ok(startup >= 0);
+  vm.runInContext(source.slice(0, startup), context);
   vm.runInContext(`
     stopAudio = () => { state.isPlaying = false; };
     stopSongAudio = () => {};
