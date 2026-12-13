@@ -28,6 +28,13 @@ test('movie counts persist across midnight and server restarts, with idempotent 
   assert.equal(mixed['real-random-01'],4);assert.equal(mixed['real-street-01'],2);assert.equal(mixed['real-daily-01'],1);assert.equal(mixed['real-date-01'],1);
   assert.equal(mixed['real-phrase-01'],20);assert.equal(mixed['real-phrase-11'],1);
   assert.equal(mixed['eternal-train'],17,'shorts preserve existing movie counts');
+  const wouldHave=await post({baseline:{'real-phrase-21':20,'real-phrase-30':11,'real-phrase-31':1,'real-phrase-40':3}});
+  assert.equal(wouldHave.status,200);
+  const phraseCounts=ledgerCounts(await wouldHave.json());
+  assert.equal(phraseCounts['real-phrase-21'],20);
+  assert.equal(phraseCounts['real-phrase-30'],11);
+  assert.equal(phraseCounts['real-phrase-31'],1);
+  assert.equal(phraseCounts['real-phrase-40'],3);
   const refreshedDates={baseline:{'real-date-01':20,'real-date-02':20,'real-date-03':20,'real-date-04':20},replicas:{'movie-api-writer-0004':{'real-date-05':1,'real-date-06':1,'real-date-07':1,'real-date-08':1}}};
   assert.equal((await post(refreshedDates)).status,200);
   const dates=ledgerCounts(await (await fetch(url)).json());
