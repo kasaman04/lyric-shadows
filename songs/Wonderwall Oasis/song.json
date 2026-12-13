@@ -1,0 +1,148 @@
+{
+  "id": "Wonderwall Oasis",
+  "folderName": "Wonderwall Oasis",
+  "songName": "Wonderwall",
+  "artist": "Oasis",
+  "pattern": "A",
+  "relationship": "友達",
+  "setting": "夕方の帰り道、友達に気持ちを打ち明ける",
+  "speakerA": {
+    "name": "Jamie",
+    "type": "男性",
+    "gender": "male",
+    "age": "young",
+    "accent": "american",
+    "tone": "calm",
+    "voice": "bIHbv24MWmeRgasZH58o",
+    "voiceProfile": "will",
+    "voiceName": "Will"
+  },
+  "speakerB": {
+    "name": "Ellie",
+    "type": "女性",
+    "gender": "female",
+    "age": "young",
+    "accent": "american",
+    "tone": "warm",
+    "voice": "cNYrMw9glwJZXR8RwbuR",
+    "voiceProfile": "belle",
+    "voiceName": "Belle"
+  },
+  "videoId": "DhgkkA57YLw",
+  "thumbnailUrl": "https://i.ytimg.com/vi/DhgkkA57YLw/hqdefault.jpg",
+  "lyricsSourceUrl": "https://oasisinet.com/lyrics/wonderwall-2/",
+  "lyrics": "Today is gonna be the day\nThat they're gonna throw it back to you\nBy now you should've somehow\nRealized what you gotta do\nI don't believe that anybody\nFeels the way I do about you now\n\nBack beat, the word is on the street\nThat the fire in your heart is out\nI'm sure you've heard it all before\nBut you never really had a doubt\nI don't believe that anybody feels\nThe way I do about you now\n\nAnd all the roads we have to walk are winding\nAnd all the lights that lead us there are blinding\nThere are many things that I would\nLike to say to you\nBut I don't know how\n\nBecause maybe\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\n\nToday was gonna be the day\nBut they'll never throw it back to you\nBy now you should've somehow\nRealized what you're not to do\nI don't believe that anybody\nFeels the way I do\nAbout you now\n\nAnd all the roads that lead you there were winding\nAnd all the lights that light the way are blinding\nThere are many things that I would like to say to you\nBut I don't know how\n\nI said maybe\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\n\nI said maybe\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\n\nI said maybe\nYou're gonna be the one that saves me\nYou're gonna be the one that saves me\nYou're gonna be the one that saves me",
+  "lyricsJa": "今日こそ、その日になる\nみんながそれを君に投げ返す日だ\n今ごろは、どうにか\n何をすべきか気づいてるはずだ\n誰もいないと思うんだ\n今の僕と同じ気持ちで君を想っている人は\n\n裏拍に乗って、街には噂が流れてる\n君の心の火は消えたって\nきっとどれも聞いたことがあるよね\nでも君は、本気で疑ったことなんてなかった\n誰もこんなふうには思ってないはずだ\n今の僕が君を想うようには\n\n僕らが歩いていく道はどれも曲がりくねって\n僕らを導く光はどれもまぶしすぎる\nいろんなことがあるんだ\n君に伝えたいことが\nでも、どう言えばいいか分からない\n\nだって、もしかしたら\n僕を救ってくれるのは君かもしれない\n結局のところ\n君は僕のワンダーウォールだから\n\n今日が、その日のはずだった\nでも、みんながそれを君に投げ返すことはない\n今ごろは、どうにか\n何をしちゃいけないか気づいてるはずだ\n誰もいないと思うんだ\n僕と同じ気持ちを抱いてる人は\n今、君に対してね\n\n君をそこへ導く道はどれも曲がりくねっていた\n道を照らす光はどれもまぶしすぎる\n君に伝えたいことがたくさんある\nでも、どう言えばいいか分からない\n\nもしかしたらって、僕は言った\n僕を救ってくれるのは君かもしれない\n結局のところ\n君は僕のワンダーウォールだから\n\nもしかしたらって、僕は言った\n僕を救ってくれるのは君かもしれない\n結局のところ\n君は僕のワンダーウォールだから\n\nもしかしたらって、僕は言った\n僕を救ってくれるのは君かもしれない\n僕を救ってくれるのは君かもしれない\n僕を救ってくれるのは君かもしれない",
+  "lyricConnections": [
+    {
+      "lyricExpression": "I don’t know how",
+      "conversationExpression": "I didn’t know how to say this",
+      "explanationJa": "どうすればいいか分からない、という表現。会話では「どう言えばいいか」を to say this で明示している。"
+    },
+    {
+      "lyricExpression": "the way I do",
+      "conversationExpression": "the way I feel about you",
+      "explanationJa": "相手に対してどんな気持ちを抱いているかを表す。歌詞で do が受けている feel を会話では直接使っている。"
+    }
+  ],
+  "conversationAudioStatus": "ready",
+  "conversation": [
+    {
+      "speaker": "A",
+      "speakerName": "Jamie",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "Got a minute?",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/0-0.mp3"
+        },
+        {
+          "text": "I’ve been meaning to tell you something.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/0-1.mp3"
+        }
+      ],
+      "japanese": "ちょっといい？ 前から言おうと思ってたことがあって。"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Ellie",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "Yeah, of course.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/1-0.mp3"
+        },
+        {
+          "text": "What’s up?",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/1-1.mp3"
+        }
+      ],
+      "japanese": "うん、もちろん。どうしたの？"
+    },
+    {
+      "speaker": "A",
+      "speakerName": "Jamie",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "I didn’t know how to say this without making things weird, but I think I’m falling for you.",
+          "displayHtml": "<span class=\"lyric-phrase\">I didn’t know how to say this</span> without making things weird, but I think I’m falling for you.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/2-0.mp3"
+        }
+      ],
+      "japanese": "気まずくならない言い方が分からなくて。でも、たぶん好きになっちゃった。"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Ellie",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "Wait, really?",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/3-0.mp3"
+        },
+        {
+          "text": "I thought you just saw me as a friend.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/3-1.mp3"
+        }
+      ],
+      "japanese": "え、本当？ てっきり友達としか思われてないと思ってた。"
+    },
+    {
+      "speaker": "A",
+      "speakerName": "Jamie",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "I did at first.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/4-0.mp3"
+        },
+        {
+          "text": "But the way I feel about you has changed.",
+          "displayHtml": "But <span class=\"lyric-phrase\">the way I feel about you</span> has changed.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/4-1.mp3"
+        }
+      ],
+      "japanese": "最初はそうだった。でも、君への気持ちが変わったんだ。"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Ellie",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "Mine has too.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/5-0.mp3"
+        },
+        {
+          "text": "I just wasn’t sure if you felt the same.",
+          "audio": "/songs/Wonderwall%20Oasis/conversation-audio/f10ab8eaa5ccda1f/5-1.mp3"
+        }
+      ],
+      "japanese": "私も。君も同じ気持ちか分からなかっただけ。"
+    }
+  ],
+  "createdAt": "2026-12-13T04:34:10.000Z",
+  "conversationAudioModel": "eleven_v4",
+  "videoExternalOnly": true
+}

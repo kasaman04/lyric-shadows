@@ -154,5 +154,9 @@ window.SONG_CHARACTER_AVATARS = {
   "Always Daniel Caesar": {
     "A": "/character-avatars/416c776179732044616e69656c204361-6b37d9fe-a.svg",
     "B": "/character-avatars/416c776179732044616e69656c204361-6b37d9fe-b.svg"
+  },
+  "Wonderwall Oasis": {
+    "A": "/character-avatars/576f6e64657277616c6c204f61736973-a1ac7c2b-a.svg",
+    "B": "/character-avatars/576f6e64657277616c6c204f61736973-a1ac7c2b-b.svg"
   }
 };
