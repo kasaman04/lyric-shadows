@@ -52,6 +52,9 @@ def build(item):
     print(json.dumps({'id':sid,'seconds':item['duration'],'captions':len(result['captions'])}),flush=True)
     result['bakedEnglish']=item.get('bakedEnglish',True)
     if item.get('targetPhrase'):result['targetPhrase']=item['targetPhrase']
+    if item['category']=='phrase' and 'form' in item:
+        assert item['form'] in ('negative','question'),sid
+        result['form']=item['form']
     if item.get('description'):result['description']=item['description']
     if item.get('subtitleVerification'):result['subtitleVerification']=item['subtitleVerification']
     return result

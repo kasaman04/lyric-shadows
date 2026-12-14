@@ -35,6 +35,12 @@ test('movie counts persist across midnight and server restarts, with idempotent 
   assert.equal(phraseCounts['real-phrase-30'],11);
   assert.equal(phraseCounts['real-phrase-31'],1);
   assert.equal(phraseCounts['real-phrase-40'],3);
+  const forms=await post({baseline:{'real-phrase-40':20,'real-phrase-41':1,'real-phrase-51':2}});
+  assert.equal(forms.status,200);
+  const formCounts=ledgerCounts(await forms.json());
+  assert.equal(formCounts['real-phrase-40'],20);
+  assert.equal(formCounts['real-phrase-41'],1);
+  assert.equal(formCounts['real-phrase-51'],2);
   const refreshedDates={baseline:{'real-date-01':20,'real-date-02':20,'real-date-03':20,'real-date-04':20},replicas:{'movie-api-writer-0004':{'real-date-05':1,'real-date-06':1,'real-date-07':1,'real-date-08':1}}};
   assert.equal((await post(refreshedDates)).status,200);
   const dates=ledgerCounts(await (await fetch(url)).json());
