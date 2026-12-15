@@ -6635,865 +6635,855 @@ window.REAL_SHORT_SCENES = [
     "form": "question"
   },
   {
-    "id": "real-idiom-141",
+    "id": "real-idiom-161",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · YouTube Creators",
-    "title": "You hit the nail on the head.",
-    "description": "視聴者の日課になる動画を作るという話に、的を射ていると同意する場面。",
-    "duration": 4.9,
-    "source": "https://www.youtube.com/watch?v=Ckh62y1LJ4Q&t=72s",
-    "sourceStart": 72.67,
-    "sourceEnd": 77.57,
-    "creator": "YouTube Creators",
-    "sourceVideoId": "Ckh62y1LJ4Q",
+    "displayWork": "フレーズ · Sugar",
+    "title": "Go back to square one.",
+    "description": "調べていた人物を見失い、振り出しに戻るしかないと伝える場面。",
+    "duration": 3.74,
+    "source": "https://clip.cafe/sugar-2024/video-games-you-were-playing-video-games/",
+    "sourceStart": 11,
+    "sourceEnd": 14.74,
+    "creator": "Sugar",
+    "sourceVideoId": "cc-d48cfdae",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-141.mp4",
-    "poster": "/real-shorts/posters/real-idiom-141.jpg",
+    "video": "/real-shorts/media/real-idiom-161.mp4",
+    "poster": "/real-shorts/posters/real-idiom-161.jpg",
     "captions": [
       {
-        "id": "real-idiom-141-cue-001",
-        "start": 0.1,
-        "end": 2.32,
-        "speechText": "Absolutely. I think you hit the nail on the head here.",
-        "language": "en",
-        "en": "Absolutely. I think you hit the nail on the head here.",
-        "ja": "そのとおり。今のはまさに核心を突いてると思う。",
-        "jaHighlight": {
-          "start": 1.03,
-          "end": 2.01,
-          "text": "まさに核心を突いてる"
-        }
-      },
-      {
-        "id": "real-idiom-141-cue-002",
-        "start": 2.47,
-        "end": 4.76,
-        "speechText": "You tap into people's lives, right?",
-        "language": "en",
-        "en": "You tap into people's lives, right?",
-        "ja": "人の日常に入り込むってことだよね？"
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-142",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · CS50",
-    "title": "I have a soft spot for you.",
-    "description": "以前は同じ授業を受けていた講師が、前方の席にいる学生に親しみを込めて話す場面。",
-    "duration": 5.82,
-    "source": "https://www.youtube.com/watch?v=lhlBWlhS7Vg&t=2292s",
-    "sourceStart": 2292.15,
-    "sourceEnd": 2297.97,
-    "creator": "CS50",
-    "sourceVideoId": "lhlBWlhS7Vg",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-142.mp4",
-    "poster": "/real-shorts/posters/real-idiom-142.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-142-cue-001",
-        "start": 0.11,
-        "end": 2.84,
-        "speechText": "I, just like you guys, took CS50 last year,",
-        "language": "en",
-        "en": "I, just like you guys, took CS50 last year,",
-        "ja": "私もみんなと同じで、去年CS50を受けたんです。"
-      },
-      {
-        "id": "real-idiom-142-cue-002",
-        "start": 3.05,
-        "end": 5.8,
-        "speechText": "Really loved it, and have a soft spot for you guys in the third row.",
-        "language": "en",
-        "en": "Really loved it, and have a soft spot for you guys in the third row.",
-        "ja": "授業が大好きで、３列目のみんなには特に親近感があります。",
-        "jaHighlight": {
-          "start": 3.79,
-          "end": 4.93,
-          "text": "特に親近感があります"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
-    "targetPhrase": "have a soft spot for you"
-  },
-  {
-    "id": "real-idiom-143",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · RNZ",
-    "title": "How come?",
-    "description": "ムール貝の殻むきで、どうして相手のほうが上手なのか聞く場面。",
-    "duration": 7.4,
-    "source": "https://www.youtube.com/watch?v=Nu5RmdMJOBk&t=609s",
-    "sourceStart": 609.88,
-    "sourceEnd": 617.28,
-    "creator": "RNZ",
-    "sourceVideoId": "Nu5RmdMJOBk",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-143.mp4",
-    "poster": "/real-shorts/posters/real-idiom-143.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-143-cue-001",
-        "start": 0.09,
-        "end": 2.68,
-        "speechText": "Oh, how come your one looks way nicer than mine?",
-        "language": "en",
-        "en": "Oh, how come your one looks way nicer than mine?",
-        "ja": "あれ、なんでそっちのほうがずっときれいなの？",
-        "jaHighlight": {
-          "start": 0.4,
-          "end": 0.74,
-          "text": "なんで"
-        }
-      },
-      {
-        "id": "real-idiom-143-cue-002",
-        "start": 3.46,
-        "end": 7.32,
-        "speechText": "Because I've literally shucked like ten thousand mussels.",
-        "language": "en",
-        "en": "Because I've literally shucked like ten thousand mussels.",
-        "ja": "ムール貝を本当に１万個くらいむいてきたからだよ。"
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-144",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Bosco",
-    "title": "I didn't catch that.",
-    "description": "返事が聞き取れず、今のはノーかと聞き返す場面。",
-    "duration": 3.98,
-    "source": "https://clip.cafe/bosco-2024/sorry-i-i-didnt-catch-that-is-that-is-a-no/",
-    "sourceStart": 0.66,
-    "sourceEnd": 4.64,
-    "creator": "Bosco",
-    "sourceVideoId": "cc-f9f14f0f",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-144.mp4",
-    "poster": "/real-shorts/posters/real-idiom-144.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-144-cue-001",
-        "start": 0.23,
-        "end": 2.57,
-        "speechText": "Sorry, I-I didn't catch that.",
-        "language": "en",
-        "en": "Sorry, I-I didn't catch that.",
-        "ja": "すみません、今のが聞き取れなくて。",
-        "jaHighlight": {
-          "start": 1.62,
-          "end": 2.56,
-          "text": "今のが聞き取れなくて"
-        }
-      },
-      {
-        "id": "real-idiom-144-cue-002",
-        "start": 2.58,
-        "end": 3.87,
-        "speechText": "Is that… is that a no?",
-        "language": "en",
-        "en": "Is that… is that a no?",
-        "ja": "今のは……ダメってことですか？"
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-145",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Rachel Maksy",
-    "title": "Let's get straight to the point.",
-    "description": "部屋の模様替えを紹介する動画で、挨拶のあとすぐに本題に入る場面。",
-    "duration": 2.62,
-    "source": "https://www.youtube.com/watch?v=dhhk4AXN-BM&t=14s",
-    "sourceStart": 14.51,
-    "sourceEnd": 17.13,
-    "creator": "Rachel Maksy",
-    "sourceVideoId": "dhhk4AXN-BM",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-145.mp4",
-    "poster": "/real-shorts/posters/real-idiom-145.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-145-cue-001",
-        "start": 0.43,
-        "end": 0.97,
-        "speechText": "Hello!",
-        "language": "en",
-        "en": "Hello!",
-        "ja": "こんにちは！"
-      },
-      {
-        "id": "real-idiom-145-cue-002",
-        "start": 1.47,
-        "end": 2.59,
-        "speechText": "So let's get straight to the point.",
-        "language": "en",
-        "en": "So let's get straight to the point.",
-        "ja": "じゃあ、さっそく本題に入ろう。",
-        "jaHighlight": {
-          "start": 1.65,
-          "end": 2.49,
-          "text": "さっそく本題に入ろう"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-146",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Big Think",
-    "title": "It's not rocket science.",
-    "description": "上級職に長時間労働が求められる理由は分かりやすいと話す場面。",
-    "duration": 2.8,
-    "source": "https://www.youtube.com/watch?v=u57HsQ7IHPs&t=187s",
-    "sourceStart": 187.72,
-    "sourceEnd": 190.52,
-    "creator": "Big Think",
-    "sourceVideoId": "u57HsQ7IHPs",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-146.mp4",
-    "poster": "/real-shorts/posters/real-idiom-146.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-146-cue-001",
-        "start": 0.14,
-        "end": 1.34,
-        "speechText": "It's not a mystery.",
-        "language": "en",
-        "en": "It's not a mystery.",
-        "ja": "別に不思議なことじゃありません。"
-      },
-      {
-        "id": "real-idiom-146-cue-002",
-        "start": 1.6,
-        "end": 2.73,
-        "speechText": "It's not rocket science.",
-        "language": "en",
-        "en": "It's not rocket science.",
-        "ja": "そんな難しい話じゃないんです。",
-        "jaHighlight": {
-          "start": 1.64,
-          "end": 2.62,
-          "text": "そんな難しい話じゃないんです"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-147",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Learn Law Better",
-    "title": "I'll get back to you.",
-    "description": "質問をコメントに残してくれたら、あとで返事をすると伝える場面。",
-    "duration": 4.19,
-    "source": "https://www.youtube.com/watch?v=-IRBNrf3Usc&t=24s",
-    "sourceStart": 24.3,
-    "sourceEnd": 28.49,
-    "creator": "Learn Law Better",
-    "sourceVideoId": "-IRBNrf3Usc",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-147.mp4",
-    "poster": "/real-shorts/posters/real-idiom-147.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-147-cue-001",
-        "start": 0.1,
-        "end": 2.4,
-        "speechText": "Also, please leave your questions in the comments,",
-        "language": "en",
-        "en": "Also, please leave your questions in the comments,",
-        "ja": "質問があれば、コメント欄に書いてください。"
-      },
-      {
-        "id": "real-idiom-147-cue-002",
-        "start": 2.4,
-        "end": 4.09,
-        "speechText": "And I'll get back to you.",
-        "language": "en",
-        "en": "And I'll get back to you.",
-        "ja": "あとでお返事します。",
-        "jaHighlight": {
-          "start": 2.64,
-          "end": 3.94,
-          "text": "あとでお返事します"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-148",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · The Obama White House",
-    "title": "Let's call it a day.",
-    "description": "記者会見で、長めの回答を終えてその日はここまでと伝える場面。",
-    "duration": 3.81,
-    "source": "https://www.youtube.com/watch?v=QTnTBeGFaa8&t=3963s",
-    "sourceStart": 3963.47,
-    "sourceEnd": 3967.28,
-    "creator": "The Obama White House",
-    "sourceVideoId": "QTnTBeGFaa8",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-148.mp4",
-    "poster": "/real-shorts/posters/real-idiom-148.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-148-cue-001",
+        "id": "real-idiom-161-cue-001",
         "start": 0.08,
-        "end": 2.66,
-        "speechText": "So with that long-winded answer, let's call it a day.",
+        "end": 1.55,
+        "speechText": "He could be anywhere.",
         "language": "en",
-        "en": "So with that long-winded answer, let's call it a day.",
-        "ja": "長々と答えましたが、今日はここまでにしましょう。",
-        "jaHighlight": {
-          "start": 1.85,
-          "end": 2.47,
-          "text": "今日はここまでにしましょう"
-        }
+        "en": "He could be anywhere.",
+        "ja": "どこにいるか分からない。"
       },
       {
-        "id": "real-idiom-148-cue-002",
-        "start": 2.83,
-        "end": 3.7,
-        "speechText": "We'll see you all tomorrow.",
+        "id": "real-idiom-161-cue-002",
+        "start": 1.89,
+        "end": 3.68,
+        "speechText": "All right, we're just gonna have to go back to square one.",
         "language": "en",
-        "en": "We'll see you all tomorrow.",
-        "ja": "それでは、また明日。"
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-149",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · TEDx Talks",
-    "title": "I can live with that.",
-    "description": "映画が出来事の年を１年ずらしたことを、まあ許容範囲だと冗談めかして話す場面。",
-    "duration": 3.56,
-    "source": "https://www.youtube.com/watch?v=OM4tL6AM_bo&t=280s",
-    "sourceStart": 280.31,
-    "sourceEnd": 283.87,
-    "creator": "TEDx Talks",
-    "sourceVideoId": "OM4tL6AM_bo",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-149.mp4",
-    "poster": "/real-shorts/posters/real-idiom-149.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-149-cue-001",
-        "start": 0.22,
-        "end": 2.47,
-        "speechText": "It was 1908. That's fine. I can live with that.",
-        "language": "en",
-        "en": "It was 1908. That's fine. I can live with that.",
-        "ja": "1908年だったんだけどね。まあ、そのくらいならいいか。",
+        "en": "All right, we're just gonna have to go back to square one.",
+        "ja": "よし、もう振り出しに戻るしかないな。",
         "jaHighlight": {
-          "start": 1.61,
-          "end": 2.31,
-          "text": "そのくらいならいいか"
+          "start": 2.78,
+          "end": 3.6,
+          "text": "振り出しに戻る"
         }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-150",
+    "id": "real-idiom-162",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · WorkSafeBC",
-    "title": "Let's get it over with.",
-    "description": "介助を始める前に少し待つか聞かれ、さっさと済ませようと答える場面。",
-    "duration": 5.88,
-    "source": "https://www.youtube.com/watch?v=BkWg50Zw7Qc&t=103s",
-    "sourceStart": 103.95,
-    "sourceEnd": 109.83,
-    "creator": "WorkSafeBC",
-    "sourceVideoId": "BkWg50Zw7Qc",
+    "displayWork": "フレーズ · WheezyWaiter",
+    "title": "I'm in the middle of something.",
+    "description": "話しかけられ、今は別のことをしている最中だと伝える場面。",
+    "duration": 2.62,
+    "source": "https://www.youtube.com/watch?v=6jkTmbptBx4&t=686s",
+    "sourceStart": 686.28,
+    "sourceEnd": 688.9,
+    "creator": "WheezyWaiter",
+    "sourceVideoId": "6jkTmbptBx4",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-150.mp4",
-    "poster": "/real-shorts/posters/real-idiom-150.jpg",
+    "video": "/real-shorts/media/real-idiom-162.mp4",
+    "poster": "/real-shorts/posters/real-idiom-162.jpg",
     "captions": [
       {
-        "id": "real-idiom-150-cue-001",
-        "start": 0.13,
-        "end": 1.89,
-        "speechText": "Do you need a few minutes, Mr. Sager?",
+        "id": "real-idiom-162-cue-001",
+        "start": 0.11,
+        "end": 1.56,
+        "speechText": "Sorry, I can't listen to what you're saying.",
         "language": "en",
-        "en": "Do you need a few minutes, Mr. Sager?",
-        "ja": "少し待ちましょうか、セイガーさん？"
+        "en": "Sorry, I can't listen to what you're saying.",
+        "ja": "ごめん、今は話を聞けない。"
       },
       {
-        "id": "real-idiom-150-cue-002",
-        "start": 2.71,
-        "end": 5.79,
-        "speechText": "No, no, let's get it over with.",
+        "id": "real-idiom-162-cue-002",
+        "start": 1.66,
+        "end": 2.51,
+        "speechText": "I'm in the middle of something.",
         "language": "en",
-        "en": "No, no, let's get it over with.",
-        "ja": "いや、いいよ。さっさと済ませよう。",
+        "en": "I'm in the middle of something.",
+        "ja": "今ちょっと手が離せないんだ。",
         "jaHighlight": {
-          "start": 3.55,
-          "end": 5.69,
-          "text": "さっさと済ませよう"
+          "start": 1.68,
+          "end": 2.4,
+          "text": "今ちょっと手が離せない"
         }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-151",
+    "id": "real-idiom-163",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Minnie and Moskowitz",
-    "title": "That figures.",
-    "description": "遅刻した日に限って上司が来たと聞き、やっぱりねと返す場面。",
-    "duration": 5.43,
-    "source": "https://clip.cafe/minnie-moskowitz-1971/minnie-youre-late-i-know-i-know-what-time-it/",
-    "sourceStart": 6.27,
-    "sourceEnd": 11.7,
-    "creator": "Minnie and Moskowitz",
-    "sourceVideoId": "cc-6e72b3ac",
+    "displayWork": "フレーズ · TIFF",
+    "title": "I'll see what I can do.",
+    "description": "装置をつけ直してほしいと言われ、できることを確認すると答える場面。",
+    "duration": 4.67,
+    "source": "https://www.youtube.com/watch?v=3-BvMVmgWaI&t=21s",
+    "sourceStart": 21.76,
+    "sourceEnd": 26.43,
+    "creator": "TIFF",
+    "sourceVideoId": "3-BvMVmgWaI",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-151.mp4",
-    "poster": "/real-shorts/posters/real-idiom-151.jpg",
+    "video": "/real-shorts/media/real-idiom-163.mp4",
+    "poster": "/real-shorts/posters/real-idiom-163.jpg",
     "captions": [
       {
-        "id": "real-idiom-151-cue-001",
-        "start": 0.17,
-        "end": 4.2,
-        "speechText": "You're twenty-seven minutes late, and Mr. Jefferson was in.",
+        "id": "real-idiom-163-cue-001",
+        "start": 0.11,
+        "end": 1.51,
+        "speechText": "Fine. Turn the box back on.",
         "language": "en",
-        "en": "You're twenty-seven minutes late, and Mr. Jefferson was in.",
-        "ja": "27分の遅刻よ。それにジェファーソンさんが来たわ。"
+        "en": "Fine. Turn the box back on.",
+        "ja": "分かりました。装置をもう一度つけて。"
       },
       {
-        "id": "real-idiom-151-cue-002",
-        "start": 4.43,
-        "end": 5.35,
-        "speechText": "Well, that figures.",
+        "id": "real-idiom-163-cue-002",
+        "start": 2.08,
+        "end": 3.05,
+        "speechText": "I'll see what I can do.",
         "language": "en",
-        "en": "Well, that figures.",
-        "ja": "ああ、やっぱりね。",
+        "en": "I'll see what I can do.",
+        "ja": "できるかどうか確認してみます。",
         "jaHighlight": {
-          "start": 4.83,
-          "end": 5.25,
-          "text": "やっぱりね"
+          "start": 2.12,
+          "end": 3.04,
+          "text": "できるかどうか確認してみます"
         }
+      },
+      {
+        "id": "real-idiom-163-cue-003",
+        "start": 3.05,
+        "end": 4.63,
+        "speechText": "Now. Turn the box back on. Now.",
+        "language": "en",
+        "en": "Now. Turn the box back on. Now.",
+        "ja": "今すぐ。装置をもう一度つけて。今すぐ。"
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-152",
+    "id": "real-idiom-164",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Harvard Law School",
-    "title": "I didn't mean it like that.",
-    "description": "相手を傷つけるつもりはなかったと謝られたときの言葉を、本人が振り返る場面。",
-    "duration": 4.03,
-    "source": "https://www.youtube.com/watch?v=e0BOR0LKltw&t=2807s",
-    "sourceStart": 2807.21,
-    "sourceEnd": 2811.24,
-    "creator": "Harvard Law School",
-    "sourceVideoId": "e0BOR0LKltw",
+    "displayWork": "フレーズ · Hosts",
+    "title": "The ball's in your court.",
+    "description": "これ以上は言わないと伝え、次にどうするかを相手に任せる場面。",
+    "duration": 4.06,
+    "source": "https://clip.cafe/hosts-2020/of-course-i-do-but/",
+    "sourceStart": 8.19,
+    "sourceEnd": 12.25,
+    "creator": "Hosts",
+    "sourceVideoId": "cc-c1f93dba",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-152.mp4",
-    "poster": "/real-shorts/posters/real-idiom-152.jpg",
+    "video": "/real-shorts/media/real-idiom-164.mp4",
+    "poster": "/real-shorts/posters/real-idiom-164.jpg",
     "captions": [
       {
-        "id": "real-idiom-152-cue-001",
-        "start": 0.14,
-        "end": 1.24,
-        "speechText": "As he apologized, he said,",
+        "id": "real-idiom-164-cue-001",
+        "start": 0.01,
+        "end": 1.72,
+        "speechText": "I'll say no more on this.",
         "language": "en",
-        "en": "As he apologized, he said,",
-        "ja": "彼は謝りながら、こう言ったんです。"
+        "en": "I'll say no more on this.",
+        "ja": "この話はもうこれ以上しないよ。"
       },
       {
-        "id": "real-idiom-152-cue-002",
-        "start": 1.25,
-        "end": 3.82,
-        "speechText": "I didn't mean it like that. It just slipped out. I'm so sorry.",
+        "id": "real-idiom-164-cue-002",
+        "start": 1.72,
+        "end": 4.0,
+        "speechText": "The ball's in your court, and we'll leave it at that.",
         "language": "en",
-        "en": "I didn't mean it like that. It just slipped out. I'm so sorry.",
-        "ja": "そういうつもりじゃなかった。つい口に出ちゃって。本当にごめん。",
-        "jaHighlight": {
-          "start": 1.27,
-          "end": 2.15,
-          "text": "そういうつもりじゃなかった"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-153",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Loudermilk",
-    "title": "Let's cross that bridge when we come to it.",
-    "description": "先の問題を今決めようとする相手に、実際に起きてから考えようと伝える場面。",
-    "duration": 4.28,
-    "source": "https://clip.cafe/loudermilk-2017/thats-not-fair-sam-okay-lets/",
-    "sourceStart": 0.68,
-    "sourceEnd": 4.96,
-    "creator": "Loudermilk",
-    "sourceVideoId": "cc-d59d0ef0",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-153.mp4",
-    "poster": "/real-shorts/posters/real-idiom-153.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-153-cue-001",
-        "start": 0.02,
-        "end": 0.8,
-        "speechText": "That's not fair.",
-        "language": "en",
-        "en": "That's not fair.",
-        "ja": "それは不公平だよ。"
-      },
-      {
-        "id": "real-idiom-153-cue-002",
-        "start": 0.8,
-        "end": 4.24,
-        "speechText": "Okay, let's… let's cross that bridge when we come to it, okay?",
-        "language": "en",
-        "en": "Okay, let's… let's cross that bridge when we come to it, okay?",
-        "ja": "うん、その件は……そのときになってから考えよう。いい？",
+        "en": "The ball's in your court, and we'll leave it at that.",
+        "ja": "あとは君次第だ。この話はそれでおしまい。",
         "jaHighlight": {
           "start": 1.72,
-          "end": 3.72,
-          "text": "そのときになってから考えよう"
+          "end": 2.64,
+          "text": "あとは君次第だ"
         }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-154",
+    "id": "real-idiom-165",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Big Think",
-    "title": "Go the extra mile.",
-    "description": "ただ出勤するだけでなく、求められる以上のことをしてほしいと話す場面。",
-    "duration": 5.3,
-    "source": "https://www.youtube.com/watch?v=OkGzsxOk3_s&t=164s",
-    "sourceStart": 164.46,
-    "sourceEnd": 169.76,
-    "creator": "Big Think",
-    "sourceVideoId": "OkGzsxOk3_s",
+    "displayWork": "フレーズ · Halston",
+    "title": "I'll sleep on it.",
+    "description": "その場で結論を出さず、一晩考えて答えると約束する場面。",
+    "duration": 4.88,
+    "source": "https://clip.cafe/halston-2021/ill-take-with-me-and-ill-sleep-on-it/",
+    "sourceStart": 0.96,
+    "sourceEnd": 5.84,
+    "creator": "Halston",
+    "sourceVideoId": "cc-1b708188",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-154.mp4",
-    "poster": "/real-shorts/posters/real-idiom-154.jpg",
+    "video": "/real-shorts/media/real-idiom-165.mp4",
+    "poster": "/real-shorts/posters/real-idiom-165.jpg",
     "captions": [
       {
-        "id": "real-idiom-154-cue-001",
-        "start": 0.12,
-        "end": 2.51,
-        "speechText": "You don't want people to just come to work.",
+        "id": "real-idiom-165-cue-001",
+        "start": 0.15,
+        "end": 2.11,
+        "speechText": "I'll take this with me, and I'll sleep on it.",
         "language": "en",
-        "en": "You don't want people to just come to work.",
-        "ja": "ただ出勤してもらえればいいわけじゃありません。"
-      },
-      {
-        "id": "real-idiom-154-cue-002",
-        "start": 2.69,
-        "end": 5.29,
-        "speechText": "You want people to go the extra mile.",
-        "language": "en",
-        "en": "You want people to go the extra mile.",
-        "ja": "そこからもう一歩踏み込んでほしいんです。",
+        "en": "I'll take this with me, and I'll sleep on it.",
+        "ja": "これは持ち帰って、一晩考えてみます。",
         "jaHighlight": {
-          "start": 4.08,
-          "end": 5.28,
-          "text": "もう一歩踏み込んで"
+          "start": 1.28,
+          "end": 2.06,
+          "text": "一晩考えてみます"
         }
+      },
+      {
+        "id": "real-idiom-165-cue-002",
+        "start": 2.13,
+        "end": 4.76,
+        "speechText": "And I promise I'll have an answer.",
+        "language": "en",
+        "en": "And I promise I'll have an answer.",
+        "ja": "必ずお返事します。"
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-155",
+    "id": "real-idiom-166",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Men in Black 3",
-    "title": "Let's agree to disagree.",
-    "description": "「君は負ける」と言われて、意見が違うということで話を切り上げる場面。",
-    "duration": 3.43,
-    "source": "https://clip.cafe/men-in-black-3-2012/youre-gonna-lose-s3/",
-    "sourceStart": 0.11,
-    "sourceEnd": 3.54,
-    "creator": "Men in Black 3",
-    "sourceVideoId": "cc-61f9a0c3",
+    "displayWork": "フレーズ · Love in Fairhope",
+    "title": "That's news to me.",
+    "description": "知らなかった話に、初耳だと反応する場面。",
+    "duration": 3.77,
+    "source": "https://clip.cafe/love-in-fairhope-2023/thats-news-me-yeah-so-what-gives/",
+    "sourceStart": 0.08,
+    "sourceEnd": 3.85,
+    "creator": "Love in Fairhope",
+    "sourceVideoId": "cc-50391513",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-155.mp4",
-    "poster": "/real-shorts/posters/real-idiom-155.jpg",
+    "video": "/real-shorts/media/real-idiom-166.mp4",
+    "poster": "/real-shorts/posters/real-idiom-166.jpg",
     "captions": [
       {
-        "id": "real-idiom-155-cue-001",
-        "start": 0.02,
-        "end": 1.3,
-        "speechText": "You're gonna lose.",
+        "id": "real-idiom-166-cue-001",
+        "start": 0.03,
+        "end": 1.6,
+        "speechText": "Yeah, that's news to me.",
         "language": "en",
-        "en": "You're gonna lose.",
-        "ja": "お前は負ける。"
-      },
-      {
-        "id": "real-idiom-155-cue-002",
-        "start": 1.83,
-        "end": 3.3,
-        "speechText": "Let's agree to disagree.",
-        "language": "en",
-        "en": "Let's agree to disagree.",
-        "ja": "意見が違うってことでいいだろ。",
+        "en": "Yeah, that's news to me.",
+        "ja": "ああ、それは初耳だよ。",
         "jaHighlight": {
-          "start": 1.89,
-          "end": 3.19,
-          "text": "意見が違うってことでいいだろ"
+          "start": 0.64,
+          "end": 1.52,
+          "text": "それは初耳だよ"
         }
+      },
+      {
+        "id": "real-idiom-166-cue-002",
+        "start": 1.75,
+        "end": 3.71,
+        "speechText": "Yeah, so what gives?",
+        "language": "en",
+        "en": "Yeah, so what gives?",
+        "ja": "うん、それでどういうこと？"
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-156",
+    "id": "real-idiom-167",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Andy MacFarlane",
-    "title": "You're telling me.",
-    "description": "やっかいなことになったと愚痴をこぼす仲間に、まったくだと同意する場面。",
-    "duration": 4.25,
-    "source": "https://www.youtube.com/watch?v=r-5U880T-74&t=219s",
-    "sourceStart": 219.38,
-    "sourceEnd": 223.63,
-    "creator": "Andy MacFarlane",
-    "sourceVideoId": "r-5U880T-74",
+    "displayWork": "フレーズ · National Geographic",
+    "title": "Here's the deal.",
+    "description": "マシュマロを使った実験で、これからの話を切り出す場面。",
+    "duration": 3.11,
+    "source": "https://www.youtube.com/watch?v=tKxD4G--amw&t=656s",
+    "sourceStart": 656.3,
+    "sourceEnd": 659.41,
+    "creator": "National Geographic",
+    "sourceVideoId": "tKxD4G--amw",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-156.mp4",
-    "poster": "/real-shorts/posters/real-idiom-156.jpg",
+    "video": "/real-shorts/media/real-idiom-167.mp4",
+    "poster": "/real-shorts/posters/real-idiom-167.jpg",
     "captions": [
       {
-        "id": "real-idiom-156-cue-001",
-        "start": 0.12,
-        "end": 1.76,
-        "speechText": "Teach them some more and we'll get killed.",
+        "id": "real-idiom-167-cue-001",
+        "start": 0.13,
+        "end": 1.52,
+        "speechText": "Okay, so here's the deal.",
         "language": "en",
-        "en": "Teach them some more and we'll get killed.",
-        "ja": "これ以上教えたら、こっちがやられるぞ。"
-      },
-      {
-        "id": "real-idiom-156-cue-002",
-        "start": 2.34,
-        "end": 2.99,
-        "speechText": "This is murder.",
-        "language": "en",
-        "en": "This is murder.",
-        "ja": "こりゃたまらんな。"
-      },
-      {
-        "id": "real-idiom-156-cue-003",
-        "start": 3.03,
-        "end": 4.05,
-        "speechText": "You're telling me.",
-        "language": "en",
-        "en": "You're telling me.",
-        "ja": "まったくだよ。",
+        "en": "Okay, so here's the deal.",
+        "ja": "よし、こういう話なんだけど。",
         "jaHighlight": {
-          "start": 3.03,
-          "end": 3.94,
-          "text": "まったくだよ"
-        }
-      }
-    ],
-    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
-  },
-  {
-    "id": "real-idiom-157",
-    "category": "idiom",
-    "work": "リアル英会話",
-    "displayWork": "フレーズ · Some Like It Hot",
-    "title": "I'll make it up to you.",
-    "description": "ネリーに埋め合わせを約束し、皮肉めいた返事が返ってくる場面。",
-    "duration": 3.98,
-    "source": "https://clip.cafe/some-like-it-hot-1959/ill-make-it-up-to-you-youre-making-it-up-pretty-good-so-far/",
-    "sourceStart": 0.63,
-    "sourceEnd": 4.61,
-    "creator": "Some Like It Hot",
-    "sourceVideoId": "cc-56386b62",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-157.mp4",
-    "poster": "/real-shorts/posters/real-idiom-157.jpg",
-    "captions": [
-      {
-        "id": "real-idiom-157-cue-001",
-        "start": 0.09,
-        "end": 1.72,
-        "speechText": "Nellie, baby, I'll make it up to you.",
-        "language": "en",
-        "en": "Nellie, baby, I'll make it up to you.",
-        "ja": "ネリー、今度埋め合わせするよ。",
-        "jaHighlight": {
-          "start": 0.75,
-          "end": 1.65,
-          "text": "今度埋め合わせするよ"
+          "start": 0.84,
+          "end": 1.42,
+          "text": "こういう話なんだけど"
         }
       },
       {
-        "id": "real-idiom-157-cue-002",
-        "start": 1.95,
-        "end": 3.92,
-        "speechText": "You're making it up pretty good so far.",
+        "id": "real-idiom-167-cue-002",
+        "start": 2.02,
+        "end": 3.08,
+        "speechText": "There's a marshmallow.",
         "language": "en",
-        "en": "You're making it up pretty good so far.",
-        "ja": "今のところ、なかなかうまく埋め合わせてるじゃない。"
+        "en": "There's a marshmallow.",
+        "ja": "ここにマシュマロがあるよ。"
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-158",
+    "id": "real-idiom-168",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Movieclips",
-    "title": "It's not you, it's me.",
-    "description": "理由を聞かれた相手が、自分の問題だと切り出す別れ話の場面。",
-    "duration": 3.82,
-    "source": "https://www.youtube.com/watch?v=xEqdoVnIFug&t=14s",
-    "sourceStart": 14.53,
-    "sourceEnd": 18.35,
-    "creator": "Movieclips",
-    "sourceVideoId": "xEqdoVnIFug",
+    "displayWork": "フレーズ · StoryCorps",
+    "title": "It came out wrong.",
+    "description": "同僚との会話で、言葉の伝わり方が意図と違ったと認める場面。",
+    "duration": 6.24,
+    "source": "https://www.youtube.com/watch?v=gvdIaLHYUws&t=67s",
+    "sourceStart": 67.66,
+    "sourceEnd": 73.9,
+    "creator": "StoryCorps",
+    "sourceVideoId": "gvdIaLHYUws",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-158.mp4",
-    "poster": "/real-shorts/posters/real-idiom-158.jpg",
+    "video": "/real-shorts/media/real-idiom-168.mp4",
+    "poster": "/real-shorts/posters/real-idiom-168.jpg",
     "captions": [
       {
-        "id": "real-idiom-158-cue-001",
+        "id": "real-idiom-168-cue-001",
         "start": 0.11,
-        "end": 0.96,
-        "speechText": "What's wrong?",
+        "end": 5.05,
+        "speechText": "He made a statement one day that he does all the work and I do all the talking.",
         "language": "en",
-        "en": "What's wrong?",
-        "ja": "どうしたの？"
+        "en": "He made a statement one day that he does all the work and I do all the talking.",
+        "ja": "ある日彼が、仕事は全部自分がやって、おしゃべりは全部僕がやるって言ったんです。"
       },
       {
-        "id": "real-idiom-158-cue-002",
-        "start": 2.06,
-        "end": 3.57,
-        "speechText": "It's not you, it's me.",
+        "id": "real-idiom-168-cue-002",
+        "start": 5.25,
+        "end": 6.21,
+        "speechText": "It came out wrong.",
         "language": "en",
-        "en": "It's not you, it's me.",
-        "ja": "君のせいじゃない。僕の問題なんだ。",
+        "en": "It came out wrong.",
+        "ja": "言い方が悪かったんだ。",
         "jaHighlight": {
-          "start": 2.14,
-          "end": 3.47,
-          "text": "君のせいじゃない。僕の問題なんだ"
+          "start": 5.28,
+          "end": 6.08,
+          "text": "言い方が悪かった"
         }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-159",
+    "id": "real-idiom-169",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · The Wilde Wedding",
-    "title": "You lost me.",
-    "description": "話の途中で、説明についていけなくなったと伝える場面。",
-    "duration": 3.32,
-    "source": "https://clip.cafe/the-wilde-wedding-2017/ok-sorry-you-you-lost-me/",
-    "sourceStart": 0.83,
-    "sourceEnd": 4.15,
-    "creator": "The Wilde Wedding",
-    "sourceVideoId": "cc-7eb97628",
+    "displayWork": "フレーズ · The Perfect Find",
+    "title": "Do I have to spell it out for you?",
+    "description": "暗に言ったことが伝わらず、はっきり言わなきゃ分からないかと聞く場面。",
+    "duration": 4.09,
+    "source": "https://clip.cafe/the-perfect-find-2023/do-i-have-spell-out-you-five-letters-starts-with-a-d/",
+    "sourceStart": 0.74,
+    "sourceEnd": 4.83,
+    "creator": "The Perfect Find",
+    "sourceVideoId": "cc-409bfeea",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-159.mp4",
-    "poster": "/real-shorts/posters/real-idiom-159.jpg",
+    "video": "/real-shorts/media/real-idiom-169.mp4",
+    "poster": "/real-shorts/posters/real-idiom-169.jpg",
     "captions": [
       {
-        "id": "real-idiom-159-cue-001",
-        "start": 0.08,
-        "end": 3.23,
-        "speechText": "Okay, sorry. You… you lost me.",
+        "id": "real-idiom-169-cue-001",
+        "start": 0.15,
+        "end": 1.96,
+        "speechText": "Do I have to spell it out for you?",
         "language": "en",
-        "en": "Okay, sorry. You… you lost me.",
-        "ja": "あ、ごめん。そこから話が分からなくなった。",
+        "en": "Do I have to spell it out for you?",
+        "ja": "そこまではっきり言わないと分からない？",
         "jaHighlight": {
-          "start": 1.65,
-          "end": 3.07,
-          "text": "そこから話が分からなくなった"
+          "start": 0.18,
+          "end": 1.86,
+          "text": "はっきり言わないと分からない"
+        }
+      },
+      {
+        "id": "real-idiom-169-cue-002",
+        "start": 2.35,
+        "end": 4.06,
+        "speechText": "Five letters. Starts with a D.",
+        "language": "en",
+        "en": "Five letters. Starts with a D.",
+        "ja": "５文字。最初はＤ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-170",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · The Rook",
+    "title": "I wouldn't be so sure.",
+    "description": "相手が確信していることに、そうとは限らないとやんわり返す場面。",
+    "duration": 2.71,
+    "source": "https://clip.cafe/the-rook-2019/uh-s544/",
+    "sourceStart": 1.97,
+    "sourceEnd": 4.68,
+    "creator": "The Rook",
+    "sourceVideoId": "cc-dcca926a",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-170.mp4",
+    "poster": "/real-shorts/posters/real-idiom-170.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-170-cue-001",
+        "start": 0.67,
+        "end": 2.66,
+        "speechText": "Uh, I wouldn't be so sure.",
+        "language": "en",
+        "en": "Uh, I wouldn't be so sure.",
+        "ja": "うーん、そうとは限らないよ。",
+        "jaHighlight": {
+          "start": 1.17,
+          "end": 2.57,
+          "text": "そうとは限らないよ"
         }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   },
   {
-    "id": "real-idiom-160",
+    "id": "real-idiom-171",
     "category": "idiom",
     "work": "リアル英会話",
-    "displayWork": "フレーズ · Frank of Ireland",
-    "title": "Take someone for granted.",
-    "description": "相手がいてくれることを当然だと思っていたと認める場面。",
-    "duration": 5.87,
-    "source": "https://clip.cafe/frank-of-ireland-2021/aine-ive-ive-been-thinking-about-what-said/",
-    "sourceStart": 1.45,
-    "sourceEnd": 7.32,
-    "creator": "Frank of Ireland",
-    "sourceVideoId": "cc-377ff949",
+    "displayWork": "フレーズ · Unwrapping Christmas: Tina's Miracle",
+    "title": "What are the odds?",
+    "description": "思いがけない一致を知って、こんな偶然があるのかと驚く場面。",
+    "duration": 3.25,
+    "source": "https://clip.cafe/unwrapping-christmas-tinas-miracle-2024/wow-what-are-the-odds/",
+    "sourceStart": 0.65,
+    "sourceEnd": 3.9,
+    "creator": "Unwrapping Christmas: Tina's Miracle",
+    "sourceVideoId": "cc-4e9c473f",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-idiom-160.mp4",
-    "poster": "/real-shorts/posters/real-idiom-160.jpg",
+    "video": "/real-shorts/media/real-idiom-171.mp4",
+    "poster": "/real-shorts/posters/real-idiom-171.jpg",
     "captions": [
       {
-        "id": "real-idiom-160-cue-001",
-        "start": 0.02,
-        "end": 1.55,
-        "speechText": "I've been thinking about what you said,",
+        "id": "real-idiom-171-cue-001",
+        "start": 0.07,
+        "end": 3.16,
+        "speechText": "Wow. What are the odds?",
         "language": "en",
-        "en": "I've been thinking about what you said,",
-        "ja": "君が言ってたことを、ずっと考えてて。"
-      },
-      {
-        "id": "real-idiom-160-cue-002",
-        "start": 1.55,
-        "end": 3.96,
-        "speechText": "And… you're right, I do take you for granted,",
-        "language": "en",
-        "en": "And… you're right, I do take you for granted,",
-        "ja": "それで……君の言うとおり、君がいてくれるのを当たり前に思ってた。",
+        "en": "Wow. What are the odds?",
+        "ja": "わあ、こんな偶然ある？",
         "jaHighlight": {
-          "start": 3.25,
-          "end": 3.95,
-          "text": "君がいてくれるのを当たり前に思ってた"
+          "start": 1.2,
+          "end": 3.05,
+          "text": "こんな偶然ある"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-172",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · GaryVee",
+    "title": "How'd it go?",
+    "description": "話し終えた相手に出来を尋ねると、すごくよかったと返ってくる場面。",
+    "duration": 3.7,
+    "source": "https://www.youtube.com/watch?v=0YGmMiZOwc0&t=728s",
+    "sourceStart": 728.84,
+    "sourceEnd": 732.54,
+    "creator": "GaryVee",
+    "sourceVideoId": "0YGmMiZOwc0",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-172.mp4",
+    "poster": "/real-shorts/posters/real-idiom-172.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-172-cue-001",
+        "start": 0.11,
+        "end": 0.8,
+        "speechText": "How'd it go?",
+        "language": "en",
+        "en": "How'd it go?",
+        "ja": "どうだった？",
+        "jaHighlight": {
+          "start": 0.14,
+          "end": 0.66,
+          "text": "どうだった"
         }
       },
       {
-        "id": "real-idiom-160-cue-003",
-        "start": 3.97,
-        "end": 5.84,
-        "speechText": "And I… I haven't been listening to you.",
+        "id": "real-idiom-172-cue-002",
+        "start": 1.86,
+        "end": 3.65,
+        "speechText": "Amazing. That was so sick.",
         "language": "en",
-        "en": "And I… I haven't been listening to you.",
-        "ja": "それに……君の話をちゃんと聞いてなかった。"
+        "en": "Amazing. That was so sick.",
+        "ja": "最高だった。めちゃくちゃよかったよ。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-173",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Attitude",
+    "title": "Put two and two together.",
+    "description": "片足には競技用の義足、もう片方には靴を履いている事情を、見た人もすぐ察すると話す場面。",
+    "duration": 4.07,
+    "source": "https://www.youtube.com/watch?v=X_vBCc897V0&t=10s",
+    "sourceStart": 10.83,
+    "sourceEnd": 14.9,
+    "creator": "Attitude",
+    "sourceVideoId": "X_vBCc897V0",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-173.mp4",
+    "poster": "/real-shorts/posters/real-idiom-173.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-173-cue-001",
+        "start": 0.04,
+        "end": 1.62,
+        "speechText": "…why I have one blade and one shoe,",
+        "language": "en",
+        "en": "…why I have one blade and one shoe,",
+        "ja": "……どうして片方は競技用の義足で、もう片方は靴なのかって。"
+      },
+      {
+        "id": "real-idiom-173-cue-002",
+        "start": 1.69,
+        "end": 3.99,
+        "speechText": "But they'll probably put two and two together quite quickly.",
+        "language": "en",
+        "en": "But they'll probably put two and two together quite quickly.",
+        "ja": "でも、たぶんすぐ事情を察すると思う。",
+        "jaHighlight": {
+          "start": 2.45,
+          "end": 3.29,
+          "text": "事情を察する"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-174",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Cloud Atlas",
+    "title": "No sweat.",
+    "description": "助けてもらった相手がお礼を言うと、気にしなくていいよと返す場面。",
+    "duration": 3.85,
+    "source": "https://clip.cafe/cloud-atlas-2012/come-on-s3629/",
+    "sourceStart": 9.55,
+    "sourceEnd": 13.4,
+    "creator": "Cloud Atlas",
+    "sourceVideoId": "cc-f27ca9b1",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-174.mp4",
+    "poster": "/real-shorts/posters/real-idiom-174.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-174-cue-001",
+        "start": 0.07,
+        "end": 0.85,
+        "speechText": "All clear.",
+        "language": "en",
+        "en": "All clear.",
+        "ja": "もう大丈夫。"
+      },
+      {
+        "id": "real-idiom-174-cue-002",
+        "start": 1.36,
+        "end": 1.95,
+        "speechText": "Thank you.",
+        "language": "en",
+        "en": "Thank you.",
+        "ja": "ありがとう。"
+      },
+      {
+        "id": "real-idiom-174-cue-003",
+        "start": 2.42,
+        "end": 3.8,
+        "speechText": "No sweat. We're partners.",
+        "language": "en",
+        "en": "No sweat. We're partners.",
+        "ja": "いいって。仲間でしょ。",
+        "jaHighlight": {
+          "start": 2.47,
+          "end": 2.91,
+          "text": "いいって"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-175",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Prosper",
+    "title": "I'm on my way.",
+    "description": "電話の相手に、もう着いていて、いま向かっていると伝える場面。",
+    "duration": 3.14,
+    "source": "https://clip.cafe/prosper-2024/im-on-way-s10/",
+    "sourceStart": 0,
+    "sourceEnd": 3.14,
+    "creator": "Prosper",
+    "sourceVideoId": "cc-870b2e0a",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-175.mp4",
+    "poster": "/real-shorts/posters/real-idiom-175.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-175-cue-001",
+        "start": 0.04,
+        "end": 1.18,
+        "speechText": "I'm already on the ground.",
+        "language": "en",
+        "en": "I'm already on the ground.",
+        "ja": "もう現地に着いてるよ。"
+      },
+      {
+        "id": "real-idiom-175-cue-002",
+        "start": 1.52,
+        "end": 2.29,
+        "speechText": "I'm on my way.",
+        "language": "en",
+        "en": "I'm on my way.",
+        "ja": "今向かってる。",
+        "jaHighlight": {
+          "start": 1.56,
+          "end": 2.22,
+          "text": "今向かってる"
+        }
+      },
+      {
+        "id": "real-idiom-175-cue-003",
+        "start": 2.68,
+        "end": 3.07,
+        "speechText": "Bye.",
+        "language": "en",
+        "en": "Bye.",
+        "ja": "じゃあね。"
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-176",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Scenes from a Marriage",
+    "title": "I'm running late.",
+    "description": "その場を切り上げるとき、遅れそうだと伝える場面。",
+    "duration": 3.76,
+    "source": "https://clip.cafe/scenes-from-a-marriage-2021/okay-well-im-running-late/",
+    "sourceStart": 1.34,
+    "sourceEnd": 5.1,
+    "creator": "Scenes from a Marriage",
+    "sourceVideoId": "cc-15ec8ed7",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-176.mp4",
+    "poster": "/real-shorts/posters/real-idiom-176.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-176-cue-001",
+        "start": 0.15,
+        "end": 3.7,
+        "speechText": "Okay, well… I'm running late.",
+        "language": "en",
+        "en": "Okay, well… I'm running late.",
+        "ja": "じゃあ、そろそろ……遅れそうだから。",
+        "jaHighlight": {
+          "start": 1.8,
+          "end": 3.62,
+          "text": "遅れそう"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-177",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Ginny & Georgia",
+    "title": "You're sending mixed signals.",
+    "description": "相手の態度から気持ちが読めず、戸惑っていると伝える場面。",
+    "duration": 4.1,
+    "source": "https://clip.cafe/ginny-and-georgia-2021/i-dont-understand-s346/",
+    "sourceStart": 0.91,
+    "sourceEnd": 5.01,
+    "creator": "Ginny & Georgia",
+    "sourceVideoId": "cc-e5f40493",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-177.mp4",
+    "poster": "/real-shorts/posters/real-idiom-177.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-177-cue-001",
+        "start": 0.06,
+        "end": 1.41,
+        "speechText": "I don't understand.",
+        "language": "en",
+        "en": "I don't understand.",
+        "ja": "分からないよ。"
+      },
+      {
+        "id": "real-idiom-177-cue-002",
+        "start": 1.57,
+        "end": 4.07,
+        "speechText": "You… you keep sending me mixed signals, and it's not fair.",
+        "language": "en",
+        "en": "You… you keep sending me mixed signals, and it's not fair.",
+        "ja": "君の態度がころころ変わって気持ちが読めない。ずるいよ。",
+        "jaHighlight": {
+          "start": 2.13,
+          "end": 3.19,
+          "text": "態度がころころ変わって気持ちが読めない"
+        }
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed.",
-    "targetPhrase": "take you for granted"
+    "targetPhrase": "sending me mixed signals"
+  },
+  {
+    "id": "real-idiom-178",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Blown Away",
+    "title": "It's up in the air.",
+    "description": "作品に力を注いだものの、審査の結果はまだ分からないと話す場面。",
+    "duration": 6.2,
+    "source": "https://clip.cafe/blown-away-2019/katherine-im-very-torn/",
+    "sourceStart": 6.61,
+    "sourceEnd": 12.81,
+    "creator": "Blown Away",
+    "sourceVideoId": "cc-fb547d73",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-178.mp4",
+    "poster": "/real-shorts/posters/real-idiom-178.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-178-cue-001",
+        "start": 0.11,
+        "end": 3.62,
+        "speechText": "I poured so much emotionally, physically, technically into this piece,",
+        "language": "en",
+        "en": "I poured so much emotionally, physically, technically into this piece,",
+        "ja": "この作品には気持ちも、体力も、技術も全部注ぎ込んだ。"
+      },
+      {
+        "id": "real-idiom-178-cue-002",
+        "start": 3.79,
+        "end": 6.13,
+        "speechText": "But it's up in the air now at this point.",
+        "language": "en",
+        "en": "But it's up in the air now at this point.",
+        "ja": "でも今の時点では、結果はまだどうなるか分からない。",
+        "jaHighlight": {
+          "start": 4.05,
+          "end": 5.38,
+          "text": "まだどうなるか分からない"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-179",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · My Best Friend's Wedding",
+    "title": "Bite the bullet.",
+    "description": "告白をためらう相手に、腹をくくって気持ちを伝えるよう促す場面。",
+    "duration": 3.71,
+    "source": "https://clip.cafe/my-best-friends-wedding-1997/tell-you-love-him/",
+    "sourceStart": 0.8,
+    "sourceEnd": 4.51,
+    "creator": "My Best Friend's Wedding",
+    "sourceVideoId": "cc-f21e1ed7",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-179.mp4",
+    "poster": "/real-shorts/posters/real-idiom-179.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-179-cue-001",
+        "start": 0.09,
+        "end": 1.6,
+        "speechText": "Tell him you love him.",
+        "language": "en",
+        "en": "Tell him you love him.",
+        "ja": "彼に好きだって伝えなよ。"
+      },
+      {
+        "id": "real-idiom-179-cue-002",
+        "start": 2.74,
+        "end": 3.65,
+        "speechText": "Bite the bullet.",
+        "language": "en",
+        "en": "Bite the bullet.",
+        "ja": "腹をくくって。",
+        "jaHighlight": {
+          "start": 2.8,
+          "end": 3.4,
+          "text": "腹をくくって"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-idiom-180",
+    "category": "idiom",
+    "work": "リアル英会話",
+    "displayWork": "フレーズ · Tyler Perry's The Oval",
+    "title": "You swept me off my feet.",
+    "description": "相手にすっかり夢中になったと伝える場面。",
+    "duration": 3.97,
+    "source": "https://clip.cafe/tyler-perrys-the-oval-2019/i-mean-swept-off-my-feet/",
+    "sourceStart": 1.63,
+    "sourceEnd": 5.6,
+    "creator": "Tyler Perry's The Oval",
+    "sourceVideoId": "cc-fa26d5ab",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-idiom-180.mp4",
+    "poster": "/real-shorts/posters/real-idiom-180.jpg",
+    "captions": [
+      {
+        "id": "real-idiom-180-cue-001",
+        "start": 0.16,
+        "end": 3.88,
+        "speechText": "I mean, you swept me off my feet.",
+        "language": "en",
+        "en": "I mean, you swept me off my feet.",
+        "ja": "だって、君にすっかり夢中になったんだ。",
+        "jaHighlight": {
+          "start": 1.37,
+          "end": 3.81,
+          "text": "君にすっかり夢中になったんだ"
+        }
+      }
+    ],
+    "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
   }
 ];
