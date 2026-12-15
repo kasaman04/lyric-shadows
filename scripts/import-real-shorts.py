@@ -31,6 +31,11 @@ for item in items:
     for cue in item['captions']:
         assert cue['en'].strip() and cue['ja'].strip(),sid
         assert previous_end<=cue['start']<cue['end']<=item['duration']+.01,(sid,cue)
+        highlight = cue.get('jaHighlight')
+        if highlight is not None:
+            text = highlight['text']
+            assert item['category'] == 'idiom' and text.strip() and cue['ja'].count(text) == 1, (sid, highlight)
+            assert cue['start'] <= highlight['start'] < highlight['end'] <= cue['end'], (sid, highlight)
         previous_end=cue['end']
 
 def caption_english(text,ja):
@@ -51,6 +56,9 @@ def build(item):
     result={'id':sid,'category':item['category'],'work':'リアル英会話','displayWork':LABELS[item['category']]+' · '+item['creator'],'title':item['title'],'description':LABELS[item['category']],'duration':item['duration'],'source':item['sourceUrl'],'sourceStart':item['start'],'sourceEnd':item['end'],'creator':item['creator'],'sourceVideoId':item['id'],'bakedEnglish':True,'video':'/real-shorts/media/'+media.name,'poster':'/real-shorts/posters/'+poster.name,'captions':[{'id':f'{sid}-cue-{i+1:03}','start':c['start'],'end':c['end'],'speechText':caption_english(c['en'],c['ja']),'language':'en','en':caption_english(c['en'],c['ja']),'ja':c['ja']} for i,c in enumerate(item['captions'])],'subtitleVerification':'source captions reviewed against independent local acoustic recognition; editorial Japanese review; not full human listening'}
     print(json.dumps({'id':sid,'seconds':item['duration'],'captions':len(result['captions'])}),flush=True)
     result['bakedEnglish']=item.get('bakedEnglish',True)
+    for original, caption in zip(item['captions'], result['captions']):
+        if original.get('jaHighlight') is not None:
+            caption['jaHighlight'] = original['jaHighlight']
     if item.get('targetPhrase'):result['targetPhrase']=item['targetPhrase']
     if item['category']=='phrase' and 'form' in item:
         assert item['form'] in ('negative','question'),sid
