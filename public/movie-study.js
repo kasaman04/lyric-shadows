@@ -25,7 +25,7 @@
   setInterval(()=>{if(deviceId&&!document.hidden)void progress.sync?.();},15000);
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function phrasePattern(scene){
-    if(scene.category!=='phrase'&&scene.category!=='idiom')return null;
+    if(!['phrase','idiom','that','omission'].includes(scene.category))return null;
     const phrase=(scene.targetPhrase||scene.title).trim().replace(/[.!?]+$/,'');
     const words=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’']").replace(/\s+/g,'\\s+');
     return words?new RegExp('(\\b'+words+'\\b)','i'):null;
@@ -141,7 +141,7 @@
       q('.work-title').append(' ',link);
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
-    const timedTranslation=isReal&&scene.category==='idiom'&&scene.captions.some(cue=>cue.jaHighlight);
+    const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight);
     const player={scene,index,section,q,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,pass:progressApi.createPass()};
     q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
     q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};

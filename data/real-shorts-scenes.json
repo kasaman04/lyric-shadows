@@ -7485,5 +7485,1918 @@
       }
     ],
     "subtitleVerification": "Checked against the indexed or publisher transcript and local acoustic recognition; Japanese translations reviewed."
+  },
+  {
+    "id": "real-that-01",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · First Dates",
+    "title": "主格・省略不可 ｜ the worst",
+    "description": "the worst that can happen",
+    "duration": 5.85,
+    "source": "https://www.youtube.com/watch?v=1EFaUUGxh9I&t=338s",
+    "sourceStart": 338.78,
+    "sourceEnd": 344.63,
+    "creator": "First Dates",
+    "sourceVideoId": "1EFaUUGxh9I",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-01.mp4",
+    "poster": "/real-shorts/posters/real-that-01.jpg",
+    "captions": [
+      {
+        "id": "real-that-01-cue-001",
+        "start": 0.11,
+        "end": 1.71,
+        "speechText": "You're a Frenchman, so I trust you.",
+        "language": "en",
+        "en": "You're a Frenchman, so I trust you.",
+        "ja": "フランス人だし、君を信じるよ。"
+      },
+      {
+        "id": "real-that-01-cue-002",
+        "start": 1.71,
+        "end": 3.26,
+        "speechText": "What's the worst that can happen?",
+        "language": "en",
+        "en": "What's the worst that can happen?",
+        "ja": "最悪の場合、何が起こるっていうの？",
+        "jaHighlight": {
+          "text": "最悪の場合、何が起こる",
+          "start": 2.06,
+          "end": 2.97
+        }
+      },
+      {
+        "id": "real-that-01-cue-003",
+        "start": 3.26,
+        "end": 4.29,
+        "speechText": "Yeah.",
+        "language": "en",
+        "en": "Yeah.",
+        "ja": "そうだね。"
+      },
+      {
+        "id": "real-that-01-cue-004",
+        "start": 4.29,
+        "end": 5.85,
+        "speechText": "— Good luck. — Cheers, chap.",
+        "language": "en",
+        "en": "— Good luck. — Cheers, chap.",
+        "ja": "— 幸運を。— ありがとね。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the worst that can happen"
+  },
+  {
+    "id": "real-that-02",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Dr. Mayim Bialik",
+    "title": "主格・省略不可 ｜ things",
+    "description": "things that are not true",
+    "duration": 4.65,
+    "source": "https://www.youtube.com/watch?v=RPLuAc_ZkvI&t=94s",
+    "sourceStart": 94,
+    "sourceEnd": 98.65,
+    "creator": "Dr. Mayim Bialik",
+    "sourceVideoId": "RPLuAc_ZkvI",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-02.mp4",
+    "poster": "/real-shorts/posters/real-that-02.jpg",
+    "captions": [
+      {
+        "id": "real-that-02-cue-001",
+        "start": 0.02,
+        "end": 1.9,
+        "speechText": "Maybe you even watch reality television.",
+        "language": "en",
+        "en": "Maybe you even watch reality television.",
+        "ja": "リアリティ番組も見るかもしれないね。"
+      },
+      {
+        "id": "real-that-02-cue-002",
+        "start": 1.9,
+        "end": 4.65,
+        "speechText": "On those shows, they sometimes say things that are not true.",
+        "language": "en",
+        "en": "On those shows, they sometimes say things that are not true.",
+        "ja": "ああいう番組では、本当じゃないことを言う時もあるの。",
+        "jaHighlight": {
+          "text": "本当じゃないこと",
+          "start": 3.28,
+          "end": 4.53
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "things that are not true"
+  },
+  {
+    "id": "real-that-03",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · First Dates",
+    "title": "主格・省略不可 ｜ someone",
+    "description": "Someone that is naturally handsome in their own skin",
+    "duration": 3.71,
+    "source": "https://www.youtube.com/watch?v=eETGgB01euQ&t=109s",
+    "sourceStart": 109.35,
+    "sourceEnd": 113.06,
+    "creator": "First Dates",
+    "sourceVideoId": "eETGgB01euQ",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-03.mp4",
+    "poster": "/real-shorts/posters/real-that-03.jpg",
+    "captions": [
+      {
+        "id": "real-that-03-cue-001",
+        "start": 0.26,
+        "end": 3.71,
+        "speechText": "Someone that is naturally handsome in their own skin.",
+        "language": "en",
+        "en": "Someone that is naturally handsome in their own skin.",
+        "ja": "飾らなくても自然にかっこいい人がいいな。",
+        "jaHighlight": {
+          "text": "飾らなくても自然にかっこいい人",
+          "start": 0.38,
+          "end": 3.41
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "Someone that is naturally handsome in their own skin"
+  },
+  {
+    "id": "real-that-04",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · CS50",
+    "title": "主格・省略不可 ｜ something",
+    "description": "something that was fun for myself and my sisters",
+    "duration": 5.91,
+    "source": "https://www.youtube.com/watch?v=lhlBWlhS7Vg&t=398s",
+    "sourceStart": 398.61,
+    "sourceEnd": 404.52,
+    "creator": "CS50",
+    "sourceVideoId": "lhlBWlhS7Vg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-04.mp4",
+    "poster": "/real-shorts/posters/real-that-04.jpg",
+    "captions": [
+      {
+        "id": "real-that-04-cue-001",
+        "start": 0.06,
+        "end": 3.11,
+        "speechText": "It just started off because I wanted to do this one simple thing.",
+        "language": "en",
+        "en": "It just started off because I wanted to do this one simple thing.",
+        "ja": "きっかけは、簡単なことを一つやってみたかっただけなんだ。"
+      },
+      {
+        "id": "real-that-04-cue-002",
+        "start": 3.11,
+        "end": 5.91,
+        "speechText": "I wanted to make something that was fun for myself and my sisters.",
+        "language": "en",
+        "en": "I wanted to make something that was fun for myself and my sisters.",
+        "ja": "僕も姉妹も楽しめるものを作りたかった。",
+        "jaHighlight": {
+          "text": "僕も姉妹も楽しめるもの",
+          "start": 3.57,
+          "end": 5.77
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something that was fun for myself and my sisters"
+  },
+  {
+    "id": "real-that-05",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Still Watching Netflix",
+    "title": "主格・省略不可 ｜ the only two",
+    "description": "the only two that have literally been together since day one",
+    "duration": 6.02,
+    "source": "https://www.youtube.com/watch?v=HMhqrN4zWCE&t=527s",
+    "sourceStart": 527.96,
+    "sourceEnd": 533.98,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "HMhqrN4zWCE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-05.mp4",
+    "poster": "/real-shorts/posters/real-that-05.jpg",
+    "captions": [
+      {
+        "id": "real-that-05-cue-001",
+        "start": 0.12,
+        "end": 4.13,
+        "speechText": "We're the only two that have literally been together since day one.",
+        "language": "en",
+        "en": "We're the only two that have literally been together since day one.",
+        "ja": "本当に初日からずっと一緒なのは、俺たち二人だけだよ。",
+        "jaHighlight": {
+          "text": "初日からずっと一緒なのは、俺たち二人だけ",
+          "start": 0.36,
+          "end": 2.56
+        }
+      },
+      {
+        "id": "real-that-05-cue-002",
+        "start": 4.13,
+        "end": 6.02,
+        "speechText": "Like, you are kind of like my best mate in here.",
+        "language": "en",
+        "en": "Like, you are kind of like my best mate in here.",
+        "ja": "ここでは君が一番の親友みたいな存在なんだ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the only two that have literally been together since day one"
+  },
+  {
+    "id": "real-that-06",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Brave Wilderness",
+    "title": "主格・省略不可 ｜ the question",
+    "description": "The question that remains",
+    "duration": 7.61,
+    "source": "https://www.youtube.com/watch?v=460Ny35SbAg&t=196s",
+    "sourceStart": 196.96,
+    "sourceEnd": 204.57,
+    "creator": "Brave Wilderness",
+    "sourceVideoId": "460Ny35SbAg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-06.mp4",
+    "poster": "/real-shorts/posters/real-that-06.jpg",
+    "captions": [
+      {
+        "id": "real-that-06-cue-001",
+        "start": 0.08,
+        "end": 3.99,
+        "speechText": "That is without question a funnel-web spider.",
+        "language": "en",
+        "en": "That is without question a funnel-web spider.",
+        "ja": "あれは間違いなくジョウゴグモだ。"
+      },
+      {
+        "id": "real-that-06-cue-002",
+        "start": 3.99,
+        "end": 7.61,
+        "speechText": "The question that remains is, what species is it?",
+        "language": "en",
+        "en": "The question that remains is, what species is it?",
+        "ja": "残る疑問は、どの種類かってことだ。",
+        "jaHighlight": {
+          "text": "残る疑問",
+          "start": 4.29,
+          "end": 5.22
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "The question that remains"
+  },
+  {
+    "id": "real-that-07",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · BuzzFeedVideo",
+    "title": "主格・省略不可 ｜ certain things",
+    "description": "certain things that cost a lot more money",
+    "duration": 4.39,
+    "source": "https://www.youtube.com/watch?v=_yHnu58tIUg&t=76s",
+    "sourceStart": 76.99,
+    "sourceEnd": 81.38,
+    "creator": "BuzzFeedVideo",
+    "sourceVideoId": "_yHnu58tIUg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-07.mp4",
+    "poster": "/real-shorts/posters/real-that-07.jpg",
+    "captions": [
+      {
+        "id": "real-that-07-cue-001",
+        "start": 0.09,
+        "end": 1.79,
+        "speechText": "There are certain things that cost a lot more money,",
+        "language": "en",
+        "en": "There are certain things that cost a lot more money,",
+        "ja": "ずっと値段の高いものもあれば、",
+        "jaHighlight": {
+          "text": "ずっと値段の高いもの",
+          "start": 0.28,
+          "end": 1.75
+        }
+      },
+      {
+        "id": "real-that-07-cue-002",
+        "start": 1.79,
+        "end": 3.23,
+        "speechText": "And there's bite-sized indulgences,",
+        "language": "en",
+        "en": "And there's bite-sized indulgences,",
+        "ja": "ひと口で楽しめる小さなぜいたくもあるの。"
+      },
+      {
+        "id": "real-that-07-cue-003",
+        "start": 3.23,
+        "end": 4.39,
+        "speechText": "And that's what a shortbread is.",
+        "language": "en",
+        "en": "And that's what a shortbread is.",
+        "ja": "ショートブレッドがそうね。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "certain things that cost a lot more money"
+  },
+  {
+    "id": "real-that-08",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Attitude",
+    "title": "主格・省略不可 ｜ people",
+    "description": "people that aren't perfect",
+    "duration": 5.35,
+    "source": "https://www.youtube.com/watch?v=X_vBCc897V0&t=48s",
+    "sourceStart": 48.16,
+    "sourceEnd": 53.51,
+    "creator": "Attitude",
+    "sourceVideoId": "X_vBCc897V0",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-08.mp4",
+    "poster": "/real-shorts/posters/real-that-08.jpg",
+    "captions": [
+      {
+        "id": "real-that-08-cue-001",
+        "start": 0.04,
+        "end": 2.88,
+        "speechText": "People that are flawed and people that aren't perfect.",
+        "language": "en",
+        "en": "People that are flawed and people that aren't perfect.",
+        "ja": "欠点がある人や、完璧じゃない人だね。",
+        "jaHighlight": {
+          "text": "完璧じゃない人",
+          "start": 1.61,
+          "end": 2.87
+        }
+      },
+      {
+        "id": "real-that-08-cue-002",
+        "start": 2.88,
+        "end": 5.35,
+        "speechText": "Because I'm not perfect, and none of us are, right?",
+        "language": "en",
+        "en": "Because I'm not perfect, and none of us are, right?",
+        "ja": "僕も完璧じゃないし、みんなそうでしょ？"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "people that aren't perfect"
+  },
+  {
+    "id": "real-that-09",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · First Dates",
+    "title": "主格・省略不可 ｜ something",
+    "description": "something that was just a bit of fun",
+    "duration": 8.58,
+    "source": "https://www.youtube.com/watch?v=GjUv3GYYvYI&t=197s",
+    "sourceStart": 197.84,
+    "sourceEnd": 206.42,
+    "creator": "First Dates",
+    "sourceVideoId": "GjUv3GYYvYI",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-09.mp4",
+    "poster": "/real-shorts/posters/real-that-09.jpg",
+    "captions": [
+      {
+        "id": "real-that-09-cue-001",
+        "start": 0.14,
+        "end": 2.18,
+        "speechText": "It felt so, so, so scary,",
+        "language": "en",
+        "en": "It felt so, so, so scary,",
+        "ja": "本当に、本当に怖かった。"
+      },
+      {
+        "id": "real-that-09-cue-002",
+        "start": 2.18,
+        "end": 3.52,
+        "speechText": "But I just knew it wasn't…",
+        "language": "en",
+        "en": "But I just knew it wasn't…",
+        "ja": "でも、違うってわかってた。"
+      },
+      {
+        "id": "real-that-09-cue-003",
+        "start": 3.52,
+        "end": 5.74,
+        "speechText": "It was not something that was just a bit of fun.",
+        "language": "en",
+        "en": "It was not something that was just a bit of fun.",
+        "ja": "ちょっとした遊びなんかじゃなかった。",
+        "jaHighlight": {
+          "text": "ちょっとした遊び",
+          "start": 3.98,
+          "end": 5.72
+        }
+      },
+      {
+        "id": "real-that-09-cue-004",
+        "start": 5.74,
+        "end": 8.58,
+        "speechText": "I knew that I was falling madly in love.",
+        "language": "en",
+        "en": "I knew that I was falling madly in love.",
+        "ja": "夢中で恋に落ちていくのがわかったの。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something that was just a bit of fun"
+  },
+  {
+    "id": "real-that-10",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Be Smart",
+    "title": "主格・省略不可 ｜ everything",
+    "description": "everything that isn't important",
+    "duration": 8.51,
+    "source": "https://www.youtube.com/watch?v=30vTc1SOt_w&t=476s",
+    "sourceStart": 476.85,
+    "sourceEnd": 485.36,
+    "creator": "Be Smart",
+    "sourceVideoId": "30vTc1SOt_w",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-10.mp4",
+    "poster": "/real-shorts/posters/real-that-10.jpg",
+    "captions": [
+      {
+        "id": "real-that-10-cue-001",
+        "start": 0.13,
+        "end": 2.95,
+        "speechText": "So it's crucial that your body tunes your senses.",
+        "language": "en",
+        "en": "So it's crucial that your body tunes your senses.",
+        "ja": "だから、体が感覚を調整して、"
+      },
+      {
+        "id": "real-that-10-cue-002",
+        "start": 2.95,
+        "end": 6.15,
+        "speechText": "To block out everything that isn't important.",
+        "language": "en",
+        "en": "To block out everything that isn't important.",
+        "ja": "重要でないものをすべて遮断し、",
+        "jaHighlight": {
+          "text": "重要でないものをすべて",
+          "start": 4.01,
+          "end": 6.04
+        }
+      },
+      {
+        "id": "real-that-10-cue-003",
+        "start": 6.15,
+        "end": 8.51,
+        "speechText": "And focus in on those differences.",
+        "language": "en",
+        "en": "And focus in on those differences.",
+        "ja": "その違いに集中できることが大切なんです。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "everything that isn't important"
+  },
+  {
+    "id": "real-that-11",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Netflix",
+    "title": "目的格・省略可 ｜ the lovely guy",
+    "description": "the lovely guy that I'm talking to",
+    "duration": 7.55,
+    "source": "https://www.youtube.com/watch?v=ZBF81iMl4YE&t=66s",
+    "sourceStart": 66.43,
+    "sourceEnd": 73.98,
+    "creator": "Netflix",
+    "sourceVideoId": "ZBF81iMl4YE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-11.mp4",
+    "poster": "/real-shorts/posters/real-that-11.jpg",
+    "captions": [
+      {
+        "id": "real-that-11-cue-001",
+        "start": 0.09,
+        "end": 1.37,
+        "speechText": "Hey, what's going on?",
+        "language": "en",
+        "en": "Hey, what's going on?",
+        "ja": "やあ、元気？"
+      },
+      {
+        "id": "real-that-11-cue-002",
+        "start": 1.37,
+        "end": 3.85,
+        "speechText": "Who is the lovely guy that I'm talking to?",
+        "language": "en",
+        "en": "Who is the lovely guy that I'm talking to?",
+        "ja": "今お話ししてる素敵な男性はどなた？",
+        "jaHighlight": {
+          "text": "今お話ししてる素敵な男性",
+          "start": 1.84,
+          "end": 3.75
+        }
+      },
+      {
+        "id": "real-that-11-cue-003",
+        "start": 3.85,
+        "end": 6.42,
+        "speechText": "This is Milton. Who is this?",
+        "language": "en",
+        "en": "This is Milton. Who is this?",
+        "ja": "ミルトンだよ。君は？"
+      },
+      {
+        "id": "real-that-11-cue-004",
+        "start": 6.42,
+        "end": 7.55,
+        "speechText": "My name is Lydia.",
+        "language": "en",
+        "en": "My name is Lydia.",
+        "ja": "リディアよ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the lovely guy that I'm talking to"
+  },
+  {
+    "id": "real-that-12",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · PBS Hawaiʻi",
+    "title": "目的格・省略可 ｜ something",
+    "description": "something that I needed to do",
+    "duration": 3.71,
+    "source": "https://www.youtube.com/watch?v=E6cLdK-3W-4&t=311s",
+    "sourceStart": 311.71,
+    "sourceEnd": 315.42,
+    "creator": "PBS Hawaiʻi",
+    "sourceVideoId": "E6cLdK-3W-4",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-12.mp4",
+    "poster": "/real-shorts/posters/real-that-12.jpg",
+    "captions": [
+      {
+        "id": "real-that-12-cue-001",
+        "start": 0.05,
+        "end": 0.63,
+        "speechText": "I didn't know.",
+        "language": "en",
+        "en": "I didn't know.",
+        "ja": "わからなかった。"
+      },
+      {
+        "id": "real-that-12-cue-002",
+        "start": 0.63,
+        "end": 3.71,
+        "speechText": "I just knew it was something that I needed to do.",
+        "language": "en",
+        "en": "I just knew it was something that I needed to do.",
+        "ja": "ただ、自分がやるべきことだとはわかってた。",
+        "jaHighlight": {
+          "text": "自分がやるべきこと",
+          "start": 1.33,
+          "end": 3.45
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something that I needed to do"
+  },
+  {
+    "id": "real-that-13",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Talks at Google",
+    "title": "目的格・省略可 ｜ things",
+    "description": "things that we're good at",
+    "duration": 7.52,
+    "source": "https://www.youtube.com/watch?v=XGMiEgo9wGI&t=336s",
+    "sourceStart": 336.57,
+    "sourceEnd": 344.09,
+    "creator": "Talks at Google",
+    "sourceVideoId": "XGMiEgo9wGI",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-13.mp4",
+    "poster": "/real-shorts/posters/real-that-13.jpg",
+    "captions": [
+      {
+        "id": "real-that-13-cue-001",
+        "start": 0.04,
+        "end": 4.01,
+        "speechText": "And I really liked practicing and getting better and seeing improvement.",
+        "language": "en",
+        "en": "And I really liked practicing and getting better and seeing improvement.",
+        "ja": "練習して上達を実感できるのが本当に楽しかったの。"
+      },
+      {
+        "id": "real-that-13-cue-002",
+        "start": 4.01,
+        "end": 7.52,
+        "speechText": "And, I mean, we all tend to like things that we're good at.",
+        "language": "en",
+        "en": "And, I mean, we all tend to like things that we're good at.",
+        "ja": "ほら、みんな自分が得意なことを好きになりがちでしょ。",
+        "jaHighlight": {
+          "text": "自分が得意なこと",
+          "start": 6.45,
+          "end": 7.43
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "things that we're good at"
+  },
+  {
+    "id": "real-that-14",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Still Watching Netflix",
+    "title": "目的格・省略可 ｜ everything",
+    "description": "Everything that I ever wanted in a wife",
+    "duration": 6.47,
+    "source": "https://www.youtube.com/watch?v=6gnPEbR7qrE&t=368s",
+    "sourceStart": 368.61,
+    "sourceEnd": 375.08,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "6gnPEbR7qrE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-14.mp4",
+    "poster": "/real-shorts/posters/real-that-14.jpg",
+    "captions": [
+      {
+        "id": "real-that-14-cue-001",
+        "start": 0.1,
+        "end": 3.13,
+        "speechText": "Natalie has exceeded every expectation I've ever had in my entire life.",
+        "language": "en",
+        "en": "Natalie has exceeded every expectation I've ever had in my entire life.",
+        "ja": "ナタリーは、これまでの僕の期待を何もかも超えてた。"
+      },
+      {
+        "id": "real-that-14-cue-002",
+        "start": 3.13,
+        "end": 6.47,
+        "speechText": "Everything that I ever wanted in a wife.",
+        "language": "en",
+        "en": "Everything that I ever wanted in a wife.",
+        "ja": "僕が結婚相手に求めていたものを全部持ってるんだ。",
+        "jaHighlight": {
+          "text": "僕が結婚相手に求めていたものを全部",
+          "start": 3.32,
+          "end": 5.97
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "Everything that I ever wanted in a wife"
+  },
+  {
+    "id": "real-that-15",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · SoulPancake",
+    "title": "目的格・省略可 ｜ the big question",
+    "description": "the big question that you wrestle with",
+    "duration": 6.52,
+    "source": "https://www.youtube.com/watch?v=tZLp4h0V_mU&t=253s",
+    "sourceStart": 253.35,
+    "sourceEnd": 259.87,
+    "creator": "SoulPancake",
+    "sourceVideoId": "tZLp4h0V_mU",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-15.mp4",
+    "poster": "/real-shorts/posters/real-that-15.jpg",
+    "captions": [
+      {
+        "id": "real-that-15-cue-001",
+        "start": 0.16,
+        "end": 2.23,
+        "speechText": "What is your life's big question?",
+        "language": "en",
+        "en": "What is your life's big question?",
+        "ja": "人生で一番大きな疑問は？"
+      },
+      {
+        "id": "real-that-15-cue-002",
+        "start": 2.23,
+        "end": 4.44,
+        "speechText": "What is the big question that you wrestle with?",
+        "language": "en",
+        "en": "What is the big question that you wrestle with?",
+        "ja": "ずっと頭を悩ませている大きな問いって何？",
+        "jaHighlight": {
+          "text": "ずっと頭を悩ませている大きな問い",
+          "start": 2.54,
+          "end": 4.13
+        }
+      },
+      {
+        "id": "real-that-15-cue-003",
+        "start": 4.44,
+        "end": 6.52,
+        "speechText": "Whether there's life after death.",
+        "language": "en",
+        "en": "Whether there's life after death.",
+        "ja": "死んだあとにも人生は続くのか、かな。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the big question that you wrestle with"
+  },
+  {
+    "id": "real-that-16",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Still Watching Netflix",
+    "title": "目的格・省略可 ｜ the hardest things",
+    "description": "the hardest things that I've ever had to do",
+    "duration": 3.93,
+    "source": "https://www.youtube.com/watch?v=AJR8xqbJ7hY&t=132s",
+    "sourceStart": 132.52,
+    "sourceEnd": 136.45,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "AJR8xqbJ7hY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-16.mp4",
+    "poster": "/real-shorts/posters/real-that-16.jpg",
+    "captions": [
+      {
+        "id": "real-that-16-cue-001",
+        "start": 0.03,
+        "end": 3.93,
+        "speechText": "This is, like, probably one of the hardest things that I've ever had to do.",
+        "language": "en",
+        "en": "This is, like, probably one of the hardest things that I've ever had to do.",
+        "ja": "これ、たぶん今までやってきた中でも特にきついことの一つだよ。",
+        "jaHighlight": {
+          "text": "今までやってきた中でも特にきついこと",
+          "start": 1.13,
+          "end": 3.46
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the hardest things that I've ever had to do"
+  },
+  {
+    "id": "real-that-17",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Easy English",
+    "title": "目的格・省略可 ｜ something",
+    "description": "something that I necessarily want to do long-term",
+    "duration": 5.44,
+    "source": "https://www.youtube.com/watch?v=Nm_THgiWr_Q&t=82s",
+    "sourceStart": 82.57,
+    "sourceEnd": 88.01,
+    "creator": "Easy English",
+    "sourceVideoId": "Nm_THgiWr_Q",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-17.mp4",
+    "poster": "/real-shorts/posters/real-that-17.jpg",
+    "captions": [
+      {
+        "id": "real-that-17-cue-001",
+        "start": 0.03,
+        "end": 3.13,
+        "speechText": "— Okay. — But I don't think it's something that I necessarily want to do long-term.",
+        "language": "en",
+        "en": "— Okay. — But I don't think it's something that I necessarily want to do long-term.",
+        "ja": "— うん。— でも、特に長く続けたい仕事ってわけじゃないかな。",
+        "jaHighlight": {
+          "text": "長く続けたい仕事",
+          "start": 1.0,
+          "end": 2.94
+        }
+      },
+      {
+        "id": "real-that-17-cue-002",
+        "start": 3.13,
+        "end": 5.44,
+        "speechText": "It can be quite, like, intense.",
+        "language": "en",
+        "en": "It can be quite, like, intense.",
+        "ja": "かなり、こう、ハードな時もあるし。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something that I necessarily want to do long-term"
+  },
+  {
+    "id": "real-that-18",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · First Dates",
+    "title": "目的格・省略可 ｜ passions",
+    "description": "passions that you pick up",
+    "duration": 4.37,
+    "source": "https://www.youtube.com/watch?v=9YD5GzNBtq0&t=31s",
+    "sourceStart": 31.84,
+    "sourceEnd": 36.21,
+    "creator": "First Dates",
+    "sourceVideoId": "9YD5GzNBtq0",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-18.mp4",
+    "poster": "/real-shorts/posters/real-that-18.jpg",
+    "captions": [
+      {
+        "id": "real-that-18-cue-001",
+        "start": 0.05,
+        "end": 3.48,
+        "speechText": "So you find it difficult to share those sort of fascinations and passions that you pick up?",
+        "language": "en",
+        "en": "So you find it difficult to share those sort of fascinations and passions that you pick up?",
+        "ja": "じゃあ、興味を持ったことや新しく夢中になったことを話すのは苦手？",
+        "jaHighlight": {
+          "text": "新しく夢中になったこと",
+          "start": 2.58,
+          "end": 3.47
+        }
+      },
+      {
+        "id": "real-that-18-cue-002",
+        "start": 3.48,
+        "end": 4.37,
+        "speechText": "I love sharing.",
+        "language": "en",
+        "en": "I love sharing.",
+        "ja": "話すのは大好きだよ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "passions that you pick up"
+  },
+  {
+    "id": "real-that-19",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · YouTube Creators",
+    "title": "目的格・省略可 ｜ the very first things",
+    "description": "the very first things that I noticed on your channel",
+    "duration": 6.88,
+    "source": "https://www.youtube.com/watch?v=Ckh62y1LJ4Q&t=49s",
+    "sourceStart": 49.86,
+    "sourceEnd": 56.74,
+    "creator": "YouTube Creators",
+    "sourceVideoId": "Ckh62y1LJ4Q",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-19.mp4",
+    "poster": "/real-shorts/posters/real-that-19.jpg",
+    "captions": [
+      {
+        "id": "real-that-19-cue-001",
+        "start": 0.07,
+        "end": 2.51,
+        "speechText": "And I try to upload every week.",
+        "language": "en",
+        "en": "And I try to upload every week.",
+        "ja": "毎週投稿するようにしてるの。"
+      },
+      {
+        "id": "real-that-19-cue-002",
+        "start": 2.51,
+        "end": 5.23,
+        "speechText": "Actually, that's one of the very first things that I noticed on your channel,",
+        "language": "en",
+        "en": "Actually, that's one of the very first things that I noticed on your channel,",
+        "ja": "実はそれ、あなたのチャンネルで真っ先に気づいたことの一つよ。",
+        "jaHighlight": {
+          "text": "あなたのチャンネルで真っ先に気づいたこと",
+          "start": 3.2,
+          "end": 5.2
+        }
+      },
+      {
+        "id": "real-that-19-cue-003",
+        "start": 5.23,
+        "end": 6.88,
+        "speechText": "And that you do really well.",
+        "language": "en",
+        "en": "And that you do really well.",
+        "ja": "本当にうまく続けてるよね。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the very first things that I noticed on your channel"
+  },
+  {
+    "id": "real-that-20",
+    "category": "that",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞 that · Movieclips",
+    "title": "目的格・省略可 ｜ everything",
+    "description": "everything that he needs",
+    "duration": 6.63,
+    "source": "https://www.youtube.com/watch?v=3WscLkiiCts&t=41s",
+    "sourceStart": 41.27,
+    "sourceEnd": 47.9,
+    "creator": "Movieclips",
+    "sourceVideoId": "3WscLkiiCts",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-that-20.mp4",
+    "poster": "/real-shorts/posters/real-that-20.jpg",
+    "captions": [
+      {
+        "id": "real-that-20-cue-001",
+        "start": 0.03,
+        "end": 2.29,
+        "speechText": "And he's got a good job and a beautiful wife, right?",
+        "language": "en",
+        "en": "And he's got a good job and a beautiful wife, right?",
+        "ja": "彼にはいい仕事も、美しい奥さんもいるだろ？"
+      },
+      {
+        "id": "real-that-20-cue-002",
+        "start": 2.29,
+        "end": 4.86,
+        "speechText": "But, you know, everything that he needs.",
+        "language": "en",
+        "en": "But, you know, everything that he needs.",
+        "ja": "ほら、彼に必要なものは何もかもそろってる。",
+        "jaHighlight": {
+          "text": "彼に必要なものは何もかも",
+          "start": 3.29,
+          "end": 4.51
+        }
+      },
+      {
+        "id": "real-that-20-cue-003",
+        "start": 4.86,
+        "end": 6.63,
+        "speechText": "But that doesn't matter.",
+        "language": "en",
+        "en": "But that doesn't matter.",
+        "ja": "でも、そんなことはどうでもいいんだ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "everything that he needs"
+  },
+  {
+    "id": "real-omission-01",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Movieclips",
+    "title": "something (that) I said",
+    "description": "something I said",
+    "duration": 3.32,
+    "source": "https://www.youtube.com/watch?v=Sy7YnrVXudg&t=91s",
+    "sourceStart": 91.23,
+    "sourceEnd": 94.55,
+    "creator": "Movieclips",
+    "sourceVideoId": "Sy7YnrVXudg",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-01.mp4",
+    "poster": "/real-shorts/posters/real-omission-01.jpg",
+    "captions": [
+      {
+        "id": "real-omission-01-cue-001",
+        "start": 0.25,
+        "end": 2.11,
+        "speechText": "Was it something I said?",
+        "language": "en",
+        "en": "Was it something I said?",
+        "ja": "私が言ったことのせい？",
+        "jaHighlight": {
+          "text": "私が言ったこと",
+          "start": 0.71,
+          "end": 1.51
+        }
+      },
+      {
+        "id": "real-omission-01-cue-002",
+        "start": 2.11,
+        "end": 3.32,
+        "speechText": "Yeah.",
+        "language": "en",
+        "en": "Yeah.",
+        "ja": "うん。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something I said"
+  },
+  {
+    "id": "real-omission-02",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · First Dates Ireland",
+    "title": "Anything (that) you're really into",
+    "description": "Anything you're really into",
+    "duration": 2.97,
+    "source": "https://www.youtube.com/watch?v=h1J5vIVn57o&t=27s",
+    "sourceStart": 27.14,
+    "sourceEnd": 30.11,
+    "creator": "First Dates Ireland",
+    "sourceVideoId": "h1J5vIVn57o",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-02.mp4",
+    "poster": "/real-shorts/posters/real-omission-02.jpg",
+    "captions": [
+      {
+        "id": "real-omission-02-cue-001",
+        "start": 0.13,
+        "end": 1.48,
+        "speechText": "Anything you're really into?",
+        "language": "en",
+        "en": "Anything you're really into?",
+        "ja": "何かすごくハマってることある？",
+        "jaHighlight": {
+          "text": "すごくハマってること",
+          "start": 0.22,
+          "end": 1.27
+        }
+      },
+      {
+        "id": "real-omission-02-cue-002",
+        "start": 1.48,
+        "end": 2.97,
+        "speechText": "I'd be big into, like, traveling.",
+        "language": "en",
+        "en": "I'd be big into, like, traveling.",
+        "ja": "旅行とか、すごく好きだよ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "Anything you're really into"
+  },
+  {
+    "id": "real-omission-03",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Movieclips",
+    "title": "anything (that) I can do",
+    "description": "anything I can do",
+    "duration": 4.47,
+    "source": "https://www.youtube.com/watch?v=ZUKCW08_8Og&t=119s",
+    "sourceStart": 119.55,
+    "sourceEnd": 124.02,
+    "creator": "Movieclips",
+    "sourceVideoId": "ZUKCW08_8Og",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-03.mp4",
+    "poster": "/real-shorts/posters/real-omission-03.jpg",
+    "captions": [
+      {
+        "id": "real-omission-03-cue-001",
+        "start": 0.06,
+        "end": 1.18,
+        "speechText": "Is there anything I can do?",
+        "language": "en",
+        "en": "Is there anything I can do?",
+        "ja": "何か私にできることはありますか？",
+        "jaHighlight": {
+          "text": "私にできること",
+          "start": 0.33,
+          "end": 1.09
+        }
+      },
+      {
+        "id": "real-omission-03-cue-002",
+        "start": 1.18,
+        "end": 1.99,
+        "speechText": "No, ma'am.",
+        "language": "en",
+        "en": "No, ma'am.",
+        "ja": "いえ、大丈夫です。"
+      },
+      {
+        "id": "real-omission-03-cue-003",
+        "start": 1.99,
+        "end": 3.33,
+        "speechText": "Thank you for your help.",
+        "language": "en",
+        "en": "Thank you for your help.",
+        "ja": "ご協力ありがとう。"
+      },
+      {
+        "id": "real-omission-03-cue-004",
+        "start": 3.33,
+        "end": 4.47,
+        "speechText": "You're welcome, Truman.",
+        "language": "en",
+        "en": "You're welcome, Truman.",
+        "ja": "どういたしまして、トゥルーマン。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "anything I can do"
+  },
+  {
+    "id": "real-omission-04",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · First Dates",
+    "title": "all (that) you need",
+    "description": "all you need",
+    "duration": 6.02,
+    "source": "https://www.youtube.com/watch?v=1EFaUUGxh9I&t=140s",
+    "sourceStart": 140.31,
+    "sourceEnd": 146.33,
+    "creator": "First Dates",
+    "sourceVideoId": "1EFaUUGxh9I",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-04.mp4",
+    "poster": "/real-shorts/posters/real-omission-04.jpg",
+    "captions": [
+      {
+        "id": "real-omission-04-cue-001",
+        "start": 0.04,
+        "end": 3.21,
+        "speechText": "I love a man in tweed.",
+        "language": "en",
+        "en": "I love a man in tweed.",
+        "ja": "ツイードを着た男性って大好き。"
+      },
+      {
+        "id": "real-omission-04-cue-002",
+        "start": 3.21,
+        "end": 6.02,
+        "speechText": "A man in tweed is all you need.",
+        "language": "en",
+        "en": "A man in tweed is all you need.",
+        "ja": "ツイードを着た男性。必要なのはそれだけよ。",
+        "jaHighlight": {
+          "text": "必要なのはそれだけ",
+          "start": 4.74,
+          "end": 5.6
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "all you need"
+  },
+  {
+    "id": "real-omission-05",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Caught In Providence",
+    "title": "the person (that) I'm looking for",
+    "description": "the person I'm looking for",
+    "duration": 3.09,
+    "source": "https://www.youtube.com/watch?v=TgGo1mjFJkY&t=269s",
+    "sourceStart": 269.05,
+    "sourceEnd": 272.14,
+    "creator": "Caught In Providence",
+    "sourceVideoId": "TgGo1mjFJkY",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-05.mp4",
+    "poster": "/real-shorts/posters/real-omission-05.jpg",
+    "captions": [
+      {
+        "id": "real-omission-05-cue-001",
+        "start": 0.18,
+        "end": 1.1,
+        "speechText": "Oh.",
+        "language": "en",
+        "en": "Oh.",
+        "ja": "ほう。"
+      },
+      {
+        "id": "real-omission-05-cue-002",
+        "start": 1.1,
+        "end": 1.65,
+        "speechText": "And I…",
+        "language": "en",
+        "en": "And I…",
+        "ja": "それで私…"
+      },
+      {
+        "id": "real-omission-05-cue-003",
+        "start": 1.65,
+        "end": 3.09,
+        "speechText": "Oh, you're just the person I'm looking for.",
+        "language": "en",
+        "en": "Oh, you're just the person I'm looking for.",
+        "ja": "ああ、あなたこそ探してた人だ。",
+        "jaHighlight": {
+          "text": "探してた人",
+          "start": 2.1,
+          "end": 2.99
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the person I'm looking for"
+  },
+  {
+    "id": "real-omission-06",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Still Watching Netflix",
+    "title": "anything (that) she's doing wrong",
+    "description": "anything she's doing wrong",
+    "duration": 3.26,
+    "source": "https://www.youtube.com/watch?v=HMhqrN4zWCE&t=321s",
+    "sourceStart": 321.19,
+    "sourceEnd": 324.45,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "HMhqrN4zWCE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-06.mp4",
+    "poster": "/real-shorts/posters/real-omission-06.jpg",
+    "captions": [
+      {
+        "id": "real-omission-06-cue-001",
+        "start": 0.12,
+        "end": 2.21,
+        "speechText": "It's not anything she's doing wrong.",
+        "language": "en",
+        "en": "It's not anything she's doing wrong.",
+        "ja": "彼女が何か悪いことをしてるわけじゃない。",
+        "jaHighlight": {
+          "text": "彼女が何か悪いことをしてる",
+          "start": 0.71,
+          "end": 1.97
+        }
+      },
+      {
+        "id": "real-omission-06-cue-002",
+        "start": 2.21,
+        "end": 3.26,
+        "speechText": "It's all me.",
+        "language": "en",
+        "en": "It's all me.",
+        "ja": "全部僕の問題なんだ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "anything she's doing wrong"
+  },
+  {
+    "id": "real-omission-07",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Netflix",
+    "title": "something (that) I really want to do",
+    "description": "something I really want to do",
+    "duration": 4.93,
+    "source": "https://www.youtube.com/watch?v=DK__Vktf_ng&t=13s",
+    "sourceStart": 13.48,
+    "sourceEnd": 18.41,
+    "creator": "Netflix",
+    "sourceVideoId": "DK__Vktf_ng",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-07.mp4",
+    "poster": "/real-shorts/posters/real-omission-07.jpg",
+    "captions": [
+      {
+        "id": "real-omission-07-cue-001",
+        "start": 0.06,
+        "end": 1.7,
+        "speechText": "Do you go to shows a lot?",
+        "language": "en",
+        "en": "Do you go to shows a lot?",
+        "ja": "よくライブに行くの？"
+      },
+      {
+        "id": "real-omission-07-cue-002",
+        "start": 1.7,
+        "end": 4.93,
+        "speechText": "Not really, but it's, like, something I really want to do.",
+        "language": "en",
+        "en": "Not really, but it's, like, something I really want to do.",
+        "ja": "あんまり。でも、すごくやってみたいことなんだ。",
+        "jaHighlight": {
+          "text": "すごくやってみたいこと",
+          "start": 3.29,
+          "end": 4.81
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something I really want to do"
+  },
+  {
+    "id": "real-omission-08",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Miramax",
+    "title": "the things (that) I miss the most",
+    "description": "the things I miss the most",
+    "duration": 6.2,
+    "source": "https://www.youtube.com/watch?v=ltNhwj-F7c8&t=99s",
+    "sourceStart": 99.0,
+    "sourceEnd": 105.2,
+    "creator": "Miramax",
+    "sourceVideoId": "ltNhwj-F7c8",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-08.mp4",
+    "poster": "/real-shorts/posters/real-omission-08.jpg",
+    "captions": [
+      {
+        "id": "real-omission-08-cue-001",
+        "start": 0.07,
+        "end": 1.45,
+        "speechText": "Wonderful stuff, you know?",
+        "language": "en",
+        "en": "Wonderful stuff, you know?",
+        "ja": "本当にいい思い出だよ。"
+      },
+      {
+        "id": "real-omission-08-cue-002",
+        "start": 1.45,
+        "end": 2.89,
+        "speechText": "Little things like that.",
+        "language": "en",
+        "en": "Little things like that.",
+        "ja": "そういうささいなことがね。"
+      },
+      {
+        "id": "real-omission-08-cue-003",
+        "start": 2.89,
+        "end": 6.2,
+        "speechText": "Yeah, but those are the things I miss the most.",
+        "language": "en",
+        "en": "Yeah, but those are the things I miss the most.",
+        "ja": "でも、一番恋しいのは、そういうことなんだ。",
+        "jaHighlight": {
+          "text": "一番恋しいのは、そういうこと",
+          "start": 4.1,
+          "end": 5.49
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the things I miss the most"
+  },
+  {
+    "id": "real-omission-09",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · TEDx Talks",
+    "title": "the part (that) I just love",
+    "description": "the part I just love",
+    "duration": 5.26,
+    "source": "https://www.youtube.com/watch?v=OM4tL6AM_bo&t=641s",
+    "sourceStart": 641.66,
+    "sourceEnd": 646.92,
+    "creator": "TEDx Talks",
+    "sourceVideoId": "OM4tL6AM_bo",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-09.mp4",
+    "poster": "/real-shorts/posters/real-omission-09.jpg",
+    "captions": [
+      {
+        "id": "real-omission-09-cue-001",
+        "start": 0.17,
+        "end": 2.26,
+        "speechText": "And this is the part…",
+        "language": "en",
+        "en": "And this is the part…",
+        "ja": "そして、ここがね…"
+      },
+      {
+        "id": "real-omission-09-cue-002",
+        "start": 2.26,
+        "end": 5.26,
+        "speechText": "It's the part I just love.",
+        "language": "en",
+        "en": "It's the part I just love.",
+        "ja": "僕が大好きなところなんです。",
+        "jaHighlight": {
+          "text": "僕が大好きなところ",
+          "start": 2.48,
+          "end": 3.46
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the part I just love"
+  },
+  {
+    "id": "real-omission-10",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Still Watching Netflix",
+    "title": "something (that) I need to know",
+    "description": "something I need to know",
+    "duration": 3.59,
+    "source": "https://www.youtube.com/watch?v=Yc0szq1N3Ls&t=56s",
+    "sourceStart": 56.32,
+    "sourceEnd": 59.91,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "Yc0szq1N3Ls",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-10.mp4",
+    "poster": "/real-shorts/posters/real-omission-10.jpg",
+    "captions": [
+      {
+        "id": "real-omission-10-cue-001",
+        "start": 0.09,
+        "end": 3.59,
+        "speechText": "If, if I'mma propose, that's something I need to know.",
+        "language": "en",
+        "en": "If, if I'mma propose, that's something I need to know.",
+        "ja": "もしプロポーズするなら、それは知っておかなきゃいけないことだよ。",
+        "jaHighlight": {
+          "text": "知っておかなきゃいけないこと",
+          "start": 1.72,
+          "end": 3.1
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something I need to know"
+  },
+  {
+    "id": "real-omission-11",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Miramax",
+    "title": "guy (that) you met at the bar the other night",
+    "description": "guy you met at the bar the other night",
+    "duration": 6.39,
+    "source": "https://www.youtube.com/watch?v=y2C2r8cemMA&t=12s",
+    "sourceStart": 12.65,
+    "sourceEnd": 19.04,
+    "creator": "Miramax",
+    "sourceVideoId": "y2C2r8cemMA",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-11.mp4",
+    "poster": "/real-shorts/posters/real-omission-11.jpg",
+    "captions": [
+      {
+        "id": "real-omission-11-cue-001",
+        "start": 0.09,
+        "end": 0.9,
+        "speechText": "It's Will.",
+        "language": "en",
+        "en": "It's Will.",
+        "ja": "ウィルだよ。"
+      },
+      {
+        "id": "real-omission-11-cue-002",
+        "start": 0.9,
+        "end": 4.1,
+        "speechText": "You know, the really funny, good-looking guy you met at the bar the other night?",
+        "language": "en",
+        "en": "You know, the really funny, good-looking guy you met at the bar the other night?",
+        "ja": "ほら、すごく面白くてカッコいい、この前の夜、バーで会った男だよ。",
+        "jaHighlight": {
+          "text": "この前の夜、バーで会った男",
+          "start": 2.72,
+          "end": 3.98
+        }
+      },
+      {
+        "id": "real-omission-11-cue-003",
+        "start": 4.1,
+        "end": 6.39,
+        "speechText": "I don't recall meeting anyone who matches that description.",
+        "language": "en",
+        "en": "I don't recall meeting anyone who matches that description.",
+        "ja": "そんな人に会った覚えはないなあ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "guy you met at the bar the other night"
+  },
+  {
+    "id": "real-omission-12",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Dana Obleman",
+    "title": "a question (that) I get asked a lot",
+    "description": "a question I get asked a lot",
+    "duration": 7.37,
+    "source": "https://www.youtube.com/watch?v=UEW9rT8ZWlI&t=9s",
+    "sourceStart": 9.05,
+    "sourceEnd": 16.42,
+    "creator": "Dana Obleman",
+    "sourceVideoId": "UEW9rT8ZWlI",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-12.mp4",
+    "poster": "/real-shorts/posters/real-omission-12.jpg",
+    "captions": [
+      {
+        "id": "real-omission-12-cue-001",
+        "start": 0.08,
+        "end": 2.47,
+        "speechText": "Here's a question I get asked a lot.",
+        "language": "en",
+        "en": "Here's a question I get asked a lot.",
+        "ja": "よく聞かれる質問を紹介します。",
+        "jaHighlight": {
+          "text": "よく聞かれる質問",
+          "start": 0.36,
+          "end": 1.98
+        }
+      },
+      {
+        "id": "real-omission-12-cue-002",
+        "start": 2.47,
+        "end": 7.37,
+        "speechText": "How do and when should I get rid of a pacifier?",
+        "language": "en",
+        "en": "How do and when should I get rid of a pacifier?",
+        "ja": "おしゃぶりはどうやって、いつ卒業すればいいですか？"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "a question I get asked a lot"
+  },
+  {
+    "id": "real-omission-13",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · YouTube Creators",
+    "title": "the two things (that) I always do",
+    "description": "the two things I always do",
+    "duration": 8.11,
+    "source": "https://www.youtube.com/watch?v=Ckh62y1LJ4Q&t=322s",
+    "sourceStart": 322.78,
+    "sourceEnd": 330.89,
+    "creator": "YouTube Creators",
+    "sourceVideoId": "Ckh62y1LJ4Q",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-13.mp4",
+    "poster": "/real-shorts/posters/real-omission-13.jpg",
+    "captions": [
+      {
+        "id": "real-omission-13-cue-001",
+        "start": 0.21,
+        "end": 2.75,
+        "speechText": "I try to link to playlists if that's applicable,",
+        "language": "en",
+        "en": "I try to link to playlists if that's applicable,",
+        "ja": "できるときは再生リストにリンクを張って、"
+      },
+      {
+        "id": "real-omission-13-cue-002",
+        "start": 2.75,
+        "end": 5.91,
+        "speechText": "And I also try to offer a, um, subscription.",
+        "language": "en",
+        "en": "And I also try to offer a, um, subscription.",
+        "ja": "それから、えっと、チャンネル登録も案内してるの。"
+      },
+      {
+        "id": "real-omission-13-cue-003",
+        "start": 5.91,
+        "end": 8.11,
+        "speechText": "So these are the two things I always do.",
+        "language": "en",
+        "en": "So these are the two things I always do.",
+        "ja": "私がいつもやっているのは、この二つね。",
+        "jaHighlight": {
+          "text": "私がいつもやっているのは、この二つ",
+          "start": 6.41,
+          "end": 7.76
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the two things I always do"
+  },
+  {
+    "id": "real-omission-14",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Dominic Noble",
+    "title": "the stuff (that) you get from Walmart",
+    "description": "the stuff you get from Walmart",
+    "duration": 4.67,
+    "source": "https://www.youtube.com/watch?v=GO6s8QX5kS8&t=527s",
+    "sourceStart": 527,
+    "sourceEnd": 531.67,
+    "creator": "Dominic Noble",
+    "sourceVideoId": "GO6s8QX5kS8",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-14.mp4",
+    "poster": "/real-shorts/posters/real-omission-14.jpg",
+    "captions": [
+      {
+        "id": "real-omission-14-cue-001",
+        "start": 0.05,
+        "end": 1.08,
+        "speechText": "Well, wait a second.",
+        "language": "en",
+        "en": "Well, wait a second.",
+        "ja": "いや、ちょっと待って。"
+      },
+      {
+        "id": "real-omission-14-cue-002",
+        "start": 1.08,
+        "end": 4.04,
+        "speechText": "Are we talking Cadbury's or, like, the stuff you get from Walmart?",
+        "language": "en",
+        "en": "Are we talking Cadbury's or, like, the stuff you get from Walmart?",
+        "ja": "キャドバリーのチョコ？ それともウォルマートで買えるやつ？",
+        "jaHighlight": {
+          "text": "ウォルマートで買えるやつ",
+          "start": 2.75,
+          "end": 3.99
+        }
+      },
+      {
+        "id": "real-omission-14-cue-003",
+        "start": 4.04,
+        "end": 4.67,
+        "speechText": "Help me out here.",
+        "language": "en",
+        "en": "Help me out here.",
+        "ja": "教えてよ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the stuff you get from Walmart"
+  },
+  {
+    "id": "real-omission-15",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · The Hollywood Reporter",
+    "title": "the people (that) you've met",
+    "description": "the people you've met",
+    "duration": 4.74,
+    "source": "https://www.youtube.com/watch?v=iB9fmAh5D6w&t=279s",
+    "sourceStart": 279.93,
+    "sourceEnd": 284.67,
+    "creator": "The Hollywood Reporter",
+    "sourceVideoId": "iB9fmAh5D6w",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-15.mp4",
+    "poster": "/real-shorts/posters/real-omission-15.jpg",
+    "captions": [
+      {
+        "id": "real-omission-15-cue-001",
+        "start": 0.04,
+        "end": 0.91,
+        "speechText": "I mean, I remember reading your book,",
+        "language": "en",
+        "en": "I mean, I remember reading your book,",
+        "ja": "君の本を読んだのを覚えてるよ。"
+      },
+      {
+        "id": "real-omission-15-cue-002",
+        "start": 0.91,
+        "end": 4.74,
+        "speechText": "And the things and the people you've met are so crazy.",
+        "language": "en",
+        "en": "And the things and the people you've met are so crazy.",
+        "ja": "いろんな出来事も、君が出会ってきた人たちもすごすぎるよ。",
+        "jaHighlight": {
+          "text": "君が出会ってきた人たち",
+          "start": 2.0,
+          "end": 2.84
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the people you've met"
+  },
+  {
+    "id": "real-omission-16",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Big Think",
+    "title": "the work (that) they're doing",
+    "description": "the work they're doing",
+    "duration": 6.66,
+    "source": "https://www.youtube.com/watch?v=OkGzsxOk3_s&t=142s",
+    "sourceStart": 142.73,
+    "sourceEnd": 149.39,
+    "creator": "Big Think",
+    "sourceVideoId": "OkGzsxOk3_s",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-16.mp4",
+    "poster": "/real-shorts/posters/real-omission-16.jpg",
+    "captions": [
+      {
+        "id": "real-omission-16-cue-001",
+        "start": 0.05,
+        "end": 2.61,
+        "speechText": "It's because they feel that.",
+        "language": "en",
+        "en": "It's because they feel that.",
+        "ja": "それは、彼らがこう感じているからです。"
+      },
+      {
+        "id": "real-omission-16-cue-002",
+        "start": 2.61,
+        "end": 6.66,
+        "speechText": "The work they're doing is meaningful and purposeful.",
+        "language": "en",
+        "en": "The work they're doing is meaningful and purposeful.",
+        "ja": "自分たちがやっている仕事には意味も目的もある、と。",
+        "jaHighlight": {
+          "text": "自分たちがやっている仕事",
+          "start": 2.75,
+          "end": 4.06
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the work they're doing"
+  },
+  {
+    "id": "real-omission-17",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · The Skin Deep",
+    "title": "one lesson or idea (that) you want me to never forget",
+    "description": "one lesson or idea you want me to never forget",
+    "duration": 7.14,
+    "source": "https://www.youtube.com/watch?v=Mt4SMNAnCmA&t=258s",
+    "sourceStart": 258.9,
+    "sourceEnd": 266.04,
+    "creator": "The Skin Deep",
+    "sourceVideoId": "Mt4SMNAnCmA",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-17.mp4",
+    "poster": "/real-shorts/posters/real-omission-17.jpg",
+    "captions": [
+      {
+        "id": "real-omission-17-cue-001",
+        "start": 0.2,
+        "end": 5.58,
+        "speechText": "What is one lesson or idea you want me to never forget?",
+        "language": "en",
+        "en": "What is one lesson or idea you want me to never forget?",
+        "ja": "私にずっと忘れないでほしい教えや考え方を一つ挙げるとしたら？",
+        "jaHighlight": {
+          "text": "私にずっと忘れないでほしい教えや考え方",
+          "start": 0.86,
+          "end": 4.23
+        }
+      },
+      {
+        "id": "real-omission-17-cue-002",
+        "start": 5.58,
+        "end": 7.14,
+        "speechText": "Oh, I can answer this.",
+        "language": "en",
+        "en": "Oh, I can answer this.",
+        "ja": "あ、それなら答えられるよ。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "one lesson or idea you want me to never forget"
+  },
+  {
+    "id": "real-omission-18",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Answer in Progress",
+    "title": "the smartest people (that) I know",
+    "description": "the smartest people I know",
+    "duration": 6.74,
+    "source": "https://www.youtube.com/watch?v=KK3mS4bQ5JM&t=18s",
+    "sourceStart": 18.21,
+    "sourceEnd": 24.95,
+    "creator": "Answer in Progress",
+    "sourceVideoId": "KK3mS4bQ5JM",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-18.mp4",
+    "poster": "/real-shorts/posters/real-omission-18.jpg",
+    "captions": [
+      {
+        "id": "real-omission-18-cue-001",
+        "start": 0.04,
+        "end": 2.98,
+        "speechText": "So in this video, we are training like a spelling bee champion,",
+        "language": "en",
+        "en": "So in this video, we are training like a spelling bee champion,",
+        "ja": "今回はスペリング大会の優勝者みたいに特訓して、"
+      },
+      {
+        "id": "real-omission-18-cue-002",
+        "start": 2.98,
+        "end": 5.6,
+        "speechText": "Competing against some of the smartest people I know.",
+        "language": "en",
+        "en": "Competing against some of the smartest people I know.",
+        "ja": "私の知り合いの中でも特に頭のいい人たちと対決します。",
+        "jaHighlight": {
+          "text": "私の知り合いの中でも特に頭のいい人たち",
+          "start": 4.25,
+          "end": 5.49
+        }
+      },
+      {
+        "id": "real-omission-18-cue-003",
+        "start": 5.6,
+        "end": 6.74,
+        "speechText": "Did I just get pranked?",
+        "language": "en",
+        "en": "Did I just get pranked?",
+        "ja": "今のってドッキリ？"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the smartest people I know"
+  },
+  {
+    "id": "real-omission-19",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Netflix",
+    "title": "the most insulting thing (that) you could say",
+    "description": "the most insulting thing you could say",
+    "duration": 4.37,
+    "source": "https://www.youtube.com/watch?v=HWDg2aVdEA8&t=31s",
+    "sourceStart": 31.12,
+    "sourceEnd": 35.49,
+    "creator": "Netflix",
+    "sourceVideoId": "HWDg2aVdEA8",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-19.mp4",
+    "poster": "/real-shorts/posters/real-omission-19.jpg",
+    "captions": [
+      {
+        "id": "real-omission-19-cue-001",
+        "start": 0.12,
+        "end": 2.36,
+        "speechText": "That's probably the most insulting thing you could say,",
+        "language": "en",
+        "en": "That's probably the most insulting thing you could say,",
+        "ja": "それ、たぶんあなたに言われて一番傷つく言葉だよ。",
+        "jaHighlight": {
+          "text": "あなたに言われて一番傷つく言葉",
+          "start": 0.72,
+          "end": 2.34
+        }
+      },
+      {
+        "id": "real-omission-19-cue-002",
+        "start": 2.36,
+        "end": 4.37,
+        "speechText": "That I'm here for the wrong reasons.",
+        "language": "en",
+        "en": "That I'm here for the wrong reasons.",
+        "ja": "私が別の目的でここに来たなんて。"
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "the most insulting thing you could say"
+  },
+  {
+    "id": "real-omission-20",
+    "category": "omission",
+    "work": "リアル英会話",
+    "displayWork": "関係代名詞の省略 · Still Watching Netflix",
+    "title": "something (that) I can really put my finger on",
+    "description": "something I can really put my finger on",
+    "duration": 7.82,
+    "source": "https://www.youtube.com/watch?v=6gnPEbR7qrE&t=158s",
+    "sourceStart": 158.56,
+    "sourceEnd": 166.38,
+    "creator": "Still Watching Netflix",
+    "sourceVideoId": "6gnPEbR7qrE",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-omission-20.mp4",
+    "poster": "/real-shorts/posters/real-omission-20.jpg",
+    "captions": [
+      {
+        "id": "real-omission-20-cue-001",
+        "start": 0.07,
+        "end": 2.1,
+        "speechText": "There's nothing wrong with him.",
+        "language": "en",
+        "en": "There's nothing wrong with him.",
+        "ja": "彼に悪いところがあるわけじゃないの。"
+      },
+      {
+        "id": "real-omission-20-cue-002",
+        "start": 2.1,
+        "end": 3.32,
+        "speechText": "It's just…",
+        "language": "en",
+        "en": "It's just…",
+        "ja": "ただ…"
+      },
+      {
+        "id": "real-omission-20-cue-003",
+        "start": 3.32,
+        "end": 7.82,
+        "speechText": "It's not something I can really put my finger on, I guess.",
+        "language": "en",
+        "en": "It's not something I can really put my finger on, I guess.",
+        "ja": "これだってはっきり言えることじゃないのかな。",
+        "jaHighlight": {
+          "text": "これだってはっきり言えること",
+          "start": 3.82,
+          "end": 6.98
+        }
+      }
+    ],
+    "subtitleVerification": "Reviewed against clip audio, source subtitles and local word timings. Japanese translation and phrase reviewed.",
+    "targetPhrase": "something I can really put my finger on"
   }
 ]
