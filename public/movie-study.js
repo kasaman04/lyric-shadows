@@ -118,18 +118,29 @@
   const saved=(()=>{try{return new Set(JSON.parse(localStorage.getItem('movie-study-saved')||'[]'));}catch{return new Set();}})();
   const format=t=>`${Math.floor((Number(t)||0)/60)}:${String(Math.floor((Number(t)||0)%60)).padStart(2,'0')}`;
   function announce(text){notice.textContent=text;notice.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),1800);}
+  // Keep scroll snap positions for the whole list, but only build nearby media.
+  const nearby=new Set();
   const players=scenes.map((scene,index)=>{
-    const section=document.createElement('section');section.className='scene';section.dataset.scene=scene.id;section.setAttribute('aria-label',`会話${index+1} ${scene.title}`);section.style.setProperty('--poster',`url("${scene.poster}")`);
+    const section=document.createElement('section');section.className='scene';section.dataset.scene=scene.id;feed.append(section);
+    return {scene,index,section,q:selector=>section.querySelector(selector)};
+  });
+  function prepare(player){
+    const {scene,index,section,q}=player;
+    if(nearby.has(player))return;
+    nearby.add(player);
+    const controller=new AbortController();
+    const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal:controller.signal});
+    section.style.setProperty('--poster',`url("${scene.poster}")`);
     section.innerHTML=`
       <header class="topbar"><span class="scene-index">${index+1} / ${scenes.length}</span><span class="app-title">映画で英会話</span><button class="sound" type="button" aria-label="音声をオフ"><span class="sound-icon">${icons.sound}</span><span class="sound-label">音声</span></button></header>
-      <div class="video-window"${isReal?'':' role="button" tabindex="0"'}><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"><source src="${scene.video}" type="video/mp4"></video></div>
+      <div class="video-window"${isReal?'':' role="button" tabindex="0"'}><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"></video></div>
       <div class="captions" aria-hidden="true"><div class="caption-en" lang="en"></div><div class="caption-ja"></div></div>
       ${isReal?'<button type="button" class="playback-area"></button>':''}
       <nav class="actions" aria-label="会話の学習操作"><button type="button" class="action repeat on" aria-label="この会話をリピート" aria-pressed="true">${icons.repeat}<span class="action-label">リピート</span></button><button type="button" class="action translation" aria-label="字幕表示を切り替える"><span class="translation-symbol" aria-hidden="true">文A</span><span class="action-label mode-label">英日</span></button><button type="button" class="action save" aria-label="この会話を保存" aria-pressed="false"><span class="save-icon">${icons.save}</span><span class="action-label">保存</span></button></nav>
       <div class="scene-meta"><p class="watch-count" aria-live="polite"></p><p class="work-title"></p><h1 class="scene-title"></h1><p class="scene-description"></p></div>
       <div class="transport"><span class="time elapsed">0:00</span><input class="seek" type="range" min="0" max="${scene.duration}" step="0.05" value="0" aria-label="会話の再生位置"><span class="time duration">${format(Math.ceil(scene.duration))}</span><button type="button" class="rewind" aria-label="5秒戻る" title="5秒戻る">${icons.rewind}<span>5秒戻る</span></button>${isReal?'':`<button type="button" class="play" aria-label="一時停止">${icons.pause}</button>`}</div>
       <button type="button" class="swipe">${index<scenes.length-1?icons.up:icons.down}<span class="swipe-text">${index<scenes.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span></button>`;
-    const q=selector=>section.querySelector(selector),video=q('video');
+    const video=q('video');
     // Register before movie handlers can rewind/repeat or detach the video.
     window.PetPlayback?.watch(video);
     q('.topbar').insertAdjacentHTML('afterbegin','<button class="movie-back" type="button" aria-label="映画一覧に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>');q('.movie-back').setAttribute('aria-label',options.backLabel||'映画一覧に戻る');q('.movie-back').onclick=()=>options.home();
@@ -142,10 +153,10 @@
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
     const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight);
-    const player={scene,index,section,q,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,pass:progressApi.createPass()};
-    q('.sound').onclick=()=>{muted=!muted;players.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
-    q('.repeat').onclick=()=>{repeat=!repeat;players.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
-    q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];players.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
+    Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,pass:progressApi.createPass()});
+    q('.sound').onclick=()=>{muted=!muted;nearby.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
+    q('.repeat').onclick=()=>{repeat=!repeat;nearby.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
+    q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];nearby.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
     q('.save').onclick=()=>{if(saved.has(scene.id))saved.delete(scene.id);else saved.add(scene.id);try{localStorage.setItem('movie-study-saved',JSON.stringify([...saved]));}catch{}renderControls(player);announce(saved.has(scene.id)?'この会話を保存しました':'保存を解除しました');};
     q('.rewind').onclick=()=>{samplePass(player);video.currentTime=Math.max(0,video.currentTime-5);renderTime(player);};
     const toggle=()=>{if(Date.now()<suppressClickUntil)return;if(video.paused){player.userPaused=false;start(player);}else{player.userPaused=true;video.pause();}};
@@ -164,8 +175,33 @@
     });
     listen(video,'volumechange',()=>samplePass(player));listen(video,'loadedmetadata',()=>renderTime(player));
     listen(video,'error',()=>{if(index===active)announce('動画を読み込めません。ページを再読み込みしてください。');});
-    feed.append(section);return player;
-  });
+    listen(video,'playing',()=>warmNext(player));
+    listen(video,'progress',()=>warmNext(player));
+    renderControls(player);
+  }
+  function release(p){
+    nearby.delete(p);
+    p.controller.abort();
+    p.video.pause();
+    p.video.removeAttribute('src');
+    p.video.load();
+    p.section.replaceChildren();
+    p.section.style.removeProperty('--poster');
+    p.video=p.playbackArea=p.playButton=p.jaHighlight=p.controller=null;
+  }
+  function warmNext(p){
+    const v=p.video;
+    if(active!==p.index||v.paused||document.hidden||navigator.connection?.saveData||v.readyState<3)return;
+    const next=visiblePlayers[visiblePlayers.indexOf(p)+1];
+    if(!next?.video||next.video.hasAttribute('src'))return;
+    // Leave bandwidth to the current clip until the remainder or ten seconds are buffered.
+    for(let i=0;i<v.buffered.length;i++){
+      if(v.buffered.start(i)>v.currentTime||v.buffered.end(i)<Math.min(v.duration-.1,v.currentTime+10))continue;
+      next.video.preload=next.scene.duration<=15?'auto':'metadata';
+      next.video.src=next.scene.video;
+      break;
+    }
+  }
   function renderControls(p){
     const count=progress.count(p.scene.id),status=progress.status?.();
     p.q('.watch-count').textContent=count||status?.confirmed?`聞いた回数 ${count} / ${progressApi.limitFor(p.scene.id)}回${status?.phase==='error'?' · 未同期':''}`:status?.phase==='error'?'回数を確認できません。接続後に自動で再確認します。':'保存済みの回数を確認中…';
@@ -224,16 +260,38 @@
   }
   async function start(p){
     if(destroyed||active!==p.index||document.hidden)return;
-    if(p.video.ended){p.pass.reset();p.video.currentTime=0;}p.video.muted=muted;p.video.loop=false;p.video.playbackRate=1;
-    try{await p.video.play();}catch(error){if(error.name==='NotAllowedError'&&!muted&&active===p.index){muted=true;p.video.muted=true;try{await p.video.play();}catch{}}}
-    if(destroyed||active!==p.index)p.video.pause();
-    players.forEach(renderControls);
+    const video=p.video;
+    if(video.ended){p.pass.reset();video.currentTime=0;}
+    video.muted=muted;video.loop=false;video.playbackRate=1;
+    video.preload='auto';
+    if(!video.hasAttribute('src')||video.error)video.src=p.scene.video;
+    try{await video.play();}catch(error){
+      if(error.name==='NotAllowedError'&&!muted&&active===p.index&&p.video===video&&!p.userPaused&&!document.hidden){
+        muted=true;video.muted=true;try{await video.play();}catch{}
+      }
+    }
+    if(destroyed||active!==p.index||p.video!==video){video.pause();return;}
+    renderControls(p);
   }
   function activate(index){
     if(index===active||!players[index]||players[index].section.hidden)return;
     stopCaptionUpdates();
-    players.forEach((p,i)=>{if(i!==index)p.video.pause();p.section.classList.toggle('is-active',i===index);});
-    active=index;const p=players[index];p.userPaused=false;p.pass.reset();p.video.currentTime=0;p.lastCue=-2;renderTime(p);start(p);
+    const previous=players[active],p=players[index],position=visiblePlayers.indexOf(p);
+    if(previous){previous.video.pause();previous.section.classList.remove('is-active');}
+    const windowPlayers=visiblePlayers.slice(Math.max(0,position-1),position+2);
+    nearby.forEach(other=>{if(!windowPlayers.includes(other))release(other);});
+    active=index;
+    prepare(p);
+    p.section.classList.add('is-active');
+    p.userPaused=false;p.pass.reset();
+    if(p.video.currentTime>0)p.video.currentTime=0;
+    p.lastCue=-2;renderTime(p);start(p);
+    windowPlayers.forEach(other=>{
+      prepare(other);
+      const i=visiblePlayers.indexOf(other);
+      other.q('.scene-index').textContent=`${i+1} / ${visiblePlayers.length}`;
+      other.q('.swipe').innerHTML=`${i<visiblePlayers.length-1?icons.up:icons.down}<span class="swipe-text">${i<visiblePlayers.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span>`;
+    });
     lastSceneByWork.set(selectedWork,p.scene.id);updateLocation();
   }
   function updateLocation(){const url=new URL(location.href);url.searchParams.set('work',selectedWork);if(players[active])url.searchParams.set('scene',players[active].scene.id);else url.searchParams.delete('scene');url.searchParams.delete('song');const hash=options.playerHash||'movie-player';const entering=location.hash!=='#'+hash;url.hash=hash;history[entering?'pushState':'replaceState'](null,'',url);}
@@ -242,21 +300,19 @@
     clearTimeout(snapTimer);if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=null;pointerStart=null;
     selectedWork=key;workSelect.value=key;
     const filter=filters.find(filter=>filter.key===key);
-    players.forEach(p=>{p.video.pause();p.section.classList.remove('is-active');p.section.hidden=!filter.matches(p.scene)||progress.hidden(p.scene.id);});
+    stopCaptionUpdates();
+    nearby.forEach(p=>{p.video.pause();p.section.classList.remove('is-active');});
+    players.forEach(p=>{p.section.hidden=!filter.matches(p.scene)||progress.hidden(p.scene.id);});
     visiblePlayers=players.filter(p=>!p.section.hidden);
-    visiblePlayers.forEach((p,i)=>{
-      p.q('.scene-index').textContent=`${i+1} / ${visiblePlayers.length}`;
-      p.section.setAttribute('aria-label',`会話${i+1} ${p.scene.title}`);
-      p.q('.swipe').innerHTML=`${i<visiblePlayers.length-1?icons.up:icons.down}<span class="swipe-text">${i<visiblePlayers.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span>`;
-    });
+    visiblePlayers.forEach((p,i)=>p.section.setAttribute('aria-label',`会話${i+1} ${p.scene.title}`));
     const target=visiblePlayers.find(p=>p.scene.id===(sceneId||lastSceneByWork.get(key)))||visiblePlayers[0];
-    active=-1;root.querySelector('.movie-empty')?.remove();if(target){feed.scrollTo({top:visiblePlayers.indexOf(target)*feed.clientHeight,behavior:'instant'});activate(target.index);}else{showCompleted();updateLocation();}
+    active=-1;root.querySelector('.movie-empty')?.remove();if(target){feed.scrollTo({top:visiblePlayers.indexOf(target)*feed.clientHeight,behavior:'instant'});activate(target.index);}else{nearby.forEach(release);showCompleted();updateLocation();}
     try{localStorage.setItem(options.storageKey||'movie-study-work',key);}catch{}
   }
   function refreshProgress(){
     progress.refresh();
     if(visiblePlayers.some(p=>progress.hidden(p.scene.id)))applyFilter(selectedWork,players[active]?.scene.id);
-    players.forEach(renderControls);
+    nearby.forEach(renderControls);
   }
   listen(window,'storage',event=>{if(event.key===progressApi.key||event.key===`${progressApi.key}:cloud:${deviceId}`)refreshProgress();});
   listen(window,'movie-progress-change',refreshProgress);
@@ -268,14 +324,14 @@
   listen(window,'keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(['ArrowDown','PageDown','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(visiblePlayers.indexOf(players[active])+(['ArrowDown','PageDown'].includes(e.key)?1:-1));}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:visiblePlayers.length-1);}});
   listen(document,'visibilitychange',()=>{if(active<0)return;const p=players[active];if(document.hidden)p.video.pause();else if(!p.userPaused)start(p);});
   const resizeObserver=new ResizeObserver(()=>{if(active>=0){feed.scrollTo({top:visiblePlayers.indexOf(players[active])*feed.clientHeight,behavior:'instant'});fitCaptions(players[active]);}});resizeObserver.observe(feed);
-  players.forEach(renderControls);applyFilter(selectedWork,requestedScene?.id);
+  applyFilter(selectedWork,requestedScene?.id);
 
     return {destroy(){
       destroyed=true;active=-1;lifetime.abort();resizeObserver.disconnect();
       stopCaptionUpdates();
       clearTimeout(noticeTimer);clearTimeout(snapTimer);if(scrollFrame)cancelAnimationFrame(scrollFrame);
       window.PetPlayback?.flush();
-      players.forEach(p=>{p.video.pause();p.video.querySelectorAll('source').forEach(s=>s.removeAttribute('src'));p.video.removeAttribute('src');p.video.load();});
+      nearby.forEach(release);
       root.remove();
     }};
   }
