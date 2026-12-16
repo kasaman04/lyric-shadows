@@ -66,6 +66,59 @@ def check(browser, url, work):
     print(work, 'passed')
 
 
+def check_audio_after_autoplay_denied(browser, url):
+    page = browser.new_page(viewport={'width': 390, 'height': 844},
+                            is_mobile=True, has_touch=True, reduced_motion='reduce')
+    page.add_init_script("""(() => {
+        const play = HTMLMediaElement.prototype.play;
+        const blockedAudioScenes = window.blockedAudioScenes = new Set();
+        let allowedVideo;
+        document.addEventListener('click', event => {
+            if (event.isTrusted && event.target.closest('.playback-area')) {
+                allowedVideo = event.target.closest('.scene').querySelector('video');
+            }
+        }, true);
+        HTMLMediaElement.prototype.play = function () {
+            const scene = this.closest('.scene')?.dataset.scene;
+            if (blockedAudioScenes.has(scene) && !this.muted && this !== allowedVideo) {
+                return Promise.reject(new DOMException('Audio requires a tap', 'NotAllowedError'));
+            }
+            return play.call(this);
+        };
+    })()""")
+    page.goto(url)
+    page.evaluate("""() => RealShorts.open({
+        container: document.querySelector('#app'), work: 'idiom', home: () => MovieStudy.close()
+    })""")
+    second, third, fourth = page.evaluate("""() => {
+        const scenes = Array.from(document.querySelectorAll('.scene:not([hidden])'), scene => scene.dataset.scene);
+        window.blockedAudioScenes.add(scenes[1]).add(scenes[2]);
+        return scenes.slice(1, 4);
+    }""")
+    active = page.locator('.scene.is-active')
+    active_video = 'document.querySelector(".scene.is-active video")'
+    audible = f'{active_video} && !{active_video}.muted && {active_video}.currentTime > 0.2'
+    page.wait_for_function(audible)
+
+    active.locator('.swipe').tap()
+    page.locator(f'.scene.is-active[data-scene="{second}"]').wait_for()
+    active.locator('.play-with-audio').wait_for(state='visible')
+    assert active.locator('video').evaluate('video => video.paused && !video.muted')
+    active.get_by_role('button', name='音声付きで再生').tap()
+    page.wait_for_function(audible)
+    active.locator('.play-with-audio').wait_for(state='hidden')
+
+    active.locator('.swipe').tap()
+    page.locator(f'.scene.is-active[data-scene="{third}"]').wait_for()
+    active.locator('.play-with-audio').wait_for(state='visible')
+    active.locator('.swipe').tap()
+    page.locator(f'.scene.is-active[data-scene="{fourth}"]').wait_for()
+    page.wait_for_function(audible)
+    assert active.locator('.sound').count() == 0
+    page.close()
+    print('audible playback after a blocked autoplay passed')
+
+
 if __name__ == '__main__':
     server = subprocess.Popen(['node', '-e', SERVER, str(SOURCE)], cwd=ROOT,
                               stdout=subprocess.PIPE, text=True)
@@ -75,6 +128,7 @@ if __name__ == '__main__':
             browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
             for work in ['omission', 'sunrise']:
                 check(browser, origin, work)
+            check_audio_after_autoplay_denied(browser, origin)
             browser.close()
     finally:
         server.terminate()

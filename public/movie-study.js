@@ -103,8 +103,6 @@
   for(const filter of filters){const option=document.createElement('option');option.value=filter.key;option.textContent=filter.label;workSelect.append(option);}
   const icon=paths=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
   const icons={
-    sound:icon('<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>'),
-    muted:icon('<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>'),
     repeat:icon('<path d="m17 2 4 4-4 4M21 6H8a5 5 0 0 0-5 5m4 11-4-4 4-4M3 18h13a5 5 0 0 0 5-5"/>'),
     save:icon('<path d="M5 3h14v18l-7-5-7 5V3Z"/>'),
     saved:icon('<path d="M5 3h14v18l-7-5-7 5V3Z" fill="currentColor"/>'),
@@ -114,7 +112,7 @@
     up:icon('<path d="m5 15 7-6 7 6"/>'),
     down:icon('<path d="m5 9 7 6 7-6"/>')
   };
-  let active=-1,muted=false,repeat=true,captionMode=options.captionModes?.[0]||'both',noticeTimer,scrollFrame,captionFrame=0,snapTimer,pointerStart,suppressClickUntil=0;
+  let active=-1,repeat=true,captionMode=options.captionModes?.[0]||'both',noticeTimer,scrollFrame,captionFrame=0,snapTimer,pointerStart,suppressClickUntil=0;
   const saved=(()=>{try{return new Set(JSON.parse(localStorage.getItem('movie-study-saved')||'[]'));}catch{return new Set();}})();
   const format=t=>`${Math.floor((Number(t)||0)/60)}:${String(Math.floor((Number(t)||0)%60)).padStart(2,'0')}`;
   function announce(text){notice.textContent=text;notice.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),1800);}
@@ -132,8 +130,8 @@
     const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal:controller.signal});
     section.style.setProperty('--poster',`url("${scene.poster}")`);
     section.innerHTML=`
-      <header class="topbar"><span class="scene-index">${index+1} / ${scenes.length}</span><span class="app-title">映画で英会話</span><button class="sound" type="button" aria-label="音声をオフ"><span class="sound-icon">${icons.sound}</span><span class="sound-label">音声</span></button></header>
-      <div class="video-window"${isReal?'':' role="button" tabindex="0"'}><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"></video></div>
+      <header class="topbar"><span class="scene-index">${index+1} / ${scenes.length}</span><span class="app-title">映画で英会話</span></header>
+      <div class="video-window"${isReal?'':' role="button" tabindex="0"'}><video playsinline preload="none" poster="${scene.poster}" aria-label="${escapeHtml(scene.title)}" draggable="false"></video><span class="play-with-audio" aria-hidden="true" hidden>タップして音声付きで再生</span></div>
       <div class="captions" aria-hidden="true"><div class="caption-en" lang="en"></div><div class="caption-ja"></div></div>
       ${isReal?'<button type="button" class="playback-area"></button>':''}
       <nav class="actions" aria-label="会話の学習操作"><button type="button" class="action repeat on" aria-label="この会話をリピート" aria-pressed="true">${icons.repeat}<span class="action-label">リピート</span></button><button type="button" class="action translation" aria-label="字幕表示を切り替える"><span class="translation-symbol" aria-hidden="true">文A</span><span class="action-label mode-label">英日</span></button><button type="button" class="action save" aria-label="この会話を保存" aria-pressed="false"><span class="save-icon">${icons.save}</span><span class="action-label">保存</span></button></nav>
@@ -153,8 +151,7 @@
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
     const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight);
-    Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,pass:progressApi.createPass()});
-    q('.sound').onclick=()=>{muted=!muted;nearby.forEach(p=>{p.video.muted=muted;renderControls(p);});if(!muted&&video.paused){player.userPaused=false;start(player);}announce(muted?'音声をオフにしました':'音声をオンにしました');};
+    Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,needsPlaybackGesture:false,pass:progressApi.createPass()});
     q('.repeat').onclick=()=>{repeat=!repeat;nearby.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];nearby.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
     q('.save').onclick=()=>{if(saved.has(scene.id))saved.delete(scene.id);else saved.add(scene.id);try{localStorage.setItem('movie-study-saved',JSON.stringify([...saved]));}catch{}renderControls(player);announce(saved.has(scene.id)?'この会話を保存しました':'保存を解除しました');};
@@ -168,7 +165,7 @@
     listen(q('.seek'),'input',e=>{video.currentTime=Number(e.target.value);renderTime(player);});
     q('.swipe').onclick=()=>{const position=visiblePlayers.indexOf(player);go(position<visiblePlayers.length-1?position+1:position-1);};
     listen(video,'timeupdate',()=>{samplePass(player);renderTime(player);});listen(video,'ended',()=>finishPass(player));listen(video,'seeking',()=>{samplePass(player);renderTime(player);});listen(video,'seeked',()=>{samplePass(player);renderCaptions(player,video.currentTime);});
-    listen(video,'play',()=>{samplePass(player);renderControls(player);startCaptionUpdates(player);});
+    listen(video,'play',()=>{player.needsPlaybackGesture=false;samplePass(player);renderControls(player);startCaptionUpdates(player);});
     listen(video,'pause',()=>{
       if(index===active&&video.paused)stopCaptionUpdates();
       samplePass(player);renderControls(player);renderCaptions(player,video.currentTime);
@@ -205,11 +202,13 @@
   function renderControls(p){
     const count=progress.count(p.scene.id),status=progress.status?.();
     p.q('.watch-count').textContent=count||status?.confirmed?`聞いた回数 ${count} / ${progressApi.limitFor(p.scene.id)}回${status?.phase==='error'?' · 未同期':''}`:status?.phase==='error'?'回数を確認できません。接続後に自動で再確認します。':'保存済みの回数を確認中…';
-    p.q('.sound-icon').innerHTML=muted?icons.muted:icons.sound;p.q('.sound').setAttribute('aria-label',muted?'音声をオン':'音声をオフ');p.q('.sound-label').textContent=muted?'音声オン':'音声';
     p.q('.repeat').classList.toggle('on',repeat);p.q('.repeat').setAttribute('aria-pressed',String(repeat));
     const isSaved=saved.has(p.scene.id);p.q('.save').classList.toggle('on',isSaved);p.q('.save').setAttribute('aria-pressed',String(isSaved));p.q('.save-icon').innerHTML=isSaved?icons.saved:icons.save;
     p.q('.mode-label').textContent=(options.kind==='shorts'?{both:'英日',en:'英語',ja:'日本語',off:'字幕オフ'}:{both:'英日',en:'英語',ja:'日本語',off:'字幕オフ'})[captionMode];
-    p.playbackArea.setAttribute('aria-label',p.video.paused?'動画を再生':'動画を一時停止');
+    const needsPlaybackGesture=p.needsPlaybackGesture&&p.video.paused;
+    p.q('.play-with-audio').hidden=!needsPlaybackGesture;
+    const playLabel=needsPlaybackGesture?'音声付きで再生':'動画を再生';
+    p.playbackArea.setAttribute('aria-label',p.video.paused?playLabel:'動画を一時停止');
     if(p.playButton){
       p.playButton.innerHTML=p.video.paused?icons.play:icons.pause;
       p.playButton.setAttribute('aria-label',p.video.paused?'再生':'一時停止');
@@ -262,12 +261,12 @@
     if(destroyed||active!==p.index||document.hidden)return;
     const video=p.video;
     if(video.ended){p.pass.reset();video.currentTime=0;}
-    video.muted=muted;video.loop=false;video.playbackRate=1;
+    video.loop=false;video.playbackRate=1;
     video.preload='auto';
     if(!video.hasAttribute('src')||video.error)video.src=p.scene.video;
     try{await video.play();}catch(error){
-      if(error.name==='NotAllowedError'&&!muted&&active===p.index&&p.video===video&&!p.userPaused&&!document.hidden){
-        muted=true;video.muted=true;try{await video.play();}catch{}
+      if(error.name==='NotAllowedError'&&active===p.index&&p.video===video&&video.paused&&!p.userPaused&&!document.hidden){
+        p.needsPlaybackGesture=true;
       }
     }
     if(destroyed||active!==p.index||p.video!==video){video.pause();return;}
