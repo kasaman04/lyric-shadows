@@ -49,7 +49,6 @@
     span.className='caption-target-translation';
     span.textContent=phrase;
     element.replaceChildren(text.slice(0,offset),span,text.slice(offset+phrase.length));
-    return span;
   }
   function mount(root,options){
     let destroyed=false;
@@ -151,7 +150,7 @@
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
     const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight);
-    Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,jaHighlight:null,userPaused:false,needsPlaybackGesture:false,pass:progressApi.createPass()});
+    Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,userPaused:false,needsPlaybackGesture:false,pass:progressApi.createPass()});
     q('.repeat').onclick=()=>{repeat=!repeat;nearby.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];nearby.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
     q('.save').onclick=()=>{if(saved.has(scene.id))saved.delete(scene.id);else saved.add(scene.id);try{localStorage.setItem('movie-study-saved',JSON.stringify([...saved]));}catch{}renderControls(player);announce(saved.has(scene.id)?'この会話を保存しました':'保存を解除しました');};
@@ -184,7 +183,7 @@
     p.video.load();
     p.section.replaceChildren();
     p.section.style.removeProperty('--poster');
-    p.video=p.playbackArea=p.playButton=p.jaHighlight=p.controller=null;
+    p.video=p.playbackArea=p.playButton=p.controller=null;
   }
   function warmNext(p){
     const v=p.video;
@@ -225,16 +224,12 @@
       p.lastCue=index;
       const en=p.q('.caption-en'),ja=p.q('.caption-ja');
       renderEnglishCaption(en,cue?.en||'',p.phrasePattern);
-      p.jaHighlight=p.timedTranslation?renderJapaneseCaption(ja,cue):null;
-      if(!p.timedTranslation)ja.textContent=cue?.ja||'';
+      if(p.timedTranslation)renderJapaneseCaption(ja,cue);
+      else ja.textContent=cue?.ja||'';
       const foreign=Boolean(cue?.language&&cue.language!=='en');
       en.hidden=!cue||foreign||!cue.en||!['both','en'].includes(captionMode);
       ja.hidden=!cue||captionMode==='off'||(!foreign&&!['both','ja'].includes(captionMode));
       fitCaptions(p);
-    }
-    if(p.jaHighlight){
-      const {start,end}=cue.jaHighlight;
-      p.jaHighlight.classList.toggle('is-spoken',time>=start&&time<end);
     }
   }
   function stopCaptionUpdates(){
