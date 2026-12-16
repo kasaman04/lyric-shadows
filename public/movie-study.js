@@ -30,25 +30,28 @@
     const words=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’']").replace(/\s+/g,'\\s+');
     return words?new RegExp('(\\b'+words+'\\b)','i'):null;
   }
-  function renderEnglishCaption(element,text,pattern){
-    const parts=pattern?text.split(pattern):[text];
+  function splitHighlights(text,highlights){
+    const parts=[];
+    let offset=0;
+    for(const phrase of highlights){
+      const start=text.indexOf(phrase,offset);
+      if(start<0)return [text];
+      parts.push(text.slice(offset,start),phrase);
+      offset=start+phrase.length;
+    }
+    parts.push(text.slice(offset));
+    return parts;
+  }
+  function renderCaptionParts(element,parts,english){
+    const [text]=parts;
     if(parts.length===1){element.textContent=text;return;}
     element.replaceChildren(...parts.map((part,index)=>{
       if(index%2===0)return part;
-      const phrase=document.createElement('strong');
-      phrase.className='caption-target-phrase';
+      const phrase=document.createElement(english?'strong':'span');
+      phrase.className=english?'caption-target-phrase':'caption-target-translation';
       phrase.textContent=part;
       return phrase;
     }));
-  }
-  function renderJapaneseCaption(element,cue){
-    const text=cue?.ja||'',phrase=cue?.jaHighlight?.text;
-    const offset=phrase?text.indexOf(phrase):-1;
-    if(offset===-1){element.textContent=text;return null;}
-    const span=document.createElement('span');
-    span.className='caption-target-translation';
-    span.textContent=phrase;
-    element.replaceChildren(text.slice(0,offset),span,text.slice(offset+phrase.length));
   }
   function mount(root,options){
     let destroyed=false;
@@ -143,13 +146,13 @@
     q('.topbar').insertAdjacentHTML('afterbegin','<button class="movie-back" type="button" aria-label="映画一覧に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>');q('.movie-back').setAttribute('aria-label',options.backLabel||'映画一覧に戻る');q('.movie-back').onclick=()=>options.home();
     q('.work-title').textContent=scene.displayWork||scene.work;q('.scene-title').textContent=scene.title;q('.scene-description').textContent=`${scene.description} · ${format(Math.ceil(scene.duration))}`;
     const pattern=phrasePattern(scene);
-    if(pattern&&scene.source?.startsWith('https://')){
+    if((pattern||scene.category==='pattern')&&scene.source?.startsWith('https://')){
       const link=document.createElement('a');
       link.className='scene-source';link.href=scene.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='元動画';
       q('.work-title').append(' ',link);
     }
     const playbackArea=q(isReal?'.playback-area':'.video-window'),playButton=q('.play');
-    const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight);
+    const timedTranslation=isReal&&scene.captions.some(cue=>cue.jaHighlight||cue.highlights);
     Object.assign(player,{controller,video,playbackArea,playButton,phrasePattern:pattern,timedTranslation,lastCue:-2,userPaused:false,needsPlaybackGesture:false,pass:progressApi.createPass()});
     q('.repeat').onclick=()=>{repeat=!repeat;nearby.forEach(p=>{p.video.loop=false;renderControls(p);});announce(repeat?'この会話全体をリピート':'リピートをオフにしました');};
     q('.translation').onclick=()=>{const modes=options.captionModes||['both','en','ja','off'];captionMode=modes[(modes.indexOf(captionMode)+1)%modes.length];nearby.forEach(p=>{p.lastCue=-2;renderTime(p);renderControls(p);});announce({both:'英語と日本語を表示',en:'英語だけを表示',ja:'日本語だけを表示',off:options.kind==='shorts'&&scene.bakedEnglish?'アプリの字幕を非表示（英語は動画内）':'字幕を非表示'}[captionMode]);};
@@ -223,9 +226,11 @@
     if(index!==p.lastCue){
       p.lastCue=index;
       const en=p.q('.caption-en'),ja=p.q('.caption-ja');
-      renderEnglishCaption(en,cue?.en||'',p.phrasePattern);
-      if(p.timedTranslation)renderJapaneseCaption(ja,cue);
-      else ja.textContent=cue?.ja||'';
+      const english=cue?.en||'',japanese=cue?.ja||'';
+      const enParts=cue?.highlights?splitHighlights(english,cue.highlights.en):english.split(p.phrasePattern||undefined);
+      const jaTargets=cue?.highlights?.ja||(cue?.jaHighlight?[cue.jaHighlight.text]:[]);
+      renderCaptionParts(en,enParts,true);
+      renderCaptionParts(ja,splitHighlights(japanese,jaTargets),false);
       const foreign=Boolean(cue?.language&&cue.language!=='en');
       en.hidden=!cue||foreign||!cue.en||!['both','en'].includes(captionMode);
       ja.hidden=!cue||captionMode==='off'||(!foreign&&!['both','ja'].includes(captionMode));
