@@ -369,6 +369,12 @@ function renderHome() {
       <header class="home-header">
         <div class="brand-mark" aria-hidden="true">♫</div>
         <div class="brand-copy"><span class="brand-name">Lyric Shadows</span><span class="brand-caption">ENGLISH THROUGH SOUND</span></div>
+        <button type="button" class="calendar-entry" onclick="StudyCalendar.open()" aria-haspopup="dialog" aria-controls="studyCalendar">
+          <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.85" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.7 2.5v5m8.6-5v5M3 10.5h18M8 14h1m3 0h.8m3 0h.6M8 17.6h1m3 0h.8"/>
+          </svg>
+          カレンダー
+        </button>
         <button class="pet-home-entry" onclick="PetGame.open()" aria-label="相棒の育成画面を開く">🌱 <span>育成</span></button>
       </header>
       <div class="home-listening-row"><button class="home-listening-time" onclick="PetGame.openRecords()" aria-label="聴いた時間の記録を見る"><span>♫ きょう聴いた時間</span><b data-listening-time="today">0分00秒</b></button></div>

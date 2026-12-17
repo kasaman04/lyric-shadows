@@ -16,9 +16,52 @@
   <link rel="stylesheet" href="relative-phrases.css?v=card-repeat-20261106-1">
   <link rel="stylesheet" href="movie-study.css?v=play-with-audio-20261216-1">
   <link rel="stylesheet" href="real-shorts.css?v=phrase-ja-highlight-20261216-1">
+  <link rel="stylesheet" href="study-calendar.css?v=20261217-1">
 </head>
 <body>
   <div id="app"></div>
+  <dialog id="studyCalendar" lang="ja" aria-labelledby="calendarHeading" aria-describedby="calendarCountdown calendarDeparture">
+    <div class="calendar-content">
+      <div class="calendar-hero">
+        <button type="button" class="calendar-close" autofocus aria-label="カレンダーを閉じる">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg>
+        </button>
+        <div class="calendar-facts">
+          <h2 id="calendarHeading">
+            <svg viewBox="0 0 40 24" width="25" height="15" aria-hidden="true">
+              <defs><path id="ph-star" d="M0-1.65.4-.5 1.59-.5.64.22 1 1.35 0 .67-1 1.35-.64.22-1.59-.5-.4-.5Z"/></defs>
+              <path fill="#174ca1" d="M0 0h40v12H0Z"/><path fill="#d93647" d="M0 12h40v12H0Z"/><path fill="#fff" d="m0 0 20.8 12L0 24Z"/>
+              <g fill="#f5bb22">
+                <circle cx="7.4" cy="12" r="2.65"/><path stroke="#f5bb22" stroke-width="1.15" d="M7.4 7.5v9m-4.5-4.5H12m-7.8-3.2 6.4 6.4m0-6.4-6.4 6.4"/>
+                <use href="#ph-star" x="2.6" y="4"/><use href="#ph-star" x="2.6" y="20"/><use href="#ph-star" x="16" y="12"/>
+              </g>
+            </svg>
+            <span>フィリピン留学まで</span>
+          </h2>
+          <div id="calendarCountdown" aria-live="polite" aria-atomic="true">
+            <div class="calendar-count">あと<strong></strong>日</div>
+            <div class="calendar-arrival" hidden>今日、出発！</div>
+          </div>
+          <time id="calendarDeparture" datetime="2027-12-17"></time>
+        </div>
+      </div>
+      <div class="calendar-paper">
+        <div class="calendar-key">
+          <span>1ドット ＝ 1日</span>
+          <div class="calendar-types">
+            <span><i class="is-today"></i>今日</span>
+            <span><i></i>残りの日</span>
+            <span><i class="is-past"></i>過ぎた日</span>
+          </div>
+        </div>
+        <div class="calendar-map" role="img">
+          <span class="calendar-finish" aria-hidden="true">
+            <svg viewBox="0 0 19 20" width="16" height="17"><path d="M3.2 3v15.4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/><path fill="currentColor" d="M3 2.3c5.5-3 8.2 3.1 13.2.2v9C11.4 14.4 8.3 8.6 3 11.6Z"/></svg>出発
+          </span>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <script src="listening-time.js?v=phrase-goal-30m-20261030-1"></script>
   <script src="pet-rules.js?v=no-daily-quota-20261118-1"></script>
   <script src="pet-art.js?v=memorial-20261016-1"></script>
@@ -35,7 +78,8 @@
   <script src="movie-study.js?v=real-patterns-20261216-1"></script>
   <script src="real-shorts-data.js?v=real-idioms-rotate-20261216-1"></script>
   <script src="real-shorts.js?v=real-patterns-20261216-1"></script>
-  <script src="app.js?v=home-four-20261213-1"></script>
+  <script src="study-calendar.js?v=20261217-1"></script>
+  <script src="app.js?v=calendar-20261217-1"></script>
   <script src="pull-refresh.js?v=refresh-live-time-20261020-1"></script>
   <script src="identity-sync.js?v=real-shorts-expanded-50-20261123-1"></script>
 </body>
