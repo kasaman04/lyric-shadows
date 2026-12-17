@@ -1,6 +1,7 @@
 """Exercise Real and movie playback with local MP4s and a delayed media server."""
 import subprocess
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -119,6 +120,51 @@ def check_audio_after_autoplay_denied(browser, url):
     print('audible playback after a blocked autoplay passed')
 
 
+def check_completion_position(browser, url, work):
+    """The cloud store can send a change notification inside complete()."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.route('**/api/pet/*/movies', lambda route: route.fulfill(json=route.request.post_data_json))
+    page.goto(url)
+    ids = page.evaluate("""work => {
+        const real = work === 'date';
+        const scenes = real ? REAL_SHORT_SCENES.filter(s => s.category === work)
+                            : MOVIE_SCENES.filter(s => s.work === 'Before Sunrise');
+        const ids = scenes.map(s => s.id);
+        const limit = MovieStudyProgress.limitFor(ids[0]);
+        // Keep four unfinished scenes. The third has to skip a completed neighbor.
+        const counts = Object.fromEntries(ids.map((id, i) => [id, [0,1,3,5].includes(i) ? limit-1 : limit]));
+        localStorage.setItem(MovieStudyProgress.key, JSON.stringify(counts));
+        MovieStudy.initialize('test-completion-position');
+        // Isolate navigation from media timing. The real progress store still counts each pass.
+        MovieStudyProgress.createPass = () => ({sample(){}, reset(){}, finish(){return true;}});
+        history.replaceState(null, '', '?scene=' + ids[3]);
+        (real ? RealShorts : MovieStudy).open({
+            container:document.querySelector('#app'), work, home:()=>MovieStudy.close()
+        });
+        return ids;
+    }""", work)
+    page.wait_for_timeout(250)
+    active = page.locator('.scene.is-active')
+    assert active.get_attribute('data-scene') == ids[3]
+    for target, position in [(ids[5], 2), (ids[1], 1), (ids[0], 0), (None, None)]:
+        active.locator('video').dispatch_event('ended')
+        page.wait_for_timeout(250)
+        assert not errors, errors
+        if target is None:
+            assert page.locator('.movie-empty').is_visible()
+            assert page.locator('video').count() == 0
+            assert 'scene=' not in page.url
+        else:
+            assert active.get_attribute('data-scene') == target, page.url
+            params = parse_qs(urlsplit(page.url).query)
+            assert params['scene'] == [target] and params['work'] == [work], page.url
+            assert page.locator('.feed').evaluate('(e)=>Math.round(e.scrollTop/e.clientHeight)') == position
+    page.close()
+    print(work, 'completion position passed')
+
+
 if __name__ == '__main__':
     server = subprocess.Popen(['node', '-e', SERVER, str(SOURCE)], cwd=ROOT,
                               stdout=subprocess.PIPE, text=True)
@@ -126,6 +172,8 @@ if __name__ == '__main__':
         origin = 'http://127.0.0.1:' + server.stdout.readline().strip() + '/'
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            for work in ['date', 'sunrise']:
+                check_completion_position(browser, origin, work)
             for work in ['omission', 'sunrise']:
                 check(browser, origin, work)
             check_audio_after_autoplay_denied(browser, origin)

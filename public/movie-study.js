@@ -70,9 +70,15 @@
       stopCaptionUpdates();renderCaptions(p,p.video.currentTime);
       samplePass(p);
       if(p.pass.finish(p.video.duration||p.scene.duration)){
-        const result=progress.complete(p.scene.id);renderControls(p);
+        const result=progress.complete(p.scene.id);
         if(!result.persisted)announce('視聴回数を保存できません。このブラウザの保存設定を確認してください。');
-        if(result.hidden){const position=visiblePlayers.indexOf(p),next=visiblePlayers[position+1]||visiblePlayers[position-1];applyFilter(selectedWork,next?.scene.id);announce(`${progressApi.limitFor(p.scene.id)}回聞いた会話を一覧から削除しました`);return;}
+        if(result.hidden){
+          // Cloud sync may have already advanced the feed and released p inside complete().
+          if(active===p.index)applyFilter(selectedWork,p.scene.id);
+          announce(`${progressApi.limitFor(p.scene.id)}回聞いた会話を一覧から削除しました`);
+          return;
+        }
+        renderControls(p);
       }
       p.pass.reset();
       if(repeat){p.video.currentTime=0;start(p);}
@@ -304,7 +310,12 @@
     players.forEach(p=>{p.section.hidden=!filter.matches(p.scene)||progress.hidden(p.scene.id);});
     visiblePlayers=players.filter(p=>!p.section.hidden);
     visiblePlayers.forEach((p,i)=>p.section.setAttribute('aria-label',`会話${i+1} ${p.scene.title}`));
-    const target=visiblePlayers.find(p=>p.scene.id===(sceneId||lastSceneByWork.get(key)))||visiblePlayers[0];
+    // Use the original scene order: the completed scene is no longer in visiblePlayers.
+    const requestedId=sceneId||lastSceneByWork.get(key);
+    const anchor=players.find(p=>p.scene.id===requestedId&&filter.matches(p.scene));
+    const target=anchor
+      ? visiblePlayers.find(p=>p.index>=anchor.index)||visiblePlayers.at(-1)
+      : visiblePlayers[0];
     active=-1;root.querySelector('.movie-empty')?.remove();if(target){feed.scrollTo({top:visiblePlayers.indexOf(target)*feed.clientHeight,behavior:'instant'});activate(target.index);}else{nearby.forEach(release);showCompleted();updateLocation();}
     try{localStorage.setItem(options.storageKey||'movie-study-work',key);}catch{}
   }
