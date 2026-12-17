@@ -385,7 +385,6 @@
     const action = button.dataset.action;
     if (action === 'close') close();
     else if(action==='listen'){close();if(location.pathname!=='/')location.assign('/');}
-    else if(action==='practice'){close();if(!location.pathname.endsWith('/sentence-game.html'))location.assign('/sentence-game.html');}
     else if (action === 'back') { mode = 'room'; render(); }
     else if (action === 'book') { mode = 'book'; sheet = ''; render(); }
     else if (['care','rules','records','species'].includes(action)) showSheet(action);

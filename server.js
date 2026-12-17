@@ -25,15 +25,14 @@ const SUPABASE_PREFS_TABLE = 'user_phrase_preferences';
 (async () => { await fs.ensureDir(SONGS_DIR); })();
 
 app.use(express.json({ limit: '256kb' }));
-app.get('/voice-practice.html', (req, res) => res.redirect(302, '/sentence-game.html'));
+app.get(['/voice-practice.html', '/sentence-game.html'], (req, res) => res.redirect(302, '/'));
 app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders(res, file) {
     if (/\.(html|js|css)$/.test(file)) res.set('Cache-Control', 'no-store');
   }
 }));
 app.use('/songs', express.static(SONGS_DIR));
-const petApi = require('./lib/pet-api').mountPetApi(app);
-require('./lib/sentence-game').mountSentenceGame(app, { petStore: petApi.store });
+require('./lib/pet-api').mountPetApi(app);
 require('./lib/pet-worker-launcher').startLocalWorker();
 
 app.get('/api/voices', (req, res) => {
