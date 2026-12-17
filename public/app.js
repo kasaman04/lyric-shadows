@@ -170,6 +170,7 @@ async function init() {
   loadHiddenPhrases();
   loadSavedPhrases();
   state.deviceId = loadDeviceId();
+  window.StudyCalendar?.initialize(state.deviceId);
   window.PetGame?.initialize(state.deviceId);
   window.MovieStudy?.initialize(state.deviceId);
   renderHome();

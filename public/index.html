@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="relative-phrases.css?v=card-repeat-20261106-1">
   <link rel="stylesheet" href="movie-study.css?v=wrap-20261217-1">
   <link rel="stylesheet" href="real-shorts.css?v=wrap-20261217-1">
-  <link rel="stylesheet" href="study-calendar.css?v=20261217-1">
+  <link rel="stylesheet" href="study-calendar.css?v=weekly-20261217-1">
 </head>
 <body>
   <div id="app"></div>
@@ -46,6 +46,28 @@
         </div>
       </div>
       <div class="calendar-paper">
+        <section class="week-card" aria-labelledby="weekHeading">
+          <div class="week-head">
+            <h3 id="weekHeading">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9.5 9.5 0 1 1-8-8M16.8 12A5.3 5.3 0 1 1 11.5 6.7M11.5 12 21 2.5M17 7V3.7L20 1v3h3l-3 3Z"/></svg>
+              <span>今週の目標</span>
+            </h3>
+            <div class="week-range">
+              <button type="button" class="week-prev" aria-label="前の週" hidden>‹</button>
+              <span></span>
+              <button type="button" class="week-next" aria-label="次の週" hidden>›</button>
+            </div>
+            <button type="button" class="week-edit" aria-haspopup="dialog">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.7 13.8 2a1.5 1.5 0 0 1 2.1 0l2.1 2.1a1.5 1.5 0 0 1 0 2.1L7.3 17 2 18Zm8.5-8.5 4.3 4.3"/></svg>編集
+            </button>
+          </div>
+          <div class="week-summary">
+            <p class="week-text"></p>
+            <span class="week-score" aria-live="polite"><strong>0</strong> / 7日</span>
+          </div>
+          <div class="week-days"></div>
+          <p class="week-status" role="status"></p>
+        </section>
         <div class="calendar-key">
           <span>1ドット ＝ 1日</span>
           <div class="calendar-types">
@@ -61,6 +83,30 @@
         </div>
       </div>
     </div>
+  </dialog>
+  <dialog id="goalPrompt" class="goal-modal" lang="ja" aria-labelledby="goalQuestion" aria-describedby="goalDay goalDescription">
+    <form method="dialog">
+      <p id="goalDay"></p>
+      <h3 id="goalQuestion"></h3>
+      <p id="goalDescription"></p>
+      <div class="goal-actions">
+        <button value="cancel" autofocus>NO</button>
+        <button value="confirm">✓ YES</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="goalEditor" class="goal-modal" lang="ja" aria-labelledby="goalEditorTitle">
+    <form method="dialog">
+      <h3 id="goalEditorTitle">今週の目標を編集</h3>
+      <p class="goal-plan">半年以内に英語で日常会話ができるようになる</p>
+      <p class="goal-routine">覚える → 口に出す → 会話で使う</p>
+      <textarea rows="3" aria-label="目標" maxlength="80" autofocus></textarea>
+      <button type="button" class="goal-reset">おすすめの目標に戻す</button>
+      <div class="goal-actions">
+        <button value="cancel">キャンセル</button>
+        <button value="confirm">保存</button>
+      </div>
+    </form>
   </dialog>
   <script src="listening-time.js?v=phrase-goal-30m-20261030-1"></script>
   <script src="pet-rules.js?v=no-daily-quota-20261118-1"></script>
@@ -78,8 +124,9 @@
   <script src="movie-study.js?v=wrap-20261217-1"></script>
   <script src="real-shorts-data.js?v=real-idioms-rotate-20261216-1"></script>
   <script src="real-shorts.js?v=real-patterns-20261216-1"></script>
-  <script src="study-calendar.js?v=20261217-1"></script>
-  <script src="app.js?v=home-compact-20261217-1"></script>
+  <script src="weekly-goals.js?v=20261217-1"></script>
+  <script src="study-calendar.js?v=weekly-20261217-1"></script>
+  <script src="app.js?v=weekly-20261217-1"></script>
   <script src="pull-refresh.js?v=refresh-live-time-20261020-1"></script>
   <script src="identity-sync.js?v=real-shorts-expanded-50-20261123-1"></script>
 </body>
