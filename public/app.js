@@ -170,7 +170,7 @@ async function init() {
   loadHiddenPhrases();
   loadSavedPhrases();
   state.deviceId = loadDeviceId();
-  window.StudyCalendar?.initialize(state.deviceId);
+  window.StudyCalendar?.initialize(state.deviceId, openCalendarLesson);
   window.PetGame?.initialize(state.deviceId);
   window.MovieStudy?.initialize(state.deviceId);
   renderHome();
@@ -274,21 +274,34 @@ function showHome() {
   if (returningFromMovie) document.querySelector('.home-tabs')?.scrollIntoView({ block: 'start' });
 }
 
-function showMovieStudy(work) {
+function openCalendarLesson(lesson, sceneId) {
+  if (lesson.category) {
+    state.phrasePack = 'すべて';
+    state.phraseCategory = lesson.category;
+    setHomeFilter('C');
+    document.getElementById('phraseFilterRow')?.scrollIntoView({ block: 'start' });
+  } else if (lesson.movie) {
+    showMovieStudy(lesson.movie, sceneId);
+  } else {
+    showRealShorts(lesson.work, sceneId);
+  }
+}
+
+function showMovieStudy(work, sceneId) {
   if (!window.MovieStudy) return;
   window.ConversationGame?.close();
   stopAudio(); stopPhrasePracticeAudio(); stopSongAudio();
   state.homeFilter = 'M';
   state.view = 'movies';
-  window.MovieStudy.open({ container: document.getElementById('app'), work, home: showHome });
+  window.MovieStudy.open({ container: document.getElementById('app'), work, sceneId, home: showHome });
 }
 
-function showRealShorts(work) {
+function showRealShorts(work, sceneId) {
   if (!window.RealShorts) return;
   window.ConversationGame?.close();
   stopAudio(); stopPhrasePracticeAudio(); stopSongAudio();
   state.homeFilter = 'R'; state.view = 'shorts';
-  window.RealShorts.open({ container: document.getElementById('app'), work, home: showHome });
+  window.RealShorts.open({ container: document.getElementById('app'), work, sceneId, home: showHome });
 }
 
 window.addEventListener('popstate', () => {

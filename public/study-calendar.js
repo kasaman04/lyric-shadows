@@ -42,7 +42,8 @@
   const monthDay = date => Number(date.slice(5, 7)) + '/' + Number(date.slice(8));
   const previous = card.querySelector('.week-prev');
   const next = card.querySelector('.week-next');
-  let store, week, offset = 0;
+  const lessonButton = card.querySelector('.week-lesson');
+  let store, week, openLesson, offset = 0;
 
   const days = Array.from(weekdays, (label, i) => {
     const button = document.createElement('button');
@@ -70,6 +71,42 @@
     return store.get('goals', week.dates[0]) ?? week.preset;
   }
 
+  function renderLesson() {
+    if (!week || !dialog.open) return;
+    lessonButton.hidden = true;
+    // A custom goal might be unrelated to this week's recommended exercise.
+    if (goal() !== week.preset) return;
+    const { lesson } = week;
+    let name, progress;
+    if (lesson.category) {
+      name = '会話フレーズ · ' + lesson.category;
+    } else {
+      let scenes;
+      if (lesson.movie) {
+        name = '映画 · ビフォア・サンセット';
+        scenes = window.MOVIE_SCENES.filter(scene => scene.id === lesson.sceneId);
+      } else {
+        const group = window.RealShorts.collection(lesson.work);
+        if (!group) return;
+        name = 'リアル · ' + group.title;
+        scenes = window.WeeklyGoals.lessonClips(lesson, group.scenes);
+      }
+      if (!scenes.length) return;
+      progress = window.MovieStudy.lessonProgress(scenes);
+    }
+    lessonButton.querySelector('.week-lesson-name').textContent = name;
+    lessonButton.querySelector('.week-lesson-progress').textContent = progress
+      ? (progress.watched === progress.total ? '✓ ' : '視聴 ') + progress.watched + '/' + progress.total + '本'
+      : '練習する';
+    lessonButton.disabled = !!progress && !progress.sceneId;
+    lessonButton.onclick = () => {
+      dialog.close();
+      openLesson(lesson, progress?.sceneId);
+    };
+    lessonButton.hidden = false;
+  }
+  window.addEventListener('movie-progress-change', renderLesson);
+
   function renderWeek() {
     if (!week || !dialog.open) return;
     const { dates, today, index } = week;
@@ -78,6 +115,7 @@
     previous.hidden = index <= 0;
     next.hidden = !offset;
     card.querySelector('.week-text').textContent = goal();
+    renderLesson();
     card.querySelector('.week-score strong').textContent = dates.filter(d => store.get('days', d)).length;
     card.querySelector('.week-status').textContent = store.message();
     days.forEach((button, i) => {
@@ -170,7 +208,10 @@
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('pageshow', refresh);
   window.StudyCalendar = {
-    initialize(id) { store = window.WeeklyGoals.createStore(id, renderWeek); },
+    initialize(id, onOpenLesson) {
+      store = window.WeeklyGoals.createStore(id, renderWeek);
+      openLesson = onOpenLesson;
+    },
     open
   };
 })();

@@ -197,6 +197,26 @@ html:has(#studyCalendar[open]) { overflow: hidden; }
 .week-score { white-space: nowrap; color: #516e68; font-size: clamp(11px, 3cqw, 14px); font-weight: 700; }
 .week-score strong { font-size: 1.5em; color: #12675d; }
 .week-days { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 -1.6cqw; }
+.week-card .week-lesson:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  width: 100%;
+  min-height: 38px;
+  margin: 0 0 2.4cqw;
+  padding: 1.7cqw 2.4cqw;
+  border-radius: 11px;
+  background: #dcefe6;
+  color: #105f56;
+  font-size: clamp(12px, 3.25cqw, 15px);
+  text-align: left;
+}
+.week-lesson-name { font-weight: 700; line-height: 1.4; }
+.week-lesson-progress { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.week-lesson svg { flex: none; }
+.week-lesson:disabled { cursor: default; }
+.week-lesson:disabled svg { display: none; }
+.week-lesson:enabled:hover { background: #cfe9dd; }
 .week-days button {
   display: grid;
   place-items: center;

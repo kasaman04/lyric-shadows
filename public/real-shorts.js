@@ -14,6 +14,10 @@
     {key:'pattern',title:'30型',sub:'30 CONVERSATION PATTERNS',description:'日常会話で使う30の型を、違う場面で2回ずつ聞き比べる。',matches:s=>s.category==='pattern'}
   ];
   window.RealShorts={
+    collection(key) {
+      const group = groups.find(g => g.key === key);
+      if (group) return { title: group.title, scenes: (window.REAL_SHORT_SCENES || []).filter(group.matches) };
+    },
     library(){return window.MovieStudy.library({scenes:window.REAL_SHORT_SCENES||[],collections:groups,portrait:true});},
     open(options){
       window.MovieStudy.open({...options,kind:'shorts',scenes:window.REAL_SHORT_SCENES||[],

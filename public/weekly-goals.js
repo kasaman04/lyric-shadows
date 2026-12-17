@@ -5,42 +5,53 @@
   const START = '2026-12-14'; // Monday of the first, partial week
   const start = Date.parse(START);
   const japanDay = now => new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+  // Ranges use the original library order, including clips hidden after repeated listening.
+  const real = (work, text, start = 0, end) => ({ work, text, start, end });
+  const phrase = (category, text) => ({ category, text });
   const plan = [
-    '毎日、フレーズ集から1つ覚えて声に出し、AIかオンライン英会話で使う',
-    '毎日、あいさつにひと言添えて、自分から英語で会話を始める',
-    '毎日、自己紹介を英語で30秒話して、相手にも1つ質問する',
-    '毎日、好きなものとその理由を英語で伝えて、相手の好みも聞く',
-    '毎日、今日の予定を英語で話して、相手の予定も聞く',
-    '毎日、昨日の出来事を英語で3文話して、質問に1つ答える',
-    '毎日、英語で相づちを打って、相手の話をもう少し詳しく聞く',
-    '毎日、英語で聞き返して、聞き取れた内容が合っているか確かめる',
-    '毎日、カフェで注文する練習をして、サイズや好みも英語で伝える',
-    '毎日、買い物の場面で値段を聞き、希望の色やサイズを英語で伝える',
-    '毎日、英語で道を聞き、教わった行き方を自分の言葉で確認する',
-    '毎日、タクシーで行き先を伝えて、料金か所要時間を英語で聞く',
-    '毎日、英語で友達を食事に誘って、時間と場所を一緒に決める',
-    '毎日、英語で誘いを断って、理由と別の候補日を伝える',
-    '毎日、困ったことを英語で説明して、相手に手助けを頼む',
-    '毎日、英語で授業の質問を1つして、答えを自分の言葉で言い直す',
-    '毎日、最近あったこととその時の気持ちを英語で1分話す',
-    '毎日、好きな曲や映画を英語で紹介して、相手のおすすめも聞く',
-    '毎日、身近な話題で自分の意見と理由を英語で話し、相手の意見を聞く',
-    '毎日、英語で相手の話に質問を2つ重ねて、3分間会話する',
-    '毎日、知らない単語を別の英語で説明しながら、5分間会話する',
-    '毎日、台本を見ずに英語で5分間、週末の過ごし方を話し合う',
-    '毎日、フィリピンで初めて会う人と英語で7分間話す練習をする',
-    '毎日、英語で話題を1回変えながら、日常の話を10分間続ける',
-    '毎日、英語で10分間会話し、言えなかったひと言を練習して使い直す',
-    '毎日、英語で質問と相づちを交え、台本なしで12分間会話する',
-    '毎日、AIかオンライン英会話で、台本を見ずに英語で15分間雑談する'
+    real('idiom', "「フレーズ」前半10本を一周。毎日1つ音読し、I'll pass. でAIの誘いを断って別の日を提案する。", 0, 10),
+    real('idiom', "後半10本で「フレーズ」全20本を一周。毎日1つ使い、It's not the end of the world. などで友達を励ます。", 10, 20),
+    real('pattern', '「30型」01〜05を各2本見る。毎日 It depends on … などを使って週末の予定を相談する。', 0, 10),
+    real('pattern', '「30型」06〜10を各2本見る。毎日 I used to …, but now … で昔と今の習慣を話し、相手にも聞く。', 10, 20),
+    real('pattern', "「30型」11〜15を各2本見る。毎日 I can't wait to … で留学先で楽しみなことを話す。", 20, 30),
+    real('pattern', '「30型」16〜20を各2本見る。毎日 How about we …? で友達を誘い、時間と場所を決める。', 30, 40),
+    real('pattern', '「30型」21〜25を各2本見る。毎日 I ended up …ing で予定と違う結果になった話をする。', 40, 50),
+    real('pattern', "26〜30で「30型」全60本を一周。毎日 What's your take on …? で意見を聞き、自分の考えも伝える。", 50, 60),
+    real('would-negative', "Would have の否定形10本を一周。毎日 I wouldn't have … で「自分ならしなかったこと」を話す。"),
+    real('would-question', 'Would have の疑問形10本を一周。毎日 What would you have done? と聞き、答えをさらに掘り下げる。'),
+    { movie: 'sunset', sceneId: 'sunset-vienna', text: '映画「あの日、ウィーンに来た？」をまねて、毎日 I would have … で待ち合わせに行けなかった日の話をする。' },
+    real('that', '関係代名詞 that の20本を一周。毎日 someone that … や something that … で人や物を説明し、当ててもらう。'),
+    real('omission', '関係代名詞の省略20本を一周。毎日 something I really want to do を使って留学中にしたいことを話す。'),
+    phrase('who', '「会話フレーズ」で who の会話を毎日2つ聞き、a friend who … で友達を1人紹介する。'),
+    phrase('where', 'where の会話を毎日2つ音読する。a place where … でお気に入りの店を紹介し、相手のおすすめも聞く。'),
+    phrase('how', 'how の会話を毎日2つ聞く。Show me how … と頼み、料理や勉強のやり方を教え合う。'),
+    phrase('as soon as', 'as soon as の会話を毎日2つ音読する。空港に着いたら何をするか、迎えに来る友達と相談する。'),
+    phrase('in case', 'in case の会話を毎日2つ聞く。雨や飛行機の遅れに備えて何を持っていくか英語で相談する。'),
+    phrase('even though', 'even though の会話を毎日2つ音読する。「忙しいのに続けていること」を話し、相手にも聞く。'),
+    real('street', '「街頭インタビュー」の質問に毎日1つ、動画を止めて自分の言葉で答える。AIにも同じ質問をして3分話す。'),
+    real('random', '「ランダムチャット」の質問を毎日1つまねる。What I like about … is … で趣味の話を5分続ける。'),
+    real('daily', '「日常の掛け合い」を毎日1本まねる。I was like … でそのときの自分の反応を伝え、5分間雑談する。'),
+    real('date', '「デート」の会話から毎日1つ質問を借りる。I respect that. で相手の考えを受け止め、初対面の会話を7分続ける。'),
+    real('pattern', '「30型」から毎日3つ選ぶ。Are you down for …? で誘い、英語で10分間、週末の旅行を計画する。', 30, 40),
+    real('would-question', "毎日 Would you have …? と質問し、I would have … と I wouldn't have … の両方を使って10分話す。"),
+    real('idiom', '毎日「フレーズ」から2つ、「30型」から2つ選び、台本なしで12分雑談する。言えなかったひと言を最後に言い直す。'),
+    real('pattern', '毎日「フレーズ」1つ・「30型」2つ・would have を使い、AIかオンライン英会話で台本なしで15分間雑談する。')
   ];
+
+  function lessonClips(lesson, scenes) {
+    const clips = scenes.slice(lesson.start, lesson.end);
+    // Offer the named example first, without changing swipe order in the player.
+    const mentioned = scene => lesson.text.includes(scene.title.replace(/^\d+\s+/, ''));
+    return clips.sort((a, b) => Number(mentioned(b)) - Number(mentioned(a)));
+  }
 
   function weekOf(now, offset = 0) {
     const today = japanDay(now);
     const index = Math.floor((Date.parse(today) - start) / (7 * DAY)) + offset;
     const dates = Array.from({ length: 7 }, (_, i) =>
       new Date(start + (7 * index + i) * DAY).toISOString().slice(0, 10));
-    return { today, index, dates, preset: plan[Math.max(0, Math.min(index, plan.length - 1))] };
+    const lesson = plan[Math.max(0, Math.min(index, plan.length - 1))];
+    return { today, index, dates, preset: lesson.text, lesson };
   }
 
   // Only merge the fields the user touched. A retry sets a date explicitly, never toggles it.
@@ -66,7 +77,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { applyChanges, weekOf };
+    module.exports = { applyChanges, weekOf, lessonClips };
     return;
   }
 
@@ -142,5 +153,5 @@
       }
     };
   }
-  window.WeeklyGoals = { weekOf, createStore };
+  window.WeeklyGoals = { weekOf, createStore, lessonClips };
 })();

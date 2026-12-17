@@ -100,7 +100,7 @@
     {key:'all',label:'すべての作品',matches:()=>true}
   ]).filter(filter=>scenes.some(filter.matches));
   const params=new URLSearchParams(location.search);
-  const requestedScene=scenes.find(scene=>scene.id===params.get('scene'));
+  const requestedScene=scenes.find(scene=>scene.id===(options.sceneId || params.get('scene')));
   let storedWork='';try{storedWork=localStorage.getItem(options.storageKey||'movie-study-work')||'';}catch{}
   const validWork=key=>filters.some(filter=>filter.key===key);
   let selectedWork=validWork(options.work)?options.work:validWork(params.get('work'))?params.get('work'):
@@ -445,5 +445,11 @@
     };
     return `<section class="home-library movie-library" aria-labelledby="${config.portrait?'real-shorts-library-title':'movie-library-title'}"><div class="section-heading"><div><p class="section-eyebrow">${config.portrait?'REAL CONVERSATIONS':'LEARN WITH MOVIES'}</p><h2 id="${config.portrait?'real-shorts-library-title':'movie-library-title'}">${config.portrait?'リアルな英会話で学ぶ':'映画の会話で学ぶ'}</h2></div><span>${scenes.filter(s=>!progress.hidden(s.id)).length}会話</span></div><p class="movie-library-intro">${config.portrait?'海外の人の自然な会話を、動画と英日字幕で。':'作品を選んで、動画と英日字幕で。'}最後まで聞くと1回。${target}回聞いた会話は一覧から自動で削除されます。</p><div class="movie-collection-grid">${collections.map(c=>card(c.key,c.title,c.sub,scenes.filter(c.matches),c.description)).join('')}</div></section>`;
   }
-  window.MovieStudy={open,close,library,initialize};
+  function lessonProgress(scenes) {
+    progress.refresh();
+    const unseen = scenes.filter(scene => !progress.count(scene.id));
+    const next = unseen[0] || scenes.find(scene => !progress.hidden(scene.id));
+    return { watched: scenes.length - unseen.length, total: scenes.length, sceneId: next?.id };
+  }
+  window.MovieStudy={open,close,library,initialize,lessonProgress};
 })();
