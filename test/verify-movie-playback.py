@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT if (ROOT / 'node_modules').is_dir() else ROOT.parent / '英語字幕'
 SERVER = r"""
 const source=process.argv[1], express=require(source+'/node_modules/express'), app=express();
-app.get('/',(req,res)=>res.send(`<!doctype html><meta charset="utf-8"><style>body{margin:0}</style>
+app.get('/',(req,res)=>res.send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
 <link rel="stylesheet" href="/movie-study.css"><link rel="stylesheet" href="/real-shorts.css">
 <div id="app"></div><script src="/pet-playback.js"></script><script src="/movie-study-data.js"></script>
 <script src="/movie-study-progress.js"></script><script src="/movie-study.js"></script>
@@ -120,6 +120,84 @@ def check_audio_after_autoplay_denied(browser, url):
     print('audible playback after a blocked autoplay passed')
 
 
+def check_circular_navigation(browser, url, work):
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url)
+    ids = page.evaluate("""work => {
+        const real = work === 'pattern';
+        const scenes = real ? REAL_SHORT_SCENES.filter(s => s.category === work) : MOVIE_SCENES;
+        // Include completed clips in the middle and at the end of the source list.
+        const visible = scenes.slice(0, -1).filter((s,i) => i < 2 || i >= scenes.length - 49);
+        const hidden = scenes.filter(s => !visible.includes(s));
+        localStorage.setItem(MovieStudyProgress.key, JSON.stringify(Object.fromEntries(
+            hidden.map(s => [s.id, MovieStudyProgress.limitFor(s.id)]))));
+        window.played = [];
+        document.addEventListener('playing', e => played.push(e.target.closest('.scene').dataset.scene), true);
+        (real ? RealShorts : MovieStudy).open({container: document.querySelector('#app'), work});
+        return visible.map(s => s.id);
+    }""", work)
+    session = page.context.new_cdp_session(page)
+    assert page.evaluate('innerWidth') == 390
+
+    def swipe(dy):
+        y = 200 if dy > 0 else 700
+        for i in range(11):
+            session.send('Input.dispatchTouchEvent', {
+                'type': 'touchStart' if i == 0 else 'touchMove',
+                'touchPoints': [{'x': 156, 'y': y + dy * i / 10}]
+            })
+            page.wait_for_timeout(22)
+        session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+
+    def check_position(index):
+        page.wait_for_function("""([id, index]) => {
+            const feed = document.querySelector('.feed'), section = document.querySelector('.scene.is-active');
+            const video = section?.querySelector('video');
+            return section?.dataset.scene === id && !video.paused && video.currentTime > .1 &&
+                Math.abs(feed.scrollTop - index*feed.clientHeight) < 1;
+        }""", arg=[ids[index], index], timeout=7000)
+        assert page.locator('.is-active .scene-index').inner_text() == f'{index + 1} / {len(ids)}'
+        assert parse_qs(urlsplit(page.url).query)['scene'] == [ids[index]]
+        assert page.locator('video').count() <= 3
+        assert page.evaluate("Array.from(document.querySelectorAll('video')).filter(v=>!v.paused).length") == 1
+
+    last = len(ids) - 1
+    check_position(0)
+    swipe(100)
+    check_position(last)
+    assert set(page.evaluate('played')) == {ids[0], ids[last]}
+    swipe(500)
+    check_position(last - 1)
+    swipe(-500)
+    check_position(last)
+    swipe(-100)
+    check_position(0)
+    swipe(-500)
+    check_position(1)
+    swipe(500)
+    check_position(0)
+    page.locator('.is-active .swipe-back').tap()
+    check_position(last)
+    page.locator('.is-active .swipe').tap()
+    check_position(0)
+    page.keyboard.press('ArrowUp')
+    check_position(last)
+    page.keyboard.press('ArrowDown')
+    check_position(0)
+    page.mouse.move(140, 250)
+    page.mouse.wheel(0, -120)
+    check_position(last)
+    page.mouse.down()
+    page.mouse.move(140, 155, steps=5)
+    page.mouse.up()
+    check_position(0)
+    assert not errors, errors
+    page.close()
+    print(work, 'circular swipes, taps, keyboard and mouse passed', flush=True)
+
+
 def check_completion_position(browser, url, work):
     """The cloud store can send a change notification inside complete()."""
     page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
@@ -158,6 +236,7 @@ def check_completion_position(browser, url, work):
             assert 'scene=' not in page.url
         else:
             assert active.get_attribute('data-scene') == target, page.url
+            assert active.locator('.swipe-nav').is_visible() == (page.locator('.scene:not([hidden])').count() > 1)
             params = parse_qs(urlsplit(page.url).query)
             assert params['scene'] == [target] and params['work'] == [work], page.url
             assert page.locator('.feed').evaluate('(e)=>Math.round(e.scrollTop/e.clientHeight)') == position
@@ -172,6 +251,8 @@ if __name__ == '__main__':
         origin = 'http://127.0.0.1:' + server.stdout.readline().strip() + '/'
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            for work in ['pattern', 'all']:
+                check_circular_navigation(browser, origin, work)
             for work in ['date', 'sunrise']:
                 check_completion_position(browser, origin, work)
             for work in ['omission', 'sunrise']:

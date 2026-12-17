@@ -145,7 +145,10 @@
       <nav class="actions" aria-label="会話の学習操作"><button type="button" class="action repeat on" aria-label="この会話をリピート" aria-pressed="true">${icons.repeat}<span class="action-label">リピート</span></button><button type="button" class="action translation" aria-label="字幕表示を切り替える"><span class="translation-symbol" aria-hidden="true">文A</span><span class="action-label mode-label">英日</span></button><button type="button" class="action save" aria-label="この会話を保存" aria-pressed="false"><span class="save-icon">${icons.save}</span><span class="action-label">保存</span></button></nav>
       <div class="scene-meta"><p class="watch-count" aria-live="polite"></p><p class="work-title"></p><h1 class="scene-title"></h1><p class="scene-description"></p></div>
       <div class="transport"><span class="time elapsed">0:00</span><input class="seek" type="range" min="0" max="${scene.duration}" step="0.05" value="0" aria-label="会話の再生位置"><span class="time duration">${format(Math.ceil(scene.duration))}</span><button type="button" class="rewind" aria-label="5秒戻る" title="5秒戻る">${icons.rewind}<span>5秒戻る</span></button>${isReal?'':`<button type="button" class="play" aria-label="一時停止">${icons.pause}</button>`}</div>
-      <button type="button" class="swipe">${index<scenes.length-1?icons.up:icons.down}<span class="swipe-text">${index<scenes.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span></button>`;
+      <nav class="swipe-nav" aria-label="会話の移動">
+        <button type="button" class="swipe-back" title="下にスワイプ">${icons.down}<span class="swipe-text"></span></button>
+        <button type="button" class="swipe" title="上にスワイプ">${icons.up}<span class="swipe-text"></span></button>
+      </nav>`;
     const video=q('video');
     // Register before movie handlers can rewind/repeat or detach the video.
     window.PetPlayback?.watch(video);
@@ -171,7 +174,8 @@
       playbackArea.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}};
     }
     listen(q('.seek'),'input',e=>{video.currentTime=Number(e.target.value);renderTime(player);});
-    q('.swipe').onclick=()=>{const position=visiblePlayers.indexOf(player);go(position<visiblePlayers.length-1?position+1:position-1);};
+    q('.swipe-back').onclick=()=>go(visiblePlayers.indexOf(player)-1);
+    q('.swipe').onclick=()=>go(visiblePlayers.indexOf(player)+1);
     listen(video,'timeupdate',()=>{samplePass(player);renderTime(player);});listen(video,'ended',()=>finishPass(player));listen(video,'seeking',()=>{samplePass(player);renderTime(player);});listen(video,'seeked',()=>{samplePass(player);renderCaptions(player,video.currentTime);});
     listen(video,'play',()=>{player.needsPlaybackGesture=false;samplePass(player);renderControls(player);startCaptionUpdates(player);});
     listen(video,'pause',()=>{
@@ -295,14 +299,16 @@
       prepare(other);
       const i=visiblePlayers.indexOf(other);
       other.q('.scene-index').textContent=`${i+1} / ${visiblePlayers.length}`;
-      other.q('.swipe').innerHTML=`${i<visiblePlayers.length-1?icons.up:icons.down}<span class="swipe-text">${i<visiblePlayers.length-1?'上にスワイプして次の会話へ':'下にスワイプして前の会話へ'}</span>`;
+      other.q('.swipe-nav').hidden=visiblePlayers.length<2;
+      other.q('.swipe-back .swipe-text').textContent=i===0?'最後の会話へ':'前の会話へ';
+      other.q('.swipe .swipe-text').textContent=i===visiblePlayers.length-1?'最初の会話へ':'次の会話へ';
     });
     lastSceneByWork.set(selectedWork,p.scene.id);updateLocation();
   }
   function updateLocation(){const url=new URL(location.href);url.searchParams.set('work',selectedWork);if(players[active])url.searchParams.set('scene',players[active].scene.id);else url.searchParams.delete('scene');url.searchParams.delete('song');const hash=options.playerHash||'movie-player';const entering=location.hash!=='#'+hash;url.hash=hash;history[entering?'pushState':'replaceState'](null,'',url);}
   function applyFilter(key,sceneId){
     if(!validWork(key))return;
-    clearTimeout(snapTimer);if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=null;pointerStart=null;
+    clearTimeout(snapTimer);if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=null;pointerStart=null;edgeTouch=null;
     selectedWork=key;workSelect.value=key;
     const filter=filters.find(filter=>filter.key===key);
     stopCaptionUpdates();
@@ -327,7 +333,66 @@
   listen(window,'storage',event=>{if(event.key===progressApi.key||event.key===`${progressApi.key}:cloud:${deviceId}`)refreshProgress();});
   listen(window,'movie-progress-change',refreshProgress);
   workSelect.addEventListener('change',()=>{applyFilter(workSelect.value);announce(`${filters.find(f=>f.key===selectedWork).label} · ${visiblePlayers.length}本`);});
-  function go(index){index=Math.max(0,Math.min(visiblePlayers.length-1,index));feed.scrollTo({top:index*feed.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  // Only manual navigation wraps. Never scroll through and play the intervening clips.
+  function go(index){
+    const count=visiblePlayers.length;
+    if(count<2)return;
+    const position=(index+count)%count;
+    const jump=index!==position||Math.abs(position-visiblePlayers.indexOf(players[active]))>1;
+    const instant=jump||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    feed.scrollTo({top:position*feed.clientHeight,behavior:instant?'instant':'smooth'});
+    if(instant)activate(visiblePlayers[position].index);
+  }
+  function edgeDirection(){
+    if(visiblePlayers.length<2)return 0;
+    if(feed.scrollTop<=1&&players[active]===visiblePlayers[0])return -1;
+    if(feed.scrollTop+feed.clientHeight>=feed.scrollHeight-1&&players[active]===visiblePlayers.at(-1))return 1;
+    return 0;
+  }
+  // Native scroll snapping handles the interior. Only catch outward gestures
+  // that start at an edge, so arriving there never skips the first or last clip.
+  let edgeTouch=null;
+  listen(feed,'touchstart',e=>{
+    edgeTouch=null;
+    if(e.touches.length!==1||e.target.closest('input,select'))return;
+    const direction=edgeDirection();
+    const touch=e.touches[0];
+    if(direction)edgeTouch={direction,x:touch.clientX,y:touch.clientY};
+  },{passive:true});
+  listen(feed,'touchmove',e=>{
+    if(!edgeTouch)return;
+    if(e.touches.length!==1){edgeTouch=null;return;}
+    // Stop native momentum at the boundary so it cannot swallow the next tap.
+    const touch=e.touches[0];
+    const distance=(edgeTouch.y-touch.clientY)*edgeTouch.direction;
+    if(distance<0){edgeTouch=null;return;}
+    if(distance>Math.abs(touch.clientX-edgeTouch.x)&&e.cancelable)e.preventDefault();
+  },{passive:false});
+  listen(feed,'touchcancel',()=>{edgeTouch=null;},{passive:true});
+  listen(feed,'touchend',e=>{
+    const start=edgeTouch;
+    edgeTouch=null;
+    if(!start||e.touches.length||edgeDirection()!==start.direction)return;
+    const touch=e.changedTouches[0];
+    const distance=(start.y-touch.clientY)*start.direction;
+    if(distance<50||distance<Math.abs(touch.clientX-start.x)*1.1)return;
+    if(e.cancelable)e.preventDefault();
+    go(start.direction<0?-1:visiblePlayers.length);
+  },{passive:false});
+  // Treat a wheel gesture and its momentum as one action at either boundary.
+  let lastWheel=-Infinity,wrappedWheel=false;
+  listen(feed,'wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const newGesture=e.timeStamp-lastWheel>180;
+    lastWheel=e.timeStamp;
+    if(newGesture)wrappedWheel=false;
+    if(wrappedWheel){if(e.cancelable)e.preventDefault();return;}
+    const direction=edgeDirection();
+    if(!newGesture||!direction||Math.sign(e.deltaY)!==direction)return;
+    if(e.cancelable)e.preventDefault();
+    wrappedWheel=true;
+    go(direction<0?-1:visiblePlayers.length);
+  },{passive:false});
   listen(feed,'scroll',()=>{clearTimeout(snapTimer);snapTimer=setTimeout(()=>{const top=Math.round(feed.scrollTop/feed.clientHeight)*feed.clientHeight;if(Math.abs(feed.scrollTop-top)>1)feed.scrollTo({top,behavior:'smooth'});},160);if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=null;const p=visiblePlayers[Math.round(feed.scrollTop/feed.clientHeight)];if(p)activate(p.index);});},{passive:true});
   listen(feed,'pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button:not(.playback-area),input,a,select'))return;pointerStart={x:e.clientX,y:e.clientY};});
   listen(window,'pointerup',e=>{if(!pointerStart)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dy)>=60&&Math.abs(dy)>Math.abs(dx)*1.1){suppressClickUntil=Date.now()+400;go(visiblePlayers.indexOf(players[active])+(dy<0?1:-1));}});

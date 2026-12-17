@@ -4,7 +4,7 @@
 .movie-study button,.movie-study input{font:inherit}
 .movie-study button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .movie-study button:focus-visible,.movie-study [role=button]:focus-visible,.movie-study input:focus-visible{outline:2px solid #ffed9f;outline-offset:4px}
-.movie-study .feed{width:100%;max-width:min(480px,56.25dvh);height:100dvh;margin:auto;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y;background:#1b181b}
+.movie-study .feed{width:100%;max-width:min(480px,56.25dvh);height:100dvh;margin:auto;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:none;scrollbar-width:none;touch-action:pan-y;background:#1b181b}
 .movie-study .feed::-webkit-scrollbar{display:none}
 .movie-study .scene{position:relative;isolation:isolate;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;user-select:none}
 .movie-study .scene::before{content:"";position:absolute;z-index:-2;inset:-60px;background-image:var(--poster);background-position:center;background-size:cover;filter:blur(28px) brightness(.42);transform:scale(1.18)}
@@ -44,8 +44,10 @@
 .movie-study .rewind{width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;border:1px solid #a7a0a4;border-radius:10px;background:#100e1122}
 .movie-study .rewind svg{width:22px;height:22px}
 .movie-study .rewind span{font-size:9px;line-height:12px;white-space:nowrap}
-.movie-study .swipe{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));left:30px;right:30px;display:flex;align-items:center;flex-direction:column;gap:3px;border:0;background:none;min-height:45px;padding:0}
-.movie-study .swipe svg{width:25px;height:25px}
+.movie-study .swipe-nav{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));left:18px;right:18px}
+.movie-study .swipe-nav:not([hidden]){display:flex;align-items:center}
+.movie-study .swipe-nav button{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:0;background:none;min-height:45px;padding:0}
+.movie-study .swipe-nav svg{width:23px;height:23px}
 .movie-study .swipe-text{font-size:13px;letter-spacing:.01em;white-space:nowrap}
 .movie-study svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .movie-study .notice{position:fixed;z-index:5;top:max(75px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);padding:9px 15px;border-radius:30px;background:#161317e8;box-shadow:0 2px 14px #0004;color:#fff;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;max-width:90vw;text-align:center}
@@ -83,8 +85,9 @@
 .movie-study .work-title{font-size:15px}
 .movie-study .scene-title{font-size:13px}
 .movie-study .scene-description{font-size:10px}
-.movie-study .swipe{gap:0;min-height:34px;bottom:7px}
-.movie-study .swipe svg{width:20px;height:20px}
+.movie-study .swipe-nav{bottom:7px}
+.movie-study .swipe-nav button{gap:0;min-height:36px}
+.movie-study .swipe-nav svg{width:20px;height:20px}
 .movie-study .transport{bottom:10%;gap:6px}
 .movie-study .swipe-text{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.movie-study *{scroll-behavior:auto!important;transition:none!important}}
