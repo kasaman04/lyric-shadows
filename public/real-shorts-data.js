@@ -9277,30 +9277,30 @@ window.REAL_SHORT_SCENES = [
     "targetPhrase": "something I can really put my finger on"
   },
   {
-    "id": "real-pattern-01",
+    "id": "real-pattern-61",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Elkhorn",
+    "displayWork": "30型 · A Harvest Wedding",
     "title": "01　I'd say …",
     "description": "私の感覚では〜かな",
-    "duration": 3.43,
-    "source": "https://clip.cafe/elkhorn-2024/i-rsquo-d-say/",
-    "sourceStart": 0.48,
-    "sourceEnd": 3.91,
-    "creator": "Elkhorn",
-    "sourceVideoId": "cc-0263285f",
+    "duration": 3.31,
+    "source": "https://clip.cafe/a-harvest-wedding-2017/yeah-id-say-so/",
+    "sourceStart": 1.21,
+    "sourceEnd": 4.52,
+    "creator": "A Harvest Wedding",
+    "sourceVideoId": "cc-9a0438a0",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-01.mp4",
-    "poster": "/real-shorts/posters/real-pattern-01.jpg",
+    "video": "/real-shorts/media/real-pattern-61.mp4",
+    "poster": "/real-shorts/posters/real-pattern-61.jpg",
     "captions": [
       {
-        "id": "real-pattern-01-cue-001",
+        "id": "real-pattern-61-cue-001",
         "start": 0,
-        "end": 3.43,
-        "speechText": "I'd say you're right.",
+        "end": 3.31,
+        "speechText": "Yeah, I'd say so.",
         "language": "en",
-        "en": "I'd say you're right.",
-        "ja": "君の言うとおりだと思うよ。",
+        "en": "Yeah, I'd say so.",
+        "ja": "うん、そうだと思うよ。",
         "highlights": {
           "en": [
             "I'd say"
@@ -9314,36 +9314,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-02",
+    "id": "real-pattern-62",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · V.C. Andrews' Ruby",
+    "displayWork": "30型 · Sexy Beast",
     "title": "01　I'd say …",
     "description": "私の感覚では〜かな",
-    "duration": 2.51,
-    "source": "https://clip.cafe/and-v-c-andrews-landry-familyand-v-c-andrews-ruby-2021/probably-id-say-1-000/",
-    "sourceStart": 1.31,
-    "sourceEnd": 3.82,
-    "creator": "V.C. Andrews' Ruby",
-    "sourceVideoId": "cc-593eb72d",
+    "duration": 3.14,
+    "source": "https://clip.cafe/sexy-beast-2024/id-say-a-lot/",
+    "sourceStart": 0.14,
+    "sourceEnd": 3.28,
+    "creator": "Sexy Beast",
+    "sourceVideoId": "cc-9b596dde",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-02.mp4",
-    "poster": "/real-shorts/posters/real-pattern-02.jpg",
+    "video": "/real-shorts/media/real-pattern-62.mp4",
+    "poster": "/real-shorts/posters/real-pattern-62.jpg",
     "captions": [
       {
-        "id": "real-pattern-02-cue-001",
+        "id": "real-pattern-62-cue-001",
         "start": 0,
-        "end": 2.51,
-        "speechText": "Probably, I'd say a thousand dollars.",
+        "end": 3.14,
+        "speechText": "I'd say a lot.",
         "language": "en",
-        "en": "Probably, I'd say a thousand dollars.",
-        "ja": "たぶん1,000ドルくらいかな。",
+        "en": "I'd say a lot.",
+        "ja": "かなりの量だと思う。",
         "highlights": {
           "en": [
             "I'd say"
           ],
           "ja": [
-            "くらいかな"
+            "だと思う"
           ]
         }
       }
@@ -9351,42 +9351,70 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-03",
+    "id": "real-pattern-63",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Chosen",
+    "displayWork": "30型 · Chad",
     "title": "02　It depends on …",
     "description": "〜次第だよ",
-    "duration": 5.71,
-    "source": "https://clip.cafe/the-chosen-2019/it-depends-on-he-is/",
-    "sourceStart": 0.25,
-    "sourceEnd": 5.96,
-    "creator": "The Chosen",
-    "sourceVideoId": "cc-7f202fb9",
+    "duration": 3.52,
+    "source": "https://clip.cafe/chad-2021/i-mean-depends-on-what-tell-me/",
+    "sourceStart": 1.42,
+    "sourceEnd": 4.94,
+    "creator": "Chad",
+    "sourceVideoId": "cc-c3273b1e",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-03.mp4",
-    "poster": "/real-shorts/posters/real-pattern-03.jpg",
+    "video": "/real-shorts/media/real-pattern-63.mp4",
+    "poster": "/real-shorts/posters/real-pattern-63.jpg",
     "captions": [
       {
-        "id": "real-pattern-03-cue-001",
+        "id": "real-pattern-63-cue-001",
         "start": 0,
-        "end": 2.55,
-        "speechText": "What else? What could be worse than that?",
+        "end": 3.52,
+        "speechText": "I mean, it depends on what you tell me.",
         "language": "en",
-        "en": "What else? What could be worse than that?",
-        "ja": "ほかに何が？ それより悪いことって？"
-      },
-      {
-        "id": "real-pattern-03-cue-002",
-        "start": 2.55,
-        "end": 5.71,
-        "speechText": "It depends on who he is.",
-        "language": "en",
-        "en": "It depends on who he is.",
-        "ja": "彼が誰かによるね。",
+        "en": "I mean, it depends on what you tell me.",
+        "ja": "まあ、君が何を話してくれるか次第だよ。",
         "highlights": {
           "en": [
-            "It depends on"
+            "it depends on"
+          ],
+          "ja": [
+            "次第だよ"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-64",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · A Tiny Home Christmas",
+    "title": "02　It depends on …",
+    "description": "〜次第だよ",
+    "duration": 3.51,
+    "source": "https://clip.cafe/a-tiny-home-christmas-2022/well-depends-on-who-youre-asking/",
+    "sourceStart": 0.42,
+    "sourceEnd": 3.93,
+    "creator": "A Tiny Home Christmas",
+    "sourceVideoId": "cc-b3b27def",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-64.mp4",
+    "poster": "/real-shorts/posters/real-pattern-64.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-64-cue-001",
+        "start": 0,
+        "end": 3.51,
+        "speechText": "Well, it depends on who you're asking.",
+        "language": "en",
+        "en": "Well, it depends on who you're asking.",
+        "ja": "まあ、誰に聞くかによるね。",
+        "highlights": {
+          "en": [
+            "it depends on"
           ],
           "ja": [
             "によるね"
@@ -9397,104 +9425,30 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-04",
+    "id": "real-pattern-65",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Britain’s Most Evil Killers",
-    "title": "02　It depends on …",
-    "description": "〜次第だよ",
-    "duration": 3.34,
-    "source": "https://clip.cafe/britain-rsquo-s-most-evil-killers-2017/it-depends-on-all-sorts-of-factors/",
-    "sourceStart": 0.78,
-    "sourceEnd": 4.12,
-    "creator": "Britain’s Most Evil Killers",
-    "sourceVideoId": "cc-56889a22",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-04.mp4",
-    "poster": "/real-shorts/posters/real-pattern-04.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-04-cue-001",
-        "start": 0,
-        "end": 3.34,
-        "speechText": "It depends on all sorts of factors.",
-        "language": "en",
-        "en": "It depends on all sorts of factors.",
-        "ja": "いろんな条件によります。",
-        "highlights": {
-          "en": [
-            "It depends on"
-          ],
-          "ja": [
-            "によります"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-05",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Free Meek",
+    "displayWork": "30型 · Black Widow Murders",
     "title": "03　… and stuff like that",
     "description": "〜とか、そういうの",
-    "duration": 3.04,
-    "source": "https://clip.cafe/free-meek-2019/he-knew-all-the-celebrities-and-stuff-like-that/",
-    "sourceStart": 0.74,
-    "sourceEnd": 3.78,
-    "creator": "Free Meek",
-    "sourceVideoId": "cc-5b92c20f",
+    "duration": 3.3,
+    "source": "https://clip.cafe/black-widow-murders-2022/went-out-bars-and-stuff-like-that/",
+    "sourceStart": 0.58,
+    "sourceEnd": 3.88,
+    "creator": "Black Widow Murders",
+    "sourceVideoId": "cc-ea41a09c",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-05.mp4",
-    "poster": "/real-shorts/posters/real-pattern-05.jpg",
+    "video": "/real-shorts/media/real-pattern-65.mp4",
+    "poster": "/real-shorts/posters/real-pattern-65.jpg",
     "captions": [
       {
-        "id": "real-pattern-05-cue-001",
+        "id": "real-pattern-65-cue-001",
         "start": 0,
-        "end": 3.04,
-        "speechText": "Uh, he knew all the celebrities and stuff like that.",
+        "end": 3.3,
+        "speechText": "Went out to bars and stuff like that.",
         "language": "en",
-        "en": "Uh, he knew all the celebrities and stuff like that.",
-        "ja": "彼は有名人とか、その辺の人たちとみんな知り合いだった。",
-        "highlights": {
-          "en": [
-            "and stuff like that"
-          ],
-          "ja": [
-            "とか、その辺の人たち"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-06",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Legacy: The True Story of the LA Lakers",
-    "title": "03　… and stuff like that",
-    "description": "〜とか、そういうの",
-    "duration": 3.55,
-    "source": "https://clip.cafe/legacy-the-true-story-of-the-la-lakers-2022/you-know-going-basketball-games-stuff-like-that/",
-    "sourceStart": 0.77,
-    "sourceEnd": 4.32,
-    "creator": "Legacy: The True Story of the LA Lakers",
-    "sourceVideoId": "cc-083b724d",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-06.mp4",
-    "poster": "/real-shorts/posters/real-pattern-06.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-06-cue-001",
-        "start": 0,
-        "end": 3.55,
-        "speechText": "You know, going to basketball games and stuff like that.",
-        "language": "en",
-        "en": "You know, going to basketball games and stuff like that.",
-        "ja": "ほら、バスケの試合を見に行くとか、そんな感じ。",
+        "en": "Went out to bars and stuff like that.",
+        "ja": "飲みに出かけるとか、そんな感じだったよ。",
         "highlights": {
           "en": [
             "and stuff like that"
@@ -9508,30 +9462,106 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-07",
+    "id": "real-pattern-66",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Minx",
-    "title": "04　Just because … doesn't mean …",
-    "description": "〜だからといって…とは限らない",
-    "duration": 3.72,
-    "source": "https://clip.cafe/minx-2022/just-something-is-popular-doesnt-mean-its-bad/",
-    "sourceStart": 0.48,
-    "sourceEnd": 4.2,
-    "creator": "Minx",
-    "sourceVideoId": "cc-08a154f6",
+    "displayWork": "30型 · The Gabby Petito Story",
+    "title": "03　… and stuff like that",
+    "description": "〜とか、そういうの",
+    "duration": 3.31,
+    "source": "https://clip.cafe/the-gabby-petito-story-2022/like-the-dancing-the-makeovers-stuff-like-that/",
+    "sourceStart": 1.17,
+    "sourceEnd": 4.48,
+    "creator": "The Gabby Petito Story",
+    "sourceVideoId": "cc-37afbaf3",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-07.mp4",
-    "poster": "/real-shorts/posters/real-pattern-07.jpg",
+    "video": "/real-shorts/media/real-pattern-66.mp4",
+    "poster": "/real-shorts/posters/real-pattern-66.jpg",
     "captions": [
       {
-        "id": "real-pattern-07-cue-001",
+        "id": "real-pattern-66-cue-001",
         "start": 0,
-        "end": 3.72,
-        "speechText": "Just because something is popular doesn't mean it's bad.",
+        "end": 3.31,
+        "speechText": "Like, the dancing and the makeovers and stuff like that.",
         "language": "en",
-        "en": "Just because something is popular doesn't mean it's bad.",
-        "ja": "人気があるからって、悪いとは限らないよ。",
+        "en": "Like, the dancing and the makeovers and stuff like that.",
+        "ja": "ほら、ダンスやイメチェンとか、そういうの。",
+        "highlights": {
+          "en": [
+            "and stuff like that"
+          ],
+          "ja": [
+            "とか、そういうの"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-67",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Scarlett",
+    "title": "04　Just because … doesn't mean …",
+    "description": "〜だからといって…とは限らない",
+    "duration": 4.44,
+    "source": "https://clip.cafe/scarlett-2020/just-he-speeds-up-doesnt-mean-i-have-to/",
+    "sourceStart": 0.63,
+    "sourceEnd": 5.07,
+    "creator": "Scarlett",
+    "sourceVideoId": "cc-a1fd7b95",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-67.mp4",
+    "poster": "/real-shorts/posters/real-pattern-67.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-67-cue-001",
+        "start": 0,
+        "end": 4.44,
+        "speechText": "Just because he speeds up doesn't mean I have to.",
+        "language": "en",
+        "en": "Just because he speeds up doesn't mean I have to.",
+        "ja": "彼がスピードを上げたからって、私までそうする必要はないわ。",
+        "highlights": {
+          "en": [
+            "Just because",
+            "doesn't mean"
+          ],
+          "ja": [
+            "からって",
+            "必要はないわ"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-68",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Woody Woodpecker Goes to Camp",
+    "title": "04　Just because … doesn't mean …",
+    "description": "〜だからといって…とは限らない",
+    "duration": 3.82,
+    "source": "https://clip.cafe/woody-woodpecker-goes-camp-2024/just-youre-good-at-math-orson-doesnt-mean-i-am/",
+    "sourceStart": 0.62,
+    "sourceEnd": 4.44,
+    "creator": "Woody Woodpecker Goes to Camp",
+    "sourceVideoId": "cc-eb84aa5b",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-68.mp4",
+    "poster": "/real-shorts/posters/real-pattern-68.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-68-cue-001",
+        "start": 0,
+        "end": 3.82,
+        "speechText": "Just because you're good at math, Orson, doesn't mean I am.",
+        "language": "en",
+        "en": "Just because you're good at math, Orson, doesn't mean I am.",
+        "ja": "オーソン、君が算数が得意だからって、僕も得意とは限らないよ。",
         "highlights": {
           "en": [
             "Just because",
@@ -9547,75 +9577,73 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-08",
+    "id": "real-pattern-69",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Dr. Seuss' The Grinch Musical",
-    "title": "04　Just because … doesn't mean …",
-    "description": "〜だからといって…とは限らない",
-    "duration": 3.3,
-    "source": "https://clip.cafe/dr-seuss-the-grinch-musical-2020/just-he-looks/",
-    "sourceStart": 3.22,
-    "sourceEnd": 6.52,
-    "creator": "Dr. Seuss' The Grinch Musical",
-    "sourceVideoId": "cc-0aec4d57",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-08.mp4",
-    "poster": "/real-shorts/posters/real-pattern-08.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-08-cue-001",
-        "start": 0,
-        "end": 3.3,
-        "speechText": "Just because he looks different doesn't mean he's bad.",
-        "language": "en",
-        "en": "Just because he looks different doesn't mean he's bad.",
-        "ja": "見た目が違うからって、悪い人とは限らないよ。",
-        "highlights": {
-          "en": [
-            "Just because",
-            "doesn't mean"
-          ],
-          "ja": [
-            "からって",
-            "とは限らないよ"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-09",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Nature of Love",
+    "displayWork": "30型 · Dead Wrong",
     "title": "05　Not necessarily",
     "description": "必ずしもそうとは限らない",
-    "duration": 2.88,
-    "source": "https://clip.cafe/nature-of-love-2020/well-thats-not-necessarily-true/",
-    "sourceStart": 0.08,
-    "sourceEnd": 2.96,
-    "creator": "Nature of Love",
-    "sourceVideoId": "cc-034bb8cd",
+    "duration": 4.1,
+    "source": "https://clip.cafe/dead-wrong-2024/not-necessarily-no/",
+    "sourceStart": 0.48,
+    "sourceEnd": 4.58,
+    "creator": "Dead Wrong",
+    "sourceVideoId": "cc-8ea2e7f8",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-09.mp4",
-    "poster": "/real-shorts/posters/real-pattern-09.jpg",
+    "video": "/real-shorts/media/real-pattern-69.mp4",
+    "poster": "/real-shorts/posters/real-pattern-69.jpg",
     "captions": [
       {
-        "id": "real-pattern-09-cue-001",
+        "id": "real-pattern-69-cue-001",
         "start": 0,
-        "end": 2.88,
-        "speechText": "Well, that's not necessarily true.",
+        "end": 4.1,
+        "speechText": "Not necessarily, no.",
         "language": "en",
-        "en": "Well, that's not necessarily true.",
-        "ja": "うーん、必ずしもそうとは限らないよ。",
+        "en": "Not necessarily, no.",
+        "ja": "いや、そうとも限らないよ。",
+        "highlights": {
+          "en": [
+            "Not necessarily"
+          ],
+          "ja": [
+            "そうとも限らない"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-70",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Castaways",
+    "title": "05　Not necessarily",
+    "description": "必ずしもそうとは限らない",
+    "duration": 3.82,
+    "source": "https://clip.cafe/castaways-2023/not-necessarily-you-never-know/",
+    "sourceStart": 0.33,
+    "sourceEnd": 4.15,
+    "creator": "Castaways",
+    "sourceVideoId": "cc-4a02952f",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-70.mp4",
+    "poster": "/real-shorts/posters/real-pattern-70.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-70-cue-001",
+        "start": 0,
+        "end": 3.82,
+        "speechText": "Hmm, not necessarily, but you never know.",
+        "language": "en",
+        "en": "Hmm, not necessarily, but you never know.",
+        "ja": "うーん、そうとは限らないけど、どうなるかわからないよ。",
         "highlights": {
           "en": [
             "not necessarily"
           ],
           "ja": [
-            "必ずしもそうとは限らない"
+            "そうとは限らない"
           ]
         }
       }
@@ -9623,120 +9651,85 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-10",
+    "id": "real-pattern-71",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · I'm Sorry",
-    "title": "05　Not necessarily",
-    "description": "必ずしもそうとは限らない",
-    "duration": 4.25,
-    "source": "https://clip.cafe/im-sorry-2017/not-necessarily-s5/",
-    "sourceStart": 0.1,
-    "sourceEnd": 4.35,
-    "creator": "I'm Sorry",
-    "sourceVideoId": "cc-ccf4494b",
+    "displayWork": "30型 · Addiction Policy Forum",
+    "title": "06　I have a brain / body that …",
+    "description": "自分の性質や体の特徴を話す",
+    "duration": 6.93,
+    "source": "https://www.youtube.com/watch?v=TXuTZkcrlNE&t=102s",
+    "sourceStart": 102.19,
+    "sourceEnd": 109.12,
+    "creator": "Addiction Policy Forum",
+    "sourceVideoId": "TXuTZkcrlNE",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-10.mp4",
-    "poster": "/real-shorts/posters/real-pattern-10.jpg",
+    "video": "/real-shorts/media/real-pattern-71.mp4",
+    "poster": "/real-shorts/posters/real-pattern-71.jpg",
     "captions": [
       {
-        "id": "real-pattern-10-cue-001",
+        "id": "real-pattern-71-cue-001",
         "start": 0,
-        "end": 2.9,
-        "speechText": "Constant lipstick and getting fed in bed?",
+        "end": 2.37,
+        "speechText": "I have a grown-up brain that is well developed...",
         "language": "en",
-        "en": "Constant lipstick and getting fed in bed?",
-        "ja": "いつも口紅を塗って、ベッドで食べさせてもらうの？"
+        "en": "I have a grown-up brain that is well developed...",
+        "ja": "私の大人の脳は十分に発達していて、",
+        "highlights": {
+          "en": [
+            "I have a",
+            "brain that"
+          ],
+          "ja": [
+            "私の",
+            "脳は"
+          ]
+        }
       },
       {
-        "id": "real-pattern-10-cue-002",
-        "start": 2.9,
-        "end": 4.25,
-        "speechText": "Um, not necessarily.",
+        "id": "real-pattern-71-cue-002",
+        "start": 2.37,
+        "end": 6.93,
+        "speechText": "And, um, is not in that fast-growing, fast-paced, um, growth period.",
         "language": "en",
-        "en": "Um, not necessarily.",
-        "ja": "うーん、そうとも限らないね。",
-        "highlights": {
-          "en": [
-            "not necessarily"
-          ],
-          "ja": [
-            "そうとも限らないね"
-          ]
-        }
+        "en": "And, um, is not in that fast-growing, fast-paced, um, growth period.",
+        "ja": "もう急成長する時期は過ぎています。"
       }
     ],
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-11",
+    "id": "real-pattern-72",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Big Think",
+    "displayWork": "30型 · Funny Or Die",
     "title": "06　I have a brain / body that …",
     "description": "自分の性質や体の特徴を話す",
-    "duration": 4.8,
-    "source": "https://www.youtube.com/watch?v=TP1239z83KU&t=277s",
-    "sourceStart": 277.1,
-    "sourceEnd": 281.9,
-    "creator": "Big Think",
-    "sourceVideoId": "TP1239z83KU",
+    "duration": 2.64,
+    "source": "https://www.youtube.com/watch?v=0oIgMcw0T1U&t=201s",
+    "sourceStart": 201.22,
+    "sourceEnd": 203.86,
+    "creator": "Funny Or Die",
+    "sourceVideoId": "0oIgMcw0T1U",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-11.mp4",
-    "poster": "/real-shorts/posters/real-pattern-11.jpg",
+    "video": "/real-shorts/media/real-pattern-72.mp4",
+    "poster": "/real-shorts/posters/real-pattern-72.jpg",
     "captions": [
       {
-        "id": "real-pattern-11-cue-001",
+        "id": "real-pattern-72-cue-001",
         "start": 0,
-        "end": 4.8,
-        "speechText": "I have a brain that is… tends toward the creative and the imaginative.",
+        "end": 2.64,
+        "speechText": "I have a body that needs to be brought to water every day.",
         "language": "en",
-        "en": "I have a brain that is… tends toward the creative and the imaginative.",
-        "ja": "私はどちらかというと創造力や想像力を働かせるタイプです。",
-        "highlights": {
-          "en": [
-            "I have a brain that"
-          ],
-          "ja": [
-            "私はどちらかというと",
-            "タイプです"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-12",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Just Between Us",
-    "title": "06　I have a brain / body that …",
-    "description": "自分の性質や体の特徴を話す",
-    "duration": 4.54,
-    "source": "https://www.youtube.com/watch?v=UV7FaQ1XCOU&t=157s",
-    "sourceStart": 157.72,
-    "sourceEnd": 162.26,
-    "creator": "Just Between Us",
-    "sourceVideoId": "UV7FaQ1XCOU",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-12.mp4",
-    "poster": "/real-shorts/posters/real-pattern-12.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-12-cue-001",
-        "start": 0,
-        "end": 4.54,
-        "speechText": "I have a body that I work out five times a week, and I'd like someone to notice.",
-        "language": "en",
-        "en": "I have a body that I work out five times a week, and I'd like someone to notice.",
-        "ja": "週5日も体を鍛えてるんだから、誰かに気づいてほしいよ。",
+        "en": "I have a body that needs to be brought to water every day.",
+        "ja": "僕は毎日水を浴びないとダメな体質なんだ。",
         "highlights": {
           "en": [
             "I have a body that"
           ],
           "ja": [
-            "体を鍛えてるんだから"
+            "僕は",
+            "体質なんだ"
           ]
         }
       }
@@ -9744,36 +9737,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-13",
+    "id": "real-pattern-73",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Impact x Nightline",
+    "displayWork": "30型 · This Is Paris",
     "title": "07　I was like, “…”",
     "description": "そのとき「〜」って思った、言った",
-    "duration": 3.91,
-    "source": "https://clip.cafe/impact-x-nightline-2022/i-like-oh-god-really/",
-    "sourceStart": 0.61,
-    "sourceEnd": 4.52,
-    "creator": "Impact x Nightline",
-    "sourceVideoId": "cc-df7a29d4",
+    "duration": 4.36,
+    "source": "https://clip.cafe/this-is-paris-2020/i-was-like-oh-god-like-im-not-alone/",
+    "sourceStart": 0.92,
+    "sourceEnd": 5.28,
+    "creator": "This Is Paris",
+    "sourceVideoId": "cc-e774ddd3",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-13.mp4",
-    "poster": "/real-shorts/posters/real-pattern-13.jpg",
+    "video": "/real-shorts/media/real-pattern-73.mp4",
+    "poster": "/real-shorts/posters/real-pattern-73.jpg",
     "captions": [
       {
-        "id": "real-pattern-13-cue-001",
+        "id": "real-pattern-73-cue-001",
         "start": 0,
-        "end": 3.91,
-        "speechText": "I was like, “Oh my God, really?!”.",
+        "end": 4.36,
+        "speechText": "I was like, “Oh my God, like, I'm not alone.”.",
         "language": "en",
-        "en": "I was like, “Oh my God, really?!”.",
-        "ja": "「えっ、うそ、ほんとに？！」ってなったの。",
+        "en": "I was like, “Oh my God, like, I'm not alone.”.",
+        "ja": "「うそ、私だけじゃないんだ」って思ったの。",
         "highlights": {
           "en": [
             "I was like"
           ],
           "ja": [
-            "ってなったの"
+            "って思ったの"
           ]
         }
       }
@@ -9781,36 +9774,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-14",
+    "id": "real-pattern-74",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Tom Segura: Sledgehammer",
+    "displayWork": "30型 · Happy Happy Joy Joy: The Ren & Stimpy Story",
     "title": "07　I was like, “…”",
     "description": "そのとき「〜」って思った、言った",
-    "duration": 3.32,
-    "source": "https://clip.cafe/tom-segura-sledgehammer-2023/i-like-hellip-s1/",
-    "sourceStart": 4.65,
-    "sourceEnd": 7.97,
-    "creator": "Tom Segura: Sledgehammer",
-    "sourceVideoId": "cc-7e4e6519",
+    "duration": 2.9,
+    "source": "https://clip.cafe/happy-happy-joy-joy-the-ren-and-stimpy-story-2020/i-like-whoa-they-all-went-flying-i-like-eureka/",
+    "sourceStart": 2.65,
+    "sourceEnd": 5.55,
+    "creator": "Happy Happy Joy Joy: The Ren & Stimpy Story",
+    "sourceVideoId": "cc-fc735839",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-14.mp4",
-    "poster": "/real-shorts/posters/real-pattern-14.jpg",
+    "video": "/real-shorts/media/real-pattern-74.mp4",
+    "poster": "/real-shorts/posters/real-pattern-74.jpg",
     "captions": [
       {
-        "id": "real-pattern-14-cue-001",
+        "id": "real-pattern-74-cue-001",
         "start": 0,
-        "end": 3.32,
-        "speechText": "I was like, “Let me see your ears.” I was looking for flaws, you know?",
+        "end": 2.9,
+        "speechText": "They all went flying. I was like, “Eureka!”.",
         "language": "en",
-        "en": "I was like, “Let me see your ears.” I was looking for flaws, you know?",
-        "ja": "「耳を見せて」って言ったんだ。ほら、欠点を探してたんだよ。",
+        "en": "They all went flying. I was like, “Eureka!”.",
+        "ja": "みんな吹っ飛んで、「これだ！」ってなったんだ。",
         "highlights": {
           "en": [
             "I was like"
           ],
           "ja": [
-            "って言ったんだ"
+            "ってなったんだ"
           ]
         }
       }
@@ -9818,45 +9811,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-15",
+    "id": "real-pattern-75",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Geek Girl",
+    "displayWork": "30型 · Dr John Demartini",
     "title": "08　I can't function without …",
     "description": "〜がないと調子が出ない",
-    "duration": 3.07,
-    "source": "https://clip.cafe/geek-girl-2024/so-boy-i-are-about-chug-down-our-morning-matcha-boba-tea/",
-    "sourceStart": 5.66,
-    "sourceEnd": 8.73,
-    "creator": "Geek Girl",
-    "sourceVideoId": "cc-2dc8c855",
+    "duration": 2.47,
+    "source": "https://www.youtube.com/watch?v=r7cNorFYWOs&t=142s",
+    "sourceStart": 142.93,
+    "sourceEnd": 145.4,
+    "creator": "Dr John Demartini",
+    "sourceVideoId": "r7cNorFYWOs",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-15.mp4",
-    "poster": "/real-shorts/posters/real-pattern-15.jpg",
+    "video": "/real-shorts/media/real-pattern-75.mp4",
+    "poster": "/real-shorts/posters/real-pattern-75.jpg",
     "captions": [
       {
-        "id": "real-pattern-15-cue-001",
+        "id": "real-pattern-75-cue-001",
         "start": 0,
-        "end": 1.22,
-        "speechText": "Do you have yours?",
+        "end": 2.47,
+        "speechText": "They go, “I can't function without my coffee.”.",
         "language": "en",
-        "en": "Do you have yours?",
-        "ja": "もう自分の分は持ってる？"
-      },
-      {
-        "id": "real-pattern-15-cue-002",
-        "start": 1.22,
-        "end": 3.07,
-        "speechText": "I can't function without my morning matcha.",
-        "language": "en",
-        "en": "I can't function without my morning matcha.",
-        "ja": "朝の抹茶がないと頭が働かないんだ。",
+        "en": "They go, “I can't function without my coffee.”.",
+        "ja": "みんな「コーヒーがないと頭が働かない」って言うんです。",
         "highlights": {
           "en": [
             "I can't function without"
           ],
           "ja": [
-            "がないと頭が働かないんだ"
+            "がないと頭が働かない"
           ]
         }
       }
@@ -9864,84 +9848,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-16",
+    "id": "real-pattern-76",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Broadway Danny Rose",
+    "displayWork": "30型 · Genius",
     "title": "08　I can't function without …",
     "description": "〜がないと調子が出ない",
-    "duration": 3.26,
-    "source": "https://clip.cafe/broadway-danny-rose-1984/thats-why-you-gotta-bring-her/",
-    "sourceStart": 23.29,
-    "sourceEnd": 26.55,
-    "creator": "Broadway Danny Rose",
-    "sourceVideoId": "cc-24568af2",
+    "duration": 3.46,
+    "source": "https://www.youtube.com/watch?v=Zuqus0JcM20&t=340s",
+    "sourceStart": 340.3,
+    "sourceEnd": 343.76,
+    "creator": "Genius",
+    "sourceVideoId": "Zuqus0JcM20",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-16.mp4",
-    "poster": "/real-shorts/posters/real-pattern-16.jpg",
+    "video": "/real-shorts/media/real-pattern-76.mp4",
+    "poster": "/real-shorts/posters/real-pattern-76.jpg",
     "captions": [
       {
-        "id": "real-pattern-16-cue-001",
+        "id": "real-pattern-76-cue-001",
         "start": 0,
-        "end": 1.7,
-        "speechText": "I can't function without her.",
+        "end": 3.46,
+        "speechText": "It's very crucial to me. Like, I can't function without alone time.",
         "language": "en",
-        "en": "I can't function without her.",
-        "ja": "彼女がいなきゃ何もできない。",
+        "en": "It's very crucial to me. Like, I can't function without alone time.",
+        "ja": "私にはすごく大事なの。一人の時間がないと調子が出ない。",
         "highlights": {
           "en": [
             "I can't function without"
           ],
           "ja": [
-            "がいなきゃ何もできない"
-          ]
-        }
-      },
-      {
-        "id": "real-pattern-16-cue-002",
-        "start": 1.7,
-        "end": 3.26,
-        "speechText": "Since when? — I'm lost! — Since when?",
-        "language": "en",
-        "en": "Since when? — I'm lost! — Since when?",
-        "ja": "いつから？ — お手上げだよ！ — いつからだよ？"
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-17",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · APB",
-    "title": "09　I used to …, but now …",
-    "description": "昔は〜だったけど、今は…",
-    "duration": 3.38,
-    "source": "https://clip.cafe/apb-2017/i-used-go-multiview-but-now-i-go-sunshine/",
-    "sourceStart": 1.34,
-    "sourceEnd": 4.72,
-    "creator": "APB",
-    "sourceVideoId": "cc-5315ff8c",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-17.mp4",
-    "poster": "/real-shorts/posters/real-pattern-17.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-17-cue-001",
-        "start": 0,
-        "end": 3.38,
-        "speechText": "I used to go to Multiview, but now I go to Sunshine.",
-        "language": "en",
-        "en": "I used to go to Multiview, but now I go to Sunshine.",
-        "ja": "前はマルチビューに通ってたけど、今はサンシャインだよ。",
-        "highlights": {
-          "en": [
-            "I used to",
-            "but now"
-          ],
-          "ja": [
-            "前は",
-            "けど、今は"
+            "がないと調子が出ない"
           ]
         }
       }
@@ -9949,30 +9885,30 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-18",
+    "id": "real-pattern-77",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · A Madea Family Funeral",
+    "displayWork": "30型 · Girl in the Closet",
     "title": "09　I used to …, but now …",
     "description": "昔は〜だったけど、今は…",
-    "duration": 3.45,
-    "source": "https://clip.cafe/a-madea-family-funeral-2019/and-i-used-be-really-angry-but-now-im-much-better/",
-    "sourceStart": 0.38,
-    "sourceEnd": 3.83,
-    "creator": "A Madea Family Funeral",
-    "sourceVideoId": "cc-efcb2b61",
+    "duration": 6.01,
+    "source": "https://clip.cafe/girl-in-the-closet-2023/i-used-think-she-so-strict/",
+    "sourceStart": 0.32,
+    "sourceEnd": 6.33,
+    "creator": "Girl in the Closet",
+    "sourceVideoId": "cc-cfddc081",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-18.mp4",
-    "poster": "/real-shorts/posters/real-pattern-18.jpg",
+    "video": "/real-shorts/media/real-pattern-77.mp4",
+    "poster": "/real-shorts/posters/real-pattern-77.jpg",
     "captions": [
       {
-        "id": "real-pattern-18-cue-001",
+        "id": "real-pattern-77-cue-001",
         "start": 0,
-        "end": 3.45,
-        "speechText": "And I used to be really angry, but now I'm so much better.",
+        "end": 6.01,
+        "speechText": "I used to think she was so strict, but now I know she just loved me.",
         "language": "en",
-        "en": "And I used to be really angry, but now I'm so much better.",
-        "ja": "昔は本当に怒りっぽかったけど、今はずいぶん落ち着いたよ。",
+        "en": "I used to think she was so strict, but now I know she just loved me.",
+        "ja": "昔はすごく厳しい人だと思ってた。でも今は、ただ私を愛してくれてたんだってわかる。",
         "highlights": {
           "en": [
             "I used to",
@@ -9980,7 +9916,7 @@ window.REAL_SHORT_SCENES = [
           ],
           "ja": [
             "昔は",
-            "けど、今は"
+            "でも今は"
           ]
         }
       }
@@ -9988,36 +9924,38 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-19",
+    "id": "real-pattern-78",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Johnson",
-    "title": "10　I'm used to …ing",
-    "description": "〜することに慣れている",
-    "duration": 3.65,
-    "source": "https://clip.cafe/johnson-2021/i-guess-im-used-being-alone/",
-    "sourceStart": 0.53,
-    "sourceEnd": 4.18,
-    "creator": "Johnson",
-    "sourceVideoId": "cc-67a2b953",
+    "displayWork": "30型 · Two Tickets to Paradise",
+    "title": "09　I used to …, but now …",
+    "description": "昔は〜だったけど、今は…",
+    "duration": 3.53,
+    "source": "https://clip.cafe/two-tickets-paradise-2022/i-used-do-something-but-now-i-dont/",
+    "sourceStart": 0.93,
+    "sourceEnd": 4.46,
+    "creator": "Two Tickets to Paradise",
+    "sourceVideoId": "cc-52e90e55",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-19.mp4",
-    "poster": "/real-shorts/posters/real-pattern-19.jpg",
+    "video": "/real-shorts/media/real-pattern-78.mp4",
+    "poster": "/real-shorts/posters/real-pattern-78.jpg",
     "captions": [
       {
-        "id": "real-pattern-19-cue-001",
+        "id": "real-pattern-78-cue-001",
         "start": 0,
-        "end": 3.65,
-        "speechText": "I guess I'm used to being alone.",
+        "end": 3.53,
+        "speechText": "I used to do something, but now I don't.",
         "language": "en",
-        "en": "I guess I'm used to being alone.",
-        "ja": "一人でいるのに慣れたんだと思う。",
+        "en": "I used to do something, but now I don't.",
+        "ja": "前はあることをしてた。でも今はやってない。",
         "highlights": {
           "en": [
-            "I'm used to"
+            "I used to",
+            "but now"
           ],
           "ja": [
-            "に慣れた"
+            "前は",
+            "でも今は"
           ]
         }
       }
@@ -10025,36 +9963,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-20",
+    "id": "real-pattern-79",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · In Darkness",
+    "displayWork": "30型 · Perfect Harmony",
     "title": "10　I'm used to …ing",
     "description": "〜することに慣れている",
-    "duration": 3.17,
-    "source": "https://clip.cafe/in-darkness-2018/oh-i-am-used-playing-in-front-of-people/",
-    "sourceStart": 0.82,
-    "sourceEnd": 3.99,
-    "creator": "In Darkness",
-    "sourceVideoId": "cc-3fea3799",
+    "duration": 4.26,
+    "source": "https://clip.cafe/perfect-harmony-2022/im-used-being-a-solo-act/",
+    "sourceStart": 0.32,
+    "sourceEnd": 4.58,
+    "creator": "Perfect Harmony",
+    "sourceVideoId": "cc-6de67a6e",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-20.mp4",
-    "poster": "/real-shorts/posters/real-pattern-20.jpg",
+    "video": "/real-shorts/media/real-pattern-79.mp4",
+    "poster": "/real-shorts/posters/real-pattern-79.jpg",
     "captions": [
       {
-        "id": "real-pattern-20-cue-001",
+        "id": "real-pattern-79-cue-001",
         "start": 0,
-        "end": 3.17,
-        "speechText": "I'm used to playing in front of people.",
+        "end": 4.26,
+        "speechText": "I apologize. I'm used to being a solo act.",
         "language": "en",
-        "en": "I'm used to playing in front of people.",
-        "ja": "人前で演奏するのには慣れています。",
+        "en": "I apologize. I'm used to being a solo act.",
+        "ja": "すみません。一人でやるのに慣れてるもので。",
         "highlights": {
           "en": [
-            "I'm used to"
+            "I'm used to being"
           ],
           "ja": [
-            "には慣れています"
+            "のに慣れてるもので"
           ]
         }
       }
@@ -10062,37 +10000,111 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-21",
+    "id": "real-pattern-80",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Doogie Kamealoha, M.D.",
+    "displayWork": "30型 · Love Is Blind",
+    "title": "10　I'm used to …ing",
+    "description": "〜することに慣れている",
+    "duration": 4.04,
+    "source": "https://clip.cafe/love-is-blind-2020/more-me-because-im-used-being-alone/",
+    "sourceStart": 0.72,
+    "sourceEnd": 4.76,
+    "creator": "Love Is Blind",
+    "sourceVideoId": "cc-535dc23f",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-80.mp4",
+    "poster": "/real-shorts/posters/real-pattern-80.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-80-cue-001",
+        "start": 0,
+        "end": 4.04,
+        "speechText": "More so me, 'cause I'm used to being alone.",
+        "language": "en",
+        "en": "More so me, 'cause I'm used to being alone.",
+        "ja": "どっちかっていうと私かな。一人でいるのに慣れてるから。",
+        "highlights": {
+          "en": [
+            "I'm used to being"
+          ],
+          "ja": [
+            "のに慣れてるから"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-81",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Imposters",
     "title": "11　I can't wait to …",
     "description": "〜するのが待ちきれない",
-    "duration": 2.82,
-    "source": "https://clip.cafe/doogie-kamealoha-m-d-2021/i-cant-wait-try-it/",
-    "sourceStart": 1.5,
-    "sourceEnd": 4.32,
-    "creator": "Doogie Kamealoha, M.D.",
-    "sourceVideoId": "cc-5ab75091",
+    "duration": 3.12,
+    "source": "https://clip.cafe/imposters-2017/i-cant-wait-be-wife/",
+    "sourceStart": 0.34,
+    "sourceEnd": 3.46,
+    "creator": "Imposters",
+    "sourceVideoId": "cc-e9c8d08a",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-21.mp4",
-    "poster": "/real-shorts/posters/real-pattern-21.jpg",
+    "video": "/real-shorts/media/real-pattern-81.mp4",
+    "poster": "/real-shorts/posters/real-pattern-81.jpg",
     "captions": [
       {
-        "id": "real-pattern-21-cue-001",
+        "id": "real-pattern-81-cue-001",
         "start": 0,
-        "end": 2.82,
-        "speechText": "I can't wait to try it.",
+        "end": 3.12,
+        "speechText": "I can't wait to be your wife.",
         "language": "en",
-        "en": "I can't wait to try it.",
-        "ja": "早く試してみたくてたまらないよ。",
+        "en": "I can't wait to be your wife.",
+        "ja": "あなたの奥さんになるのが待ちきれない。",
+        "highlights": {
+          "en": [
+            "I can't wait to"
+          ],
+          "ja": [
+            "のが待ちきれない"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-82",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · The Holiday Exchange",
+    "title": "11　I can't wait to …",
+    "description": "〜するのが待ちきれない",
+    "duration": 3.75,
+    "source": "https://clip.cafe/the-holiday-exchange-2024/i-cant-wait-be-a-dad-heh/",
+    "sourceStart": 0.67,
+    "sourceEnd": 4.42,
+    "creator": "The Holiday Exchange",
+    "sourceVideoId": "cc-942665cf",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-82.mp4",
+    "poster": "/real-shorts/posters/real-pattern-82.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-82-cue-001",
+        "start": 0,
+        "end": 3.75,
+        "speechText": "I can't wait to be a dad.",
+        "language": "en",
+        "en": "I can't wait to be a dad.",
+        "ja": "早くパパになりたいな。",
         "highlights": {
           "en": [
             "I can't wait to"
           ],
           "ja": [
             "早く",
-            "みたくてたまらないよ"
+            "なりたいな"
           ]
         }
       }
@@ -10100,119 +10112,73 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-22",
+    "id": "real-pattern-83",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · A Christmas Exchange",
-    "title": "11　I can't wait to …",
-    "description": "〜するのが待ちきれない",
-    "duration": 3.04,
-    "source": "https://clip.cafe/a-christmas-exchange-2020/i-cant-wait-meet-her/",
-    "sourceStart": 1.53,
-    "sourceEnd": 4.57,
-    "creator": "A Christmas Exchange",
-    "sourceVideoId": "cc-d8c99176",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-22.mp4",
-    "poster": "/real-shorts/posters/real-pattern-22.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-22-cue-001",
-        "start": 0,
-        "end": 3.04,
-        "speechText": "God, I can't wait to meet her.",
-        "language": "en",
-        "en": "God, I can't wait to meet her.",
-        "ja": "ああ、彼女に会うのが待ちきれない。",
-        "highlights": {
-          "en": [
-            "I can't wait to"
-          ],
-          "ja": [
-            "が待ちきれない"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-23",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Showdown at the Grand",
+    "displayWork": "30型 · The Snoopy Show",
     "title": "12　I can't stand …",
     "description": "〜には耐えられない",
-    "duration": 5.67,
-    "source": "https://clip.cafe/showdown-at-the-grand-2023/i-cant-stand-punks-bullies/",
-    "sourceStart": 0.9,
-    "sourceEnd": 6.57,
-    "creator": "Showdown at the Grand",
-    "sourceVideoId": "cc-c3f0ae93",
+    "duration": 3.32,
+    "source": "https://clip.cafe/the-snoopy-show-2021/i-cant-stand-it-s8/",
+    "sourceStart": 0.33,
+    "sourceEnd": 3.65,
+    "creator": "The Snoopy Show",
+    "sourceVideoId": "cc-d9adbdc8",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-23.mp4",
-    "poster": "/real-shorts/posters/real-pattern-23.jpg",
+    "video": "/real-shorts/media/real-pattern-83.mp4",
+    "poster": "/real-shorts/posters/real-pattern-83.jpg",
     "captions": [
       {
-        "id": "real-pattern-23-cue-001",
+        "id": "real-pattern-83-cue-001",
         "start": 0,
-        "end": 4.77,
-        "speechText": "I can't stand punks and bullies.",
+        "end": 3.32,
+        "speechText": "I can't stand it!",
         "language": "en",
-        "en": "I can't stand punks and bullies.",
-        "ja": "チンピラといじめっ子は大嫌いだ。",
+        "en": "I can't stand it!",
+        "ja": "もう我慢できない！",
         "highlights": {
           "en": [
             "I can't stand"
           ],
           "ja": [
-            "大嫌いだ"
+            "我慢できない"
           ]
         }
-      },
-      {
-        "id": "real-pattern-23-cue-002",
-        "start": 4.77,
-        "end": 5.67,
-        "speechText": "Me too.",
-        "language": "en",
-        "en": "Me too.",
-        "ja": "俺もだ。"
       }
     ],
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-24",
+    "id": "real-pattern-84",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Hot Zone",
+    "displayWork": "30型 · Vida",
     "title": "12　I can't stand …",
     "description": "〜には耐えられない",
-    "duration": 2.56,
-    "source": "https://clip.cafe/the-hot-zone-2019/sighs-s8999/",
-    "sourceStart": 2.29,
-    "sourceEnd": 4.85,
-    "creator": "The Hot Zone",
-    "sourceVideoId": "cc-798163a9",
+    "duration": 2.95,
+    "source": "https://clip.cafe/vida-2018/no-llores-please-baby-girl-sniffles/",
+    "sourceStart": 3.29,
+    "sourceEnd": 6.24,
+    "creator": "Vida",
+    "sourceVideoId": "cc-f565cf09",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-24.mp4",
-    "poster": "/real-shorts/posters/real-pattern-24.jpg",
+    "video": "/real-shorts/media/real-pattern-84.mp4",
+    "poster": "/real-shorts/posters/real-pattern-84.jpg",
     "captions": [
       {
-        "id": "real-pattern-24-cue-001",
+        "id": "real-pattern-84-cue-001",
         "start": 0,
-        "end": 2.56,
-        "speechText": "I can't stand this part.",
+        "end": 2.95,
+        "speechText": "You know I can't stand it when you cry.",
         "language": "en",
-        "en": "I can't stand this part.",
-        "ja": "この場面、どうしても苦手なの。",
+        "en": "You know I can't stand it when you cry.",
+        "ja": "君が泣くと耐えられないって、わかってるだろ。",
         "highlights": {
           "en": [
             "I can't stand"
           ],
           "ja": [
-            "どうしても苦手なの"
+            "耐えられない"
           ]
         }
       }
@@ -10220,36 +10186,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-25",
+    "id": "real-pattern-85",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Billy the Kid",
+    "displayWork": "30型 · The Wrong Valentine",
     "title": "13　I don't feel like …ing",
     "description": "〜する気分じゃない",
-    "duration": 2.67,
-    "source": "https://clip.cafe/billy-the-kid-2022/i-dont-feel-like-doing-that/",
-    "sourceStart": 0.66,
-    "sourceEnd": 3.33,
-    "creator": "Billy the Kid",
-    "sourceVideoId": "cc-fb837041",
+    "duration": 3.62,
+    "source": "https://clip.cafe/the-wrong-valentine-2021/other-stuff-i-dont-feel-like-talking-about/",
+    "sourceStart": 0.92,
+    "sourceEnd": 4.54,
+    "creator": "The Wrong Valentine",
+    "sourceVideoId": "cc-1d4acba2",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-25.mp4",
-    "poster": "/real-shorts/posters/real-pattern-25.jpg",
+    "video": "/real-shorts/media/real-pattern-85.mp4",
+    "poster": "/real-shorts/posters/real-pattern-85.jpg",
     "captions": [
       {
-        "id": "real-pattern-25-cue-001",
+        "id": "real-pattern-85-cue-001",
         "start": 0,
-        "end": 2.67,
-        "speechText": "I don't feel like doing that.",
+        "end": 3.62,
+        "speechText": "Other stuff I don't feel like talking about.",
         "language": "en",
-        "en": "I don't feel like doing that.",
-        "ja": "それをやる気分じゃないんだ。",
+        "en": "Other stuff I don't feel like talking about.",
+        "ja": "ほかにも、話す気になれないことがあるの。",
         "highlights": {
           "en": [
-            "I don't feel like"
+            "I don't feel like talking"
           ],
           "ja": [
-            "気分じゃないんだ"
+            "話す気になれない"
           ]
         }
       }
@@ -10257,36 +10223,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-26",
+    "id": "real-pattern-86",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Book of Vision",
+    "displayWork": "30型 · Marie Forleo",
     "title": "13　I don't feel like …ing",
     "description": "〜する気分じゃない",
-    "duration": 3.4,
-    "source": "https://clip.cafe/the-book-of-vision-2021/i-dont-feel-like-talking-about-it/",
-    "sourceStart": 0.66,
-    "sourceEnd": 4.06,
-    "creator": "The Book of Vision",
-    "sourceVideoId": "cc-e8fca5f6",
+    "duration": 3.01,
+    "source": "https://www.youtube.com/watch?v=DZNnKzVS1Yw&t=241s",
+    "sourceStart": 241.03,
+    "sourceEnd": 244.04,
+    "creator": "Marie Forleo",
+    "sourceVideoId": "DZNnKzVS1Yw",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-26.mp4",
-    "poster": "/real-shorts/posters/real-pattern-26.jpg",
+    "video": "/real-shorts/media/real-pattern-86.mp4",
+    "poster": "/real-shorts/posters/real-pattern-86.jpg",
     "captions": [
       {
-        "id": "real-pattern-26-cue-001",
+        "id": "real-pattern-86-cue-001",
         "start": 0,
-        "end": 3.4,
-        "speechText": "I don't feel like talking about it.",
+        "end": 3.01,
+        "speechText": "As much as I love what I do, I don't feel like going to work.",
         "language": "en",
-        "en": "I don't feel like talking about it.",
-        "ja": "そのことは話す気になれないの。",
+        "en": "As much as I love what I do, I don't feel like going to work.",
+        "ja": "仕事は大好きだけど、出勤する気になれないの。",
         "highlights": {
           "en": [
-            "I don't feel like"
+            "I don't feel like going"
           ],
           "ja": [
-            "気になれないの"
+            "出勤する気になれない"
           ]
         }
       }
@@ -10294,37 +10260,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-27",
+    "id": "real-pattern-87",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Tommy Cooper Forever",
+    "displayWork": "30型 · 24",
     "title": "14　I can't help …ing",
     "description": "つい〜してしまう",
-    "duration": 2.73,
-    "source": "https://clip.cafe/tommy-cooper-forever-2017/tommy-i-cant-help-laughing-i-know-whats-coming-next/",
-    "sourceStart": 1.35,
-    "sourceEnd": 4.08,
-    "creator": "Tommy Cooper Forever",
-    "sourceVideoId": "cc-84f8d0f5",
+    "duration": 4.44,
+    "source": "https://clip.cafe/24-2001/now-i-cant-help-thinking-that-i-dont-trust-anymore/",
+    "sourceStart": 0.34,
+    "sourceEnd": 4.78,
+    "creator": "24",
+    "sourceVideoId": "cc-544e8eb6",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-27.mp4",
-    "poster": "/real-shorts/posters/real-pattern-27.jpg",
+    "video": "/real-shorts/media/real-pattern-87.mp4",
+    "poster": "/real-shorts/posters/real-pattern-87.jpg",
     "captions": [
       {
-        "id": "real-pattern-27-cue-001",
+        "id": "real-pattern-87-cue-001",
         "start": 0,
-        "end": 2.73,
-        "speechText": "I can't help laughing. I know what's coming next.",
+        "end": 4.44,
+        "speechText": "Now I can't help thinking that I don't trust you anymore.",
         "language": "en",
-        "en": "I can't help laughing. I know what's coming next.",
-        "ja": "つい笑っちゃうよ。次に何が起きるか知ってるからね。",
+        "en": "Now I can't help thinking that I don't trust you anymore.",
+        "ja": "今はもう君を信用できないと、どうしても思ってしまう。",
         "highlights": {
           "en": [
-            "I can't help"
+            "I can't help thinking"
           ],
           "ja": [
-            "つい",
-            "ちゃうよ"
+            "どうしても思ってしまう"
           ]
         }
       }
@@ -10332,37 +10297,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-28",
+    "id": "real-pattern-88",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Subject",
+    "displayWork": "30型 · University of Oxford",
     "title": "14　I can't help …ing",
     "description": "つい〜してしまう",
-    "duration": 4.54,
-    "source": "https://clip.cafe/the-subject-2020/i-cant-help-wondering-what-wouldve-happened/",
-    "sourceStart": 1.28,
-    "sourceEnd": 5.82,
-    "creator": "The Subject",
-    "sourceVideoId": "cc-e5e8d0b0",
+    "duration": 6.24,
+    "source": "https://www.youtube.com/watch?v=gHdpRCplTyA&t=20s",
+    "sourceStart": 20.27,
+    "sourceEnd": 26.51,
+    "creator": "University of Oxford",
+    "sourceVideoId": "gHdpRCplTyA",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-28.mp4",
-    "poster": "/real-shorts/posters/real-pattern-28.jpg",
+    "video": "/real-shorts/media/real-pattern-88.mp4",
+    "poster": "/real-shorts/posters/real-pattern-88.jpg",
     "captions": [
       {
-        "id": "real-pattern-28-cue-001",
+        "id": "real-pattern-88-cue-001",
         "start": 0,
-        "end": 4.54,
-        "speechText": "I can't help wondering what would've happened if we hadn't been there, you know?",
+        "end": 6.24,
+        "speechText": "I... I came into politics because I can't help feeling we can have a better world.",
         "language": "en",
-        "en": "I can't help wondering what would've happened if we hadn't been there, you know?",
-        "ja": "僕らがあそこにいなかったらどうなってたか、つい考えちゃうんだよね。",
+        "en": "I... I came into politics because I can't help feeling we can have a better world.",
+        "ja": "政治の道に進んだのは、もっと良い世界にできると思わずにはいられないからです。",
         "highlights": {
           "en": [
-            "I can't help"
+            "I can't help feeling"
           ],
           "ja": [
-            "つい",
-            "ちゃうんだよね"
+            "思わずにはいられない"
           ]
         }
       }
@@ -10370,30 +10334,30 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-29",
+    "id": "real-pattern-89",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Sleepless Unrest",
+    "displayWork": "30型 · Shiny Happy People: Duggar Family Secrets",
     "title": "15　It was so … that …",
     "description": "あまりに〜で…だった",
-    "duration": 2.33,
-    "source": "https://clip.cafe/the-sleepless-unrest-2021/and-it-so-intense-that-i-woke-up/",
-    "sourceStart": 2.65,
-    "sourceEnd": 4.98,
-    "creator": "The Sleepless Unrest",
-    "sourceVideoId": "cc-45c110c1",
+    "duration": 3.64,
+    "source": "https://clip.cafe/shiny-happy-people-duggar-family-secrets-2023/it-so-prevalent-that-nobody-shocked/",
+    "sourceStart": 1.37,
+    "sourceEnd": 5.01,
+    "creator": "Shiny Happy People: Duggar Family Secrets",
+    "sourceVideoId": "cc-7009db07",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-29.mp4",
-    "poster": "/real-shorts/posters/real-pattern-29.jpg",
+    "video": "/real-shorts/media/real-pattern-89.mp4",
+    "poster": "/real-shorts/posters/real-pattern-89.jpg",
     "captions": [
       {
-        "id": "real-pattern-29-cue-001",
+        "id": "real-pattern-89-cue-001",
         "start": 0,
-        "end": 2.33,
-        "speechText": "It was so intense that I woke up.",
+        "end": 3.64,
+        "speechText": "It was so prevalent that nobody was shocked.",
         "language": "en",
-        "en": "It was so intense that I woke up.",
-        "ja": "あまりに強烈で、目が覚めたの。",
+        "en": "It was so prevalent that nobody was shocked.",
+        "ja": "あまりに当たり前になっていたので、誰も驚きませんでした。",
         "highlights": {
           "en": [
             "It was so",
@@ -10401,7 +10365,7 @@ window.REAL_SHORT_SCENES = [
           ],
           "ja": [
             "あまりに",
-            "で"
+            "ので"
           ]
         }
       }
@@ -10409,75 +10373,75 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-30",
+    "id": "real-pattern-90",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Sweet Magnolias",
+    "displayWork": "30型 · The Invisible Pilot",
     "title": "15　It was so … that …",
     "description": "あまりに〜で…だった",
-    "duration": 4.22,
-    "source": "https://clip.cafe/sweet-magnolias-2020/and-it-it-so-hot/",
-    "sourceStart": 2.14,
-    "sourceEnd": 6.36,
-    "creator": "Sweet Magnolias",
-    "sourceVideoId": "cc-f088f87d",
+    "duration": 3.64,
+    "source": "https://clip.cafe/the-invisible-pilot-2022/it-so-bad-i-had-to-cut-the-toes-out-of-shoes/",
+    "sourceStart": 0.66,
+    "sourceEnd": 4.3,
+    "creator": "The Invisible Pilot",
+    "sourceVideoId": "cc-fdbe0d11",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-30.mp4",
-    "poster": "/real-shorts/posters/real-pattern-30.jpg",
+    "video": "/real-shorts/media/real-pattern-90.mp4",
+    "poster": "/real-shorts/posters/real-pattern-90.jpg",
     "captions": [
       {
-        "id": "real-pattern-30-cue-001",
+        "id": "real-pattern-90-cue-001",
+        "start": 0,
+        "end": 3.64,
+        "speechText": "It was so bad that I had to cut the toes out of my shoes.",
+        "language": "en",
+        "en": "It was so bad that I had to cut the toes out of my shoes.",
+        "ja": "靴のつま先を切り取らなきゃいけないほど、ひどかったんだ。",
+        "highlights": {
+          "en": [
+            "It was so",
+            "that"
+          ],
+          "ja": [
+            "ほど",
+            "ひどかった"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-91",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Moonshot",
+    "title": "16　I'm supposed to …",
+    "description": "〜することになっている",
+    "duration": 4.22,
+    "source": "https://clip.cafe/moonshot-2022/well-im-s4/",
+    "sourceStart": 0.09,
+    "sourceEnd": 4.31,
+    "creator": "Moonshot",
+    "sourceVideoId": "cc-10379294",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-91.mp4",
+    "poster": "/real-shorts/posters/real-pattern-91.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-91-cue-001",
         "start": 0,
         "end": 4.22,
-        "speechText": "It was so hot that we knew that they would need a lemonade.",
+        "speechText": "Well, I'm supposed to move tomorrow.",
         "language": "en",
-        "en": "It was so hot that we knew that they would need a lemonade.",
-        "ja": "あまりに暑かったから、みんなレモネードが欲しくなると思ったの。",
-        "highlights": {
-          "en": [
-            "It was so",
-            "that"
-          ],
-          "ja": [
-            "あまりに",
-            "から"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-31",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Joe Pickett",
-    "title": "16　I'm supposed to …",
-    "description": "〜することになっている",
-    "duration": 2.5,
-    "source": "https://clip.cafe/joe-pickett-2021/im-supposed-be-first/",
-    "sourceStart": 0.39,
-    "sourceEnd": 2.89,
-    "creator": "Joe Pickett",
-    "sourceVideoId": "cc-8065639f",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-31.mp4",
-    "poster": "/real-shorts/posters/real-pattern-31.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-31-cue-001",
-        "start": 0,
-        "end": 2.5,
-        "speechText": "I'm supposed to be first.",
-        "language": "en",
-        "en": "I'm supposed to be first.",
-        "ja": "俺が最初のはずだ。",
+        "en": "Well, I'm supposed to move tomorrow.",
+        "ja": "ええと、明日引っ越すことになってるの。",
         "highlights": {
           "en": [
             "I'm supposed to"
           ],
           "ja": [
-            "のはずだ"
+            "ことになってるの"
           ]
         }
       }
@@ -10485,36 +10449,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-32",
+    "id": "real-pattern-92",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Catch Me If You Claus",
+    "displayWork": "30型 · Bitcon",
     "title": "16　I'm supposed to …",
     "description": "〜することになっている",
-    "duration": 4.15,
-    "source": "https://clip.cafe/catch-me-if-you-claus-2023/maybe-im-supposed-help-you/",
-    "sourceStart": 0.87,
-    "sourceEnd": 5.02,
-    "creator": "Catch Me If You Claus",
-    "sourceVideoId": "cc-8e3b4936",
+    "duration": 3.55,
+    "source": "https://clip.cafe/bitcon-2022/im-supposed-trust-you/",
+    "sourceStart": 1.36,
+    "sourceEnd": 4.91,
+    "creator": "Bitcon",
+    "sourceVideoId": "cc-8602619e",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-32.mp4",
-    "poster": "/real-shorts/posters/real-pattern-32.jpg",
+    "video": "/real-shorts/media/real-pattern-92.mp4",
+    "poster": "/real-shorts/posters/real-pattern-92.jpg",
     "captions": [
       {
-        "id": "real-pattern-32-cue-001",
+        "id": "real-pattern-92-cue-001",
         "start": 0,
-        "end": 4.15,
-        "speechText": "Maybe I'm supposed to help you.",
+        "end": 3.55,
+        "speechText": "I'm supposed to trust you?",
         "language": "en",
-        "en": "Maybe I'm supposed to help you.",
-        "ja": "君を助けるのが僕の役目なのかも。",
+        "en": "I'm supposed to trust you?",
+        "ja": "あなたを信じろっていうの？",
         "highlights": {
           "en": [
             "I'm supposed to"
           ],
           "ja": [
-            "僕の役目なのかも"
+            "っていうの"
           ]
         }
       }
@@ -10522,33 +10486,70 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-33",
+    "id": "real-pattern-93",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Power Book II: Ghost",
+    "displayWork": "30型 · Forest of Death",
     "title": "17　How about we …?",
     "description": "一緒に〜するのはどう？",
-    "duration": 3.22,
-    "source": "https://clip.cafe/power-book-ii-ghost-2020/how-about-meet-up-later/",
-    "sourceStart": 1.05,
-    "sourceEnd": 4.27,
-    "creator": "Power Book II: Ghost",
-    "sourceVideoId": "cc-8eddd88e",
+    "duration": 3.71,
+    "source": "https://clip.cafe/forest-of-death-2023/dylan-how-about-make-a-deal/",
+    "sourceStart": 1.47,
+    "sourceEnd": 5.18,
+    "creator": "Forest of Death",
+    "sourceVideoId": "cc-5426ce83",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-33.mp4",
-    "poster": "/real-shorts/posters/real-pattern-33.jpg",
+    "video": "/real-shorts/media/real-pattern-93.mp4",
+    "poster": "/real-shorts/posters/real-pattern-93.jpg",
     "captions": [
       {
-        "id": "real-pattern-33-cue-001",
+        "id": "real-pattern-93-cue-001",
         "start": 0,
-        "end": 3.22,
-        "speechText": "How about we meet up later?",
+        "end": 3.71,
+        "speechText": "Dylan, how about we make a deal?",
         "language": "en",
-        "en": "How about we meet up later?",
-        "ja": "あとで落ち合うのはどう？",
+        "en": "Dylan, how about we make a deal?",
+        "ja": "ディラン、取引しない？",
         "highlights": {
           "en": [
-            "How about we"
+            "how about we"
+          ],
+          "ja": [
+            "しない"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-94",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Mingle All the Way",
+    "title": "17　How about we …?",
+    "description": "一緒に〜するのはどう？",
+    "duration": 3.05,
+    "source": "https://clip.cafe/mingle-all-the-way-2018/so-how-about-go-on-a-proper-first-date/",
+    "sourceStart": 1.08,
+    "sourceEnd": 4.13,
+    "creator": "Mingle All the Way",
+    "sourceVideoId": "cc-be068255",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-94.mp4",
+    "poster": "/real-shorts/posters/real-pattern-94.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-94-cue-001",
+        "start": 0,
+        "end": 3.05,
+        "speechText": "So how about we go on a proper first date?",
+        "language": "en",
+        "en": "So how about we go on a proper first date?",
+        "ja": "じゃあ、ちゃんとした初デートをするのはどう？",
+        "highlights": {
+          "en": [
+            "how about we"
           ],
           "ja": [
             "のはどう"
@@ -10559,82 +10560,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-34",
+    "id": "real-pattern-95",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Miracle in Bethlehem, PA",
-    "title": "17　How about we …?",
-    "description": "一緒に〜するのはどう？",
-    "duration": 2.89,
-    "source": "https://clip.cafe/miracle-in-bethlehem-pa-2023/okay-how-about-we-change-that/",
-    "sourceStart": 0.36,
-    "sourceEnd": 3.25,
-    "creator": "Miracle in Bethlehem, PA",
-    "sourceVideoId": "cc-c880d13e",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-34.mp4",
-    "poster": "/real-shorts/posters/real-pattern-34.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-34-cue-001",
-        "start": 0,
-        "end": 2.89,
-        "speechText": "Okay. How about we change that?",
-        "language": "en",
-        "en": "Okay. How about we change that?",
-        "ja": "よし。じゃあ、それを変えてみない？",
-        "highlights": {
-          "en": [
-            "How about we"
-          ],
-          "ja": [
-            "みない"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-35",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Soccer Mom Madam",
+    "displayWork": "30型 · Christmas at Dollywood",
     "title": "18　I'm willing to …",
     "description": "〜するつもりはあるよ",
-    "duration": 3.99,
-    "source": "https://clip.cafe/soccer-mom-madam-2021/im-willing-give-a-shot/",
-    "sourceStart": 0.95,
-    "sourceEnd": 4.94,
-    "creator": "Soccer Mom Madam",
-    "sourceVideoId": "cc-04e82f83",
+    "duration": 3.69,
+    "source": "https://clip.cafe/christmas-at-dollywood-2019/im-willing-give-a-shot-but-this/",
+    "sourceStart": 1.17,
+    "sourceEnd": 4.86,
+    "creator": "Christmas at Dollywood",
+    "sourceVideoId": "cc-dfc2d3cf",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-35.mp4",
-    "poster": "/real-shorts/posters/real-pattern-35.jpg",
+    "video": "/real-shorts/media/real-pattern-95.mp4",
+    "poster": "/real-shorts/posters/real-pattern-95.jpg",
     "captions": [
       {
-        "id": "real-pattern-35-cue-001",
+        "id": "real-pattern-95-cue-001",
         "start": 0,
-        "end": 2.23,
-        "speechText": "It's been a while.",
+        "end": 3.69,
+        "speechText": "I'm willing to give it a shot, but this?",
         "language": "en",
-        "en": "It's been a while.",
-        "ja": "久しぶりだね。"
-      },
-      {
-        "id": "real-pattern-35-cue-002",
-        "start": 2.23,
-        "end": 3.99,
-        "speechText": "I'm willing to give it a shot.",
-        "language": "en",
-        "en": "I'm willing to give it a shot.",
-        "ja": "やってみる気はあるよ。",
+        "en": "I'm willing to give it a shot, but this?",
+        "ja": "やってみる気はあるけど、これを？",
         "highlights": {
           "en": [
             "I'm willing to"
           ],
           "ja": [
-            "気はあるよ"
+            "気はあるけど"
           ]
         }
       }
@@ -10642,36 +10597,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-36",
+    "id": "real-pattern-96",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Call Your Mother",
+    "displayWork": "30型 · Get Close",
     "title": "18　I'm willing to …",
     "description": "〜するつもりはあるよ",
-    "duration": 3.09,
-    "source": "https://clip.cafe/call-your-mother-2021/im-willing-play-the-saxophone-again/",
-    "sourceStart": 0.49,
-    "sourceEnd": 3.58,
-    "creator": "Call Your Mother",
-    "sourceVideoId": "cc-90592bdd",
+    "duration": 4.38,
+    "source": "https://clip.cafe/get-close-2023/now-im-willing-bargain-you-are/",
+    "sourceStart": 0.52,
+    "sourceEnd": 4.9,
+    "creator": "Get Close",
+    "sourceVideoId": "cc-c3af6574",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-36.mp4",
-    "poster": "/real-shorts/posters/real-pattern-36.jpg",
+    "video": "/real-shorts/media/real-pattern-96.mp4",
+    "poster": "/real-shorts/posters/real-pattern-96.jpg",
     "captions": [
       {
-        "id": "real-pattern-36-cue-001",
+        "id": "real-pattern-96-cue-001",
         "start": 0,
-        "end": 3.09,
-        "speechText": "I'm willing to play the saxophone again.",
+        "end": 4.38,
+        "speechText": "Now, I'm willing to bargain if you are.",
         "language": "en",
-        "en": "I'm willing to play the saxophone again.",
-        "ja": "もう一度サックスを吹いてもいいよ。",
+        "en": "Now, I'm willing to bargain if you are.",
+        "ja": "あなたにその気があるなら、私も交渉するつもりはあるわ。",
         "highlights": {
           "en": [
             "I'm willing to"
           ],
           "ja": [
-            "もいいよ"
+            "つもりはあるわ"
           ]
         }
       }
@@ -10679,82 +10634,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-37",
+    "id": "real-pattern-97",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Planes, Trains, and Christmas Trees",
+    "displayWork": "30型 · Saturday Church",
     "title": "19　Let me know when …",
     "description": "〜したら教えてね",
-    "duration": 2.85,
-    "source": "https://clip.cafe/planes-trains-christmas-trees-2022/let-know-you-get-home-yeah/",
-    "sourceStart": 1.84,
-    "sourceEnd": 4.69,
-    "creator": "Planes, Trains, and Christmas Trees",
-    "sourceVideoId": "cc-1babe419",
+    "duration": 2.79,
+    "source": "https://clip.cafe/saturday-church-2017/ulysses-let-know-youre-done/",
+    "sourceStart": 0.0,
+    "sourceEnd": 2.79,
+    "creator": "Saturday Church",
+    "sourceVideoId": "cc-581f9d0d",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-37.mp4",
-    "poster": "/real-shorts/posters/real-pattern-37.jpg",
+    "video": "/real-shorts/media/real-pattern-97.mp4",
+    "poster": "/real-shorts/posters/real-pattern-97.jpg",
     "captions": [
       {
-        "id": "real-pattern-37-cue-001",
+        "id": "real-pattern-97-cue-001",
         "start": 0,
-        "end": 1.96,
-        "speechText": "Let me know when you get home.",
+        "end": 2.79,
+        "speechText": "Ulysses, let me know when you're done.",
         "language": "en",
-        "en": "Let me know when you get home.",
-        "ja": "家に着いたら連絡してね。",
-        "highlights": {
-          "en": [
-            "Let me know when"
-          ],
-          "ja": [
-            "たら連絡してね"
-          ]
-        }
-      },
-      {
-        "id": "real-pattern-37-cue-002",
-        "start": 1.96,
-        "end": 2.85,
-        "speechText": "Yeah.",
-        "language": "en",
-        "en": "Yeah.",
-        "ja": "うん。"
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-38",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Circuit Breakers",
-    "title": "19　Let me know when …",
-    "description": "〜したら教えてね",
-    "duration": 2.9,
-    "source": "https://clip.cafe/circuit-breakers-2022/gasps-s2171/",
-    "sourceStart": 3.06,
-    "sourceEnd": 5.96,
-    "creator": "Circuit Breakers",
-    "sourceVideoId": "cc-e863b321",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-38.mp4",
-    "poster": "/real-shorts/posters/real-pattern-38.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-38-cue-001",
-        "start": 0,
-        "end": 2.9,
-        "speechText": "Um, let me know when dinner's ready.",
-        "language": "en",
-        "en": "Um, let me know when dinner's ready.",
-        "ja": "えっと、夕飯ができたら教えて。",
+        "en": "Ulysses, let me know when you're done.",
+        "ja": "ユリシーズ、終わったら教えてね。",
         "highlights": {
           "en": [
             "let me know when"
           ],
           "ja": [
-            "たら教えて"
+            "たら教えてね"
           ]
         }
       }
@@ -10762,45 +10671,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-39",
+    "id": "real-pattern-98",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · This Fool",
-    "title": "20　Are you down for …?",
-    "description": "〜する気ある？ 乗る？",
-    "duration": 4.28,
-    "source": "https://clip.cafe/this-fool-2022/w-well-i-i-i-may-need-a-lookout-though/",
-    "sourceStart": 2.28,
-    "sourceEnd": 6.56,
-    "creator": "This Fool",
-    "sourceVideoId": "cc-090409e5",
+    "displayWork": "30型 · Tyler Perry's Bruh",
+    "title": "19　Let me know when …",
+    "description": "〜したら教えてね",
+    "duration": 3.88,
+    "source": "https://clip.cafe/tyler-perrys-bruh-2020/so-let-know-when-ill-be-there/",
+    "sourceStart": 1.16,
+    "sourceEnd": 5.04,
+    "creator": "Tyler Perry's Bruh",
+    "sourceVideoId": "cc-24c3162b",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-39.mp4",
-    "poster": "/real-shorts/posters/real-pattern-39.jpg",
+    "video": "/real-shorts/media/real-pattern-98.mp4",
+    "poster": "/real-shorts/posters/real-pattern-98.jpg",
     "captions": [
       {
-        "id": "real-pattern-39-cue-001",
+        "id": "real-pattern-98-cue-001",
         "start": 0,
-        "end": 1.42,
-        "speechText": "I may need a lookout, though.",
+        "end": 3.88,
+        "speechText": "So you let me know when, and I'll be there.",
         "language": "en",
-        "en": "I may need a lookout, though.",
-        "ja": "でも、見張り役が要るかも。"
-      },
-      {
-        "id": "real-pattern-39-cue-002",
-        "start": 1.42,
-        "end": 4.28,
-        "speechText": "So, uh, are you down for helping me out?",
-        "language": "en",
-        "en": "So, uh, are you down for helping me out?",
-        "ja": "それでさ、ちょっと手を貸してくれる気ある？",
+        "en": "So you let me know when, and I'll be there.",
+        "ja": "じゃあ、いつがいいか教えて。そしたら行くよ。",
         "highlights": {
           "en": [
-            "are you down for"
+            "let me know when"
           ],
           "ja": [
-            "くれる気ある"
+            "いつがいいか教えて"
           ]
         }
       }
@@ -10808,45 +10708,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-40",
+    "id": "real-pattern-99",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Do the Right Thing",
+    "displayWork": "30型 · Live On Purpose TV",
     "title": "20　Are you down for …?",
     "description": "〜する気ある？ 乗る？",
-    "duration": 3.99,
-    "source": "https://clip.cafe/do-the-right-thing-1989/jade-got-be-down-what-aint-down/",
-    "sourceStart": 4.8,
-    "sourceEnd": 8.79,
-    "creator": "Do the Right Thing",
-    "sourceVideoId": "cc-0f92006f",
+    "duration": 3.24,
+    "source": "https://www.youtube.com/watch?v=x1dXgj5rhac&t=28s",
+    "sourceStart": 28.7,
+    "sourceEnd": 31.94,
+    "creator": "Live On Purpose TV",
+    "sourceVideoId": "x1dXgj5rhac",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-40.mp4",
-    "poster": "/real-shorts/posters/real-pattern-40.jpg",
+    "video": "/real-shorts/media/real-pattern-99.mp4",
+    "poster": "/real-shorts/posters/real-pattern-99.jpg",
     "captions": [
       {
-        "id": "real-pattern-40-cue-001",
+        "id": "real-pattern-99-cue-001",
         "start": 0,
-        "end": 2.61,
-        "speechText": "But I'm down for something positive in the community.",
+        "end": 3.24,
+        "speechText": "Let's start with the good news. Are you down for that?",
         "language": "en",
-        "en": "But I'm down for something positive in the community.",
-        "ja": "でも、地域のためになることなら私はやるよ。"
-      },
-      {
-        "id": "real-pattern-40-cue-002",
-        "start": 2.61,
-        "end": 3.99,
-        "speechText": "Are you down for that?",
-        "language": "en",
-        "en": "Are you down for that?",
-        "ja": "そっちは乗る気ある？",
+        "en": "Let's start with the good news. Are you down for that?",
+        "ja": "いい知らせから始めよう。それでいい？",
         "highlights": {
           "en": [
             "Are you down for"
           ],
           "ja": [
-            "乗る気ある"
+            "それでいい"
           ]
         }
       }
@@ -10854,30 +10745,115 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-41",
+    "id": "real-pattern-100",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · America's Got Talent: Extreme",
-    "title": "21　What I like about … is …",
-    "description": "〜の好きなところは…だ",
-    "duration": 3.24,
-    "source": "https://clip.cafe/americas-got-talent-extreme-2022/look-what-i-like-about-you-is-youre-very-fearless/",
-    "sourceStart": 0.64,
-    "sourceEnd": 3.88,
-    "creator": "America's Got Talent: Extreme",
-    "sourceVideoId": "cc-21682d72",
+    "displayWork": "30型 · BlacKkKlansman",
+    "title": "20　Are you down for …?",
+    "description": "〜する気ある？ 乗る？",
+    "duration": 4.3,
+    "source": "https://clip.cafe/blackkklansman-2018/are-down-the-liberation-of-black-people-s1/",
+    "sourceStart": 0.61,
+    "sourceEnd": 4.91,
+    "creator": "BlacKkKlansman",
+    "sourceVideoId": "cc-798a1ebf",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-41.mp4",
-    "poster": "/real-shorts/posters/real-pattern-41.jpg",
+    "video": "/real-shorts/media/real-pattern-100.mp4",
+    "poster": "/real-shorts/posters/real-pattern-100.jpg",
     "captions": [
       {
-        "id": "real-pattern-41-cue-001",
+        "id": "real-pattern-100-cue-001",
         "start": 0,
-        "end": 3.24,
-        "speechText": "Look, what I like about you is that you're very fearless.",
+        "end": 2.51,
+        "speechText": "Are you down for the liberation of Black people?",
         "language": "en",
-        "en": "Look, what I like about you is that you're very fearless.",
-        "ja": "君の好きなところは、本当に物おじしないところだよ。",
+        "en": "Are you down for the liberation of Black people?",
+        "ja": "黒人解放運動に参加する気はある？",
+        "highlights": {
+          "en": [
+            "Are you down for"
+          ],
+          "ja": [
+            "参加する気はある"
+          ]
+        }
+      },
+      {
+        "id": "real-pattern-100-cue-002",
+        "start": 2.51,
+        "end": 4.3,
+        "speechText": "Do we always have to talk politics?",
+        "language": "en",
+        "en": "Do we always have to talk politics?",
+        "ja": "いつも政治の話をしなきゃいけないの？"
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-101",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Kidding",
+    "title": "21　What I like about … is …",
+    "description": "〜の好きなところは…だ",
+    "duration": 3.91,
+    "source": "https://clip.cafe/kidding-2018/what-i-like-about-you-s1/",
+    "sourceStart": 1.12,
+    "sourceEnd": 5.03,
+    "creator": "Kidding",
+    "sourceVideoId": "cc-794ae952",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-101.mp4",
+    "poster": "/real-shorts/posters/real-pattern-101.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-101-cue-001",
+        "start": 0,
+        "end": 3.91,
+        "speechText": "What I like about you is the other stuff.",
+        "language": "en",
+        "en": "What I like about you is the other stuff.",
+        "ja": "君の好きなところは、もっと別のところなんだ。",
+        "highlights": {
+          "en": [
+            "What I like about",
+            "is"
+          ],
+          "ja": [
+            "の好きなところは",
+            "ところなんだ"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-102",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · Art Fund",
+    "title": "21　What I like about … is …",
+    "description": "〜の好きなところは…だ",
+    "duration": 4.02,
+    "source": "https://www.youtube.com/watch?v=RqnSPLY0BeQ&t=70s",
+    "sourceStart": 70.14,
+    "sourceEnd": 74.16,
+    "creator": "Art Fund",
+    "sourceVideoId": "RqnSPLY0BeQ",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-102.mp4",
+    "poster": "/real-shorts/posters/real-pattern-102.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-102-cue-001",
+        "start": 0,
+        "end": 4.02,
+        "speechText": "And what I like about it is that it gives up its secrets quite slowly.",
+        "language": "en",
+        "en": "And what I like about it is that it gives up its secrets quite slowly.",
+        "ja": "この作品の好きなところは、少しずつ謎が解けていくところです。",
         "highlights": {
           "en": [
             "what I like about",
@@ -10885,7 +10861,7 @@ window.REAL_SHORT_SCENES = [
           ],
           "ja": [
             "の好きなところは",
-            "ところだよ"
+            "ところです"
           ]
         }
       }
@@ -10893,76 +10869,37 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-42",
+    "id": "real-pattern-103",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Fixer Upper: Behind the Design",
-    "title": "21　What I like about … is …",
-    "description": "〜の好きなところは…だ",
-    "duration": 2.83,
-    "source": "https://clip.cafe/fixer-upper-behind-the-design-2018/woman-what-i-like-about-these/",
-    "sourceStart": 1.51,
-    "sourceEnd": 4.34,
-    "creator": "Fixer Upper: Behind the Design",
-    "sourceVideoId": "cc-71cf1c3c",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-42.mp4",
-    "poster": "/real-shorts/posters/real-pattern-42.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-42-cue-001",
-        "start": 0,
-        "end": 2.83,
-        "speechText": "What I like about these is just the coloring of it.",
-        "language": "en",
-        "en": "What I like about these is just the coloring of it.",
-        "ja": "これの気に入ってるところは、なんといっても色合いなの。",
-        "highlights": {
-          "en": [
-            "What I like about",
-            "is"
-          ],
-          "ja": [
-            "の気に入ってるところは",
-            "なの"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-43",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Alaska Daily",
+    "displayWork": "30型 · Astral",
     "title": "22　I ended up …ing",
     "description": "結局〜することになった",
-    "duration": 4.08,
-    "source": "https://clip.cafe/alaska-daily-2022/i-ended-up-staying-in-that-village-about-a-year/",
-    "sourceStart": 1.08,
-    "sourceEnd": 5.16,
-    "creator": "Alaska Daily",
-    "sourceVideoId": "cc-9ae73305",
+    "duration": 4.42,
+    "source": "https://clip.cafe/astral-2018/sorry-i-ended-up-crashing-early-again/",
+    "sourceStart": 0.28,
+    "sourceEnd": 4.7,
+    "creator": "Astral",
+    "sourceVideoId": "cc-a309aff6",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-43.mp4",
-    "poster": "/real-shorts/posters/real-pattern-43.jpg",
+    "video": "/real-shorts/media/real-pattern-103.mp4",
+    "poster": "/real-shorts/posters/real-pattern-103.jpg",
     "captions": [
       {
-        "id": "real-pattern-43-cue-001",
+        "id": "real-pattern-103-cue-001",
         "start": 0,
-        "end": 4.08,
-        "speechText": "I ended up staying in that village for about a year.",
+        "end": 4.42,
+        "speechText": "Um, sorry, I... I ended up crashing early again.",
         "language": "en",
-        "en": "I ended up staying in that village for about a year.",
-        "ja": "結局、その村に1年ほど滞在することになった。",
+        "en": "Um, sorry, I... I ended up crashing early again.",
+        "ja": "えっと、ごめん。結局また早々に寝落ちしちゃった。",
         "highlights": {
           "en": [
-            "I ended up"
+            "I ended up crashing"
           ],
           "ja": [
             "結局",
-            "することになった"
+            "寝落ちしちゃった"
           ]
         }
       }
@@ -10970,37 +10907,37 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-44",
+    "id": "real-pattern-104",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Later Daters",
+    "displayWork": "30型 · Season of Love",
     "title": "22　I ended up …ing",
     "description": "結局〜することになった",
-    "duration": 3.35,
-    "source": "https://clip.cafe/the-later-daters-2024/i-have-so-i-ended-up-going-high-school-in-switzerland/",
-    "sourceStart": 1.94,
-    "sourceEnd": 5.29,
-    "creator": "The Later Daters",
-    "sourceVideoId": "cc-99d3d87e",
+    "duration": 4.26,
+    "source": "https://clip.cafe/season-of-love-2019/no-actually-i-ended-up-going-flanagans-see-sue/",
+    "sourceStart": 0.78,
+    "sourceEnd": 5.04,
+    "creator": "Season of Love",
+    "sourceVideoId": "cc-abe77e35",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-44.mp4",
-    "poster": "/real-shorts/posters/real-pattern-44.jpg",
+    "video": "/real-shorts/media/real-pattern-104.mp4",
+    "poster": "/real-shorts/posters/real-pattern-104.jpg",
     "captions": [
       {
-        "id": "real-pattern-44-cue-001",
+        "id": "real-pattern-104-cue-001",
         "start": 0,
-        "end": 3.35,
-        "speechText": "So I ended up going to high school in Switzerland.",
+        "end": 4.26,
+        "speechText": "No, actually, I ended up going to Flanagan's to see Sue.",
         "language": "en",
-        "en": "So I ended up going to high school in Switzerland.",
-        "ja": "それで結局、スイスの高校に通うことになったの。",
+        "en": "No, actually, I ended up going to Flanagan's to see Sue.",
+        "ja": "ううん、実は結局スーに会いにフラナガンズへ行ったの。",
         "highlights": {
           "en": [
-            "I ended up"
+            "I ended up going"
           ],
           "ja": [
             "結局",
-            "ことになったの"
+            "行ったの"
           ]
         }
       }
@@ -11008,38 +10945,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-45",
+    "id": "real-pattern-105",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Glow Up: Britain's Next Make-Up Star",
+    "displayWork": "30型 · White House Farm",
     "title": "23　I found it ＋ 形容詞 ＋ to …",
     "description": "実際に〜してみて…だと感じた",
-    "duration": 3.42,
-    "source": "https://clip.cafe/glow-up-britains-next-make-up-star-2019/i-found-difficult-keep-up-with-what-actually-going-on/",
-    "sourceStart": 1.04,
-    "sourceEnd": 4.46,
-    "creator": "Glow Up: Britain's Next Make-Up Star",
-    "sourceVideoId": "cc-f017f0e1",
+    "duration": 5.45,
+    "source": "https://clip.cafe/white-house-farm-2020/i-found-difficult-be-physically-close-him/",
+    "sourceStart": 0.84,
+    "sourceEnd": 6.29,
+    "creator": "White House Farm",
+    "sourceVideoId": "cc-01024a9d",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-45.mp4",
-    "poster": "/real-shorts/posters/real-pattern-45.jpg",
+    "video": "/real-shorts/media/real-pattern-105.mp4",
+    "poster": "/real-shorts/posters/real-pattern-105.jpg",
     "captions": [
       {
-        "id": "real-pattern-45-cue-001",
+        "id": "real-pattern-105-cue-001",
         "start": 0,
-        "end": 3.42,
-        "speechText": "I found it really difficult to keep up with what was actually going on.",
+        "end": 5.45,
+        "speechText": "I found it difficult to be physically close to him, but my emotion never changed.",
         "language": "en",
-        "en": "I found it really difficult to keep up with what was actually going on.",
-        "ja": "状況を把握するのは本当に難しいと感じた。",
+        "en": "I found it difficult to be physically close to him, but my emotion never changed.",
+        "ja": "彼と体を寄せ合うのは難しく感じたけど、気持ちはずっと変わらなかった。",
         "highlights": {
           "en": [
-            "I found it",
-            "to"
+            "I found it difficult to"
           ],
           "ja": [
-            "のは",
-            "と感じた"
+            "のは難しく感じた"
           ]
         }
       }
@@ -11047,38 +10982,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-46",
+    "id": "real-pattern-106",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Souvenir",
+    "displayWork": "30型 · The Million Eyes of Sumuru",
     "title": "23　I found it ＋ 形容詞 ＋ to …",
     "description": "実際に〜してみて…だと感じた",
-    "duration": 4.8,
-    "source": "https://clip.cafe/the-souvenir-2019/mm-hmm-and-i-found-difficult/",
-    "sourceStart": 2.97,
-    "sourceEnd": 7.77,
-    "creator": "The Souvenir",
-    "sourceVideoId": "cc-81714d47",
+    "duration": 5.05,
+    "source": "https://clip.cafe/the-million-eyes-of-sumuru-1967/the-physical-presence-of-a-man-i-found-impossible-resist/",
+    "sourceStart": 0.94,
+    "sourceEnd": 5.99,
+    "creator": "The Million Eyes of Sumuru",
+    "sourceVideoId": "cc-a6e8a23b",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-46.mp4",
-    "poster": "/real-shorts/posters/real-pattern-46.jpg",
+    "video": "/real-shorts/media/real-pattern-106.mp4",
+    "poster": "/real-shorts/posters/real-pattern-106.jpg",
     "captions": [
       {
-        "id": "real-pattern-46-cue-001",
+        "id": "real-pattern-106-cue-001",
         "start": 0,
-        "end": 4.8,
-        "speechText": "I found it difficult to juggle that and film school.",
+        "end": 5.05,
+        "speechText": "The physical presence of a man. I found it impossible to resist.",
         "language": "en",
-        "en": "I found it difficult to juggle that and film school.",
-        "ja": "それと映画学校を両立するのは難しいと感じたの。",
+        "en": "The physical presence of a man. I found it impossible to resist.",
+        "ja": "男性がそばにいるあの感覚。私には抗うなんて無理だったわ。",
         "highlights": {
           "en": [
-            "I found it",
-            "to"
+            "I found it impossible to"
           ],
           "ja": [
-            "のは",
-            "と感じたの"
+            "なんて無理だった"
           ]
         }
       }
@@ -11086,38 +11019,37 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-47",
+    "id": "real-pattern-107",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Holiday in Santa Fe",
+    "displayWork": "30型 · Winning Time: The Rise of the Lakers Dynasty",
     "title": "24　It takes ＋ 時間 ＋ to …",
     "description": "〜するのに…かかる",
-    "duration": 3.32,
-    "source": "https://clip.cafe/holiday-in-santa-fe-2021/it-takes-about-three-days/",
-    "sourceStart": 1.49,
-    "sourceEnd": 4.81,
-    "creator": "Holiday in Santa Fe",
-    "sourceVideoId": "cc-c8631573",
+    "duration": 4.14,
+    "source": "https://clip.cafe/winning-time-the-rise-of-the-lakers-dynasty-2022/it-takes-a-minute-to-uh-to-connect-the-dots-these-days/",
+    "sourceStart": 0.54,
+    "sourceEnd": 4.68,
+    "creator": "Winning Time: The Rise of the Lakers Dynasty",
+    "sourceVideoId": "cc-0766946d",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-47.mp4",
-    "poster": "/real-shorts/posters/real-pattern-47.jpg",
+    "video": "/real-shorts/media/real-pattern-107.mp4",
+    "poster": "/real-shorts/posters/real-pattern-107.jpg",
     "captions": [
       {
-        "id": "real-pattern-47-cue-001",
+        "id": "real-pattern-107-cue-001",
         "start": 0,
-        "end": 3.32,
-        "speechText": "It takes about three days to get it to the perfect temperature.",
+        "end": 4.14,
+        "speechText": "It takes me a minute to, uh, connect the dots these days.",
         "language": "en",
-        "en": "It takes about three days to get it to the perfect temperature.",
-        "ja": "ちょうどいい温度にするのに、3日くらいかかります。",
+        "en": "It takes me a minute to, uh, connect the dots these days.",
+        "ja": "最近は、ピンとくるまでにちょっと時間がかかるんだ。",
         "highlights": {
           "en": [
             "It takes",
-            "to"
+            "a minute to"
           ],
           "ja": [
-            "のに",
-            "かかります"
+            "までにちょっと時間がかかる"
           ]
         }
       }
@@ -11125,38 +11057,37 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-48",
+    "id": "real-pattern-108",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Getting Away with Murder(s)",
+    "displayWork": "30型 · Human: The World Within",
     "title": "24　It takes ＋ 時間 ＋ to …",
     "description": "〜するのに…かかる",
-    "duration": 3.44,
-    "source": "https://clip.cafe/getting-away-with-murder-s-2021/it-takes-two-hours-drive-north-south/",
-    "sourceStart": 0.79,
-    "sourceEnd": 4.23,
-    "creator": "Getting Away with Murder(s)",
-    "sourceVideoId": "cc-d2640bb8",
+    "duration": 4.96,
+    "source": "https://clip.cafe/human-the-world-within-2021/it-takes-about-30-minutes-for-the-retina-nbsp-to-adjust-darkness/",
+    "sourceStart": 0.46,
+    "sourceEnd": 5.42,
+    "creator": "Human: The World Within",
+    "sourceVideoId": "cc-3a3bd356",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-48.mp4",
-    "poster": "/real-shorts/posters/real-pattern-48.jpg",
+    "video": "/real-shorts/media/real-pattern-108.mp4",
+    "poster": "/real-shorts/posters/real-pattern-108.jpg",
     "captions": [
       {
-        "id": "real-pattern-48-cue-001",
+        "id": "real-pattern-108-cue-001",
         "start": 0,
-        "end": 3.44,
-        "speechText": "It takes two hours to drive north to south.",
+        "end": 4.96,
+        "speechText": "It takes about thirty minutes for the retina to adjust to darkness.",
         "language": "en",
-        "en": "It takes two hours to drive north to south.",
-        "ja": "北から南まで車で走るのに、2時間かかります。",
+        "en": "It takes about thirty minutes for the retina to adjust to darkness.",
+        "ja": "網膜が暗さに慣れるのに約30分かかります。",
         "highlights": {
           "en": [
-            "It takes",
+            "It takes about thirty minutes",
             "to"
           ],
           "ja": [
-            "のに",
-            "かかります"
+            "のに約30分かかります"
           ]
         }
       }
@@ -11164,30 +11095,67 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-49",
+    "id": "real-pattern-109",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Poetic Justice",
+    "displayWork": "30型 · The Deuce",
     "title": "25　I gotta …",
     "description": "〜しなきゃ",
-    "duration": 2.74,
-    "source": "https://clip.cafe/poetic-justice-1993/look-i-gotta-tell-something/",
-    "sourceStart": 0.55,
-    "sourceEnd": 3.29,
-    "creator": "Poetic Justice",
-    "sourceVideoId": "cc-70f39461",
+    "duration": 3.24,
+    "source": "https://clip.cafe/the-deuce-2017/look-i-gotta-go-s3/",
+    "sourceStart": 0.57,
+    "sourceEnd": 3.81,
+    "creator": "The Deuce",
+    "sourceVideoId": "cc-942b09da",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-49.mp4",
-    "poster": "/real-shorts/posters/real-pattern-49.jpg",
+    "video": "/real-shorts/media/real-pattern-109.mp4",
+    "poster": "/real-shorts/posters/real-pattern-109.jpg",
     "captions": [
       {
-        "id": "real-pattern-49-cue-001",
+        "id": "real-pattern-109-cue-001",
         "start": 0,
-        "end": 2.74,
-        "speechText": "Look, I gotta tell you something.",
+        "end": 3.24,
+        "speechText": "Uh, look, uh, I gotta go.",
         "language": "en",
-        "en": "Look, I gotta tell you something.",
-        "ja": "あのさ、君に言わなきゃいけないことがあるんだ。",
+        "en": "Uh, look, uh, I gotta go.",
+        "ja": "あのさ、もう行かなきゃ。",
+        "highlights": {
+          "en": [
+            "I gotta"
+          ],
+          "ja": [
+            "なきゃ"
+          ]
+        }
+      }
+    ],
+    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
+  },
+  {
+    "id": "real-pattern-110",
+    "category": "pattern",
+    "work": "リアル英会話",
+    "displayWork": "30型 · The Devil You Know",
+    "title": "25　I gotta …",
+    "description": "〜しなきゃ",
+    "duration": 3.91,
+    "source": "https://clip.cafe/the-devil-you-know-2022/i-gotta-tell-something-okay/",
+    "sourceStart": 0.36,
+    "sourceEnd": 4.27,
+    "creator": "The Devil You Know",
+    "sourceVideoId": "cc-f5b19804",
+    "bakedEnglish": false,
+    "video": "/real-shorts/media/real-pattern-110.mp4",
+    "poster": "/real-shorts/posters/real-pattern-110.jpg",
+    "captions": [
+      {
+        "id": "real-pattern-110-cue-001",
+        "start": 0,
+        "end": 3.91,
+        "speechText": "I gotta tell you something, okay?",
+        "language": "en",
+        "en": "I gotta tell you something, okay?",
+        "ja": "ちょっと伝えなきゃいけないことがあるんだ。いい？",
         "highlights": {
           "en": [
             "I gotta"
@@ -11201,67 +11169,30 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-50",
+    "id": "real-pattern-111",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Side Hustle",
-    "title": "25　I gotta …",
-    "description": "〜しなきゃ",
-    "duration": 3.42,
-    "source": "https://clip.cafe/side-hustle-2020/hey-i-gotta-go/",
-    "sourceStart": 1.35,
-    "sourceEnd": 4.77,
-    "creator": "Side Hustle",
-    "sourceVideoId": "cc-540ec700",
-    "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-50.mp4",
-    "poster": "/real-shorts/posters/real-pattern-50.jpg",
-    "captions": [
-      {
-        "id": "real-pattern-50-cue-001",
-        "start": 0,
-        "end": 3.42,
-        "speechText": "Hey, I've gotta go.",
-        "language": "en",
-        "en": "Hey, I've gotta go.",
-        "ja": "ねえ、もう行かなきゃ。",
-        "highlights": {
-          "en": [
-            "I've gotta"
-          ],
-          "ja": [
-            "なきゃ"
-          ]
-        }
-      }
-    ],
-    "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
-  },
-  {
-    "id": "real-pattern-51",
-    "category": "pattern",
-    "work": "リアル英会話",
-    "displayWork": "30型 · Bibi",
+    "displayWork": "30型 · The Reef: Stalked",
     "title": "26　kind of / sort of",
     "description": "ちょっと、なんとなく",
-    "duration": 3.59,
-    "source": "https://clip.cafe/bibi-2023/you-know-im-kind-of-tired/",
-    "sourceStart": 0.81,
-    "sourceEnd": 4.4,
-    "creator": "Bibi",
-    "sourceVideoId": "cc-e61bd833",
+    "duration": 4.13,
+    "source": "https://clip.cafe/the-reef-stalked-2022/uh-im-kind-of-tired-from-the-long-trip/",
+    "sourceStart": 0.48,
+    "sourceEnd": 4.61,
+    "creator": "The Reef: Stalked",
+    "sourceVideoId": "cc-0c06005f",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-51.mp4",
-    "poster": "/real-shorts/posters/real-pattern-51.jpg",
+    "video": "/real-shorts/media/real-pattern-111.mp4",
+    "poster": "/real-shorts/posters/real-pattern-111.jpg",
     "captions": [
       {
-        "id": "real-pattern-51-cue-001",
+        "id": "real-pattern-111-cue-001",
         "start": 0,
-        "end": 3.59,
-        "speechText": "You know, I'm kind of tired.",
+        "end": 4.13,
+        "speechText": "Uh, I'm kind of tired from the long trip.",
         "language": "en",
-        "en": "You know, I'm kind of tired.",
-        "ja": "あのさ、ちょっと疲れちゃって。",
+        "en": "Uh, I'm kind of tired from the long trip.",
+        "ja": "あの、長旅でちょっと疲れてて。",
         "highlights": {
           "en": [
             "kind of"
@@ -11275,36 +11206,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-52",
+    "id": "real-pattern-112",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · On Becoming a God in Central Florida",
+    "displayWork": "30型 · Buried in Barstow",
     "title": "26　kind of / sort of",
     "description": "ちょっと、なんとなく",
-    "duration": 3.5,
-    "source": "https://clip.cafe/on-becoming-a-god-in-central-florida-2019/well-its-sort-of-like-a-competition/",
-    "sourceStart": 1.79,
-    "sourceEnd": 5.29,
-    "creator": "On Becoming a God in Central Florida",
-    "sourceVideoId": "cc-c1c34db0",
+    "duration": 4.18,
+    "source": "https://clip.cafe/buried-in-barstow-2022/i-am-sort-of-a-matchmaker/",
+    "sourceStart": 0.73,
+    "sourceEnd": 4.91,
+    "creator": "Buried in Barstow",
+    "sourceVideoId": "cc-0a04a576",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-52.mp4",
-    "poster": "/real-shorts/posters/real-pattern-52.jpg",
+    "video": "/real-shorts/media/real-pattern-112.mp4",
+    "poster": "/real-shorts/posters/real-pattern-112.jpg",
     "captions": [
       {
-        "id": "real-pattern-52-cue-001",
+        "id": "real-pattern-112-cue-001",
         "start": 0,
-        "end": 3.5,
-        "speechText": "Well, it's sort of like a competition.",
+        "end": 4.18,
+        "speechText": "I am sort of a... matchmaker.",
         "language": "en",
-        "en": "Well, it's sort of like a competition.",
-        "ja": "まあ、なんていうか、競争みたいなものね。",
+        "en": "I am sort of a... matchmaker.",
+        "ja": "私はまあ、いわば…恋の仲介人だ。",
         "highlights": {
           "en": [
             "sort of"
           ],
           "ja": [
-            "なんていうか"
+            "まあ、いわば"
           ]
         }
       }
@@ -11312,36 +11243,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-53",
+    "id": "real-pattern-113",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · We Own This City",
+    "displayWork": "30型 · Vinland Saga",
     "title": "27　What's your take on …?",
     "description": "〜をどう見てる？",
-    "duration": 3.12,
-    "source": "https://clip.cafe/we-own-this-city-2022/mm-hmm-so-whats-take-on-the-mayors-race/",
-    "sourceStart": 2.05,
-    "sourceEnd": 5.17,
-    "creator": "We Own This City",
-    "sourceVideoId": "cc-ff4ba40c",
+    "duration": 4.07,
+    "source": "https://clip.cafe/vinland-saga-2019/so-whats-your-take-on-the-incident-the-other-day/",
+    "sourceStart": 0.76,
+    "sourceEnd": 4.83,
+    "creator": "Vinland Saga",
+    "sourceVideoId": "cc-722c081f",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-53.mp4",
-    "poster": "/real-shorts/posters/real-pattern-53.jpg",
+    "video": "/real-shorts/media/real-pattern-113.mp4",
+    "poster": "/real-shorts/posters/real-pattern-113.jpg",
     "captions": [
       {
-        "id": "real-pattern-53-cue-001",
+        "id": "real-pattern-113-cue-001",
         "start": 0,
-        "end": 3.12,
-        "speechText": "So, what's your take on the mayor's race?",
+        "end": 4.07,
+        "speechText": "Tell me, what's your take on this? A bad sign?",
         "language": "en",
-        "en": "So, what's your take on the mayor's race?",
-        "ja": "で、市長選をどう見てる？",
+        "en": "Tell me, what's your take on this? A bad sign?",
+        "ja": "聞かせてくれ。これをどう見る？ 悪い兆しか？",
         "highlights": {
           "en": [
             "what's your take on"
           ],
           "ja": [
-            "どう見てる"
+            "どう見る"
           ]
         }
       }
@@ -11349,82 +11280,82 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-54",
+    "id": "real-pattern-114",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · All the Old Knives",
+    "displayWork": "30型 · Gran Turismo",
     "title": "27　What's your take on …?",
     "description": "〜をどう見てる？",
-    "duration": 5.15,
-    "source": "https://clip.cafe/all-the-old-knives-2022/henry-you-have-field-experience-with-these-people/",
-    "sourceStart": 0.66,
-    "sourceEnd": 5.81,
-    "creator": "All the Old Knives",
-    "sourceVideoId": "cc-53010af4",
+    "duration": 4.69,
+    "source": "https://clip.cafe/gran-turismo-2023/nicholas-nicholas-nicholas-whats-take-on-sim-racers/",
+    "sourceStart": 2.43,
+    "sourceEnd": 7.12,
+    "creator": "Gran Turismo",
+    "sourceVideoId": "cc-0d4d1d43",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-54.mp4",
-    "poster": "/real-shorts/posters/real-pattern-54.jpg",
+    "video": "/real-shorts/media/real-pattern-114.mp4",
+    "poster": "/real-shorts/posters/real-pattern-114.jpg",
     "captions": [
       {
-        "id": "real-pattern-54-cue-001",
+        "id": "real-pattern-114-cue-001",
         "start": 0,
-        "end": 3.16,
-        "speechText": "Henry, you have field experience with these people.",
+        "end": 2.21,
+        "speechText": "Nicholas, what's your take on sim racers?",
         "language": "en",
-        "en": "Henry, you have field experience with these people.",
-        "ja": "ヘンリー、君は現場で彼らと接したことがあるね。"
+        "en": "Nicholas, what's your take on sim racers?",
+        "ja": "ニコラス、シミュレーター出身のレーサーをどう見てますか？",
+        "highlights": {
+          "en": [
+            "what's your take on"
+          ],
+          "ja": [
+            "どう見てますか"
+          ]
+        }
       },
       {
-        "id": "real-pattern-54-cue-002",
-        "start": 3.16,
-        "end": 5.15,
-        "speechText": "What's your take on it?",
+        "id": "real-pattern-114-cue-002",
+        "start": 2.21,
+        "end": 4.69,
+        "speechText": "I'm worried, you know. They make it less safe for the real drivers.",
         "language": "en",
-        "en": "What's your take on it?",
-        "ja": "君はこの件をどう見てる？",
-        "highlights": {
-          "en": [
-            "What's your take on"
-          ],
-          "ja": [
-            "どう見てる"
-          ]
-        }
+        "en": "I'm worried, you know. They make it less safe for the real drivers.",
+        "ja": "心配だね。実際に走ってるドライバーにとっては危険が増すから。"
       }
     ],
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-55",
+    "id": "real-pattern-115",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · High Potential",
+    "displayWork": "30型 · William",
     "title": "28　I respect that.",
     "description": "その考えや姿勢を尊重するよ",
-    "duration": 3.4,
-    "source": "https://clip.cafe/high-potential-2024/thats-a-classy-move-i-respect-that/",
-    "sourceStart": 0.94,
-    "sourceEnd": 4.34,
-    "creator": "High Potential",
-    "sourceVideoId": "cc-eabbb7e3",
+    "duration": 2.87,
+    "source": "https://clip.cafe/william-2019/i-respect-that-s2/",
+    "sourceStart": 0.23,
+    "sourceEnd": 3.1,
+    "creator": "William",
+    "sourceVideoId": "cc-0a4d9556",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-55.mp4",
-    "poster": "/real-shorts/posters/real-pattern-55.jpg",
+    "video": "/real-shorts/media/real-pattern-115.mp4",
+    "poster": "/real-shorts/posters/real-pattern-115.jpg",
     "captions": [
       {
-        "id": "real-pattern-55-cue-001",
+        "id": "real-pattern-115-cue-001",
         "start": 0,
-        "end": 3.4,
-        "speechText": "That's a classy move. I respect that.",
+        "end": 2.87,
+        "speechText": "I respect that.",
         "language": "en",
-        "en": "That's a classy move. I respect that.",
-        "ja": "粋なことするね。そういうの、尊敬するよ。",
+        "en": "I respect that.",
+        "ja": "その考えは尊重するよ。",
         "highlights": {
           "en": [
             "I respect that"
           ],
           "ja": [
-            "そういうの、尊敬するよ"
+            "その考えは尊重するよ"
           ]
         }
       }
@@ -11432,36 +11363,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-56",
+    "id": "real-pattern-116",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Godfather of Harlem",
+    "displayWork": "30型 · We Met in Virtual Reality",
     "title": "28　I respect that.",
     "description": "その考えや姿勢を尊重するよ",
-    "duration": 4.92,
-    "source": "https://clip.cafe/godfather-of-harlem-2019/i-mean-she-tough/",
-    "sourceStart": 1.13,
-    "sourceEnd": 6.05,
-    "creator": "Godfather of Harlem",
-    "sourceVideoId": "cc-df95cb69",
+    "duration": 4.83,
+    "source": "https://clip.cafe/we-met-in-virtual-reality-2022/but-yeah-i-respect-nonetheless/",
+    "sourceStart": 0.01,
+    "sourceEnd": 4.84,
+    "creator": "We Met in Virtual Reality",
+    "sourceVideoId": "cc-d0c75cf8",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-56.mp4",
-    "poster": "/real-shorts/posters/real-pattern-56.jpg",
+    "video": "/real-shorts/media/real-pattern-116.mp4",
+    "poster": "/real-shorts/posters/real-pattern-116.jpg",
     "captions": [
       {
-        "id": "real-pattern-56-cue-001",
+        "id": "real-pattern-116-cue-001",
         "start": 0,
-        "end": 4.92,
-        "speechText": "I mean, she is tough, and I respect that.",
+        "end": 4.83,
+        "speechText": "Which is a shame, but yeah, I... I respect that nonetheless.",
         "language": "en",
-        "en": "I mean, she is tough, and I respect that.",
-        "ja": "彼女は本当にタフだ。そこを尊敬してる。",
+        "en": "Which is a shame, but yeah, I... I respect that nonetheless.",
+        "ja": "残念だけど、それでもその気持ちは尊重するよ。",
         "highlights": {
           "en": [
             "I respect that"
           ],
           "ja": [
-            "そこを尊敬してる"
+            "その気持ちは尊重するよ"
           ]
         }
       }
@@ -11469,36 +11400,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-57",
+    "id": "real-pattern-117",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · My Zoe",
+    "displayWork": "30型 · Queer",
     "title": "29　I'd rather (not) …",
     "description": "できれば〜したい、〜は遠慮したい",
-    "duration": 2.45,
-    "source": "https://clip.cafe/my-zoe-2019/im-fine-id-rather-stay/",
-    "sourceStart": 0.96,
-    "sourceEnd": 3.41,
-    "creator": "My Zoe",
-    "sourceVideoId": "cc-45fd53f0",
+    "duration": 3.49,
+    "source": "https://clip.cafe/queer-2024/um-no-id-rather-stay-here-take-pictures/",
+    "sourceStart": 1.33,
+    "sourceEnd": 4.82,
+    "creator": "Queer",
+    "sourceVideoId": "cc-e57b7819",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-57.mp4",
-    "poster": "/real-shorts/posters/real-pattern-57.jpg",
+    "video": "/real-shorts/media/real-pattern-117.mp4",
+    "poster": "/real-shorts/posters/real-pattern-117.jpg",
     "captions": [
       {
-        "id": "real-pattern-57-cue-001",
+        "id": "real-pattern-117-cue-001",
         "start": 0,
-        "end": 2.45,
-        "speechText": "I'm fine. I'd rather stay.",
+        "end": 3.49,
+        "speechText": "Mm, no. I'd rather stay here and take pictures.",
         "language": "en",
-        "en": "I'm fine. I'd rather stay.",
-        "ja": "私は大丈夫。できればここにいたい。",
+        "en": "Mm, no. I'd rather stay here and take pictures.",
+        "ja": "ううん。それよりここで写真を撮っていたい。",
         "highlights": {
           "en": [
             "I'd rather"
           ],
           "ja": [
-            "できれば",
+            "それより",
             "たい"
           ]
         }
@@ -11507,39 +11438,30 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-58",
+    "id": "real-pattern-118",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · The Bold Type",
+    "displayWork": "30型 · Undergods",
     "title": "29　I'd rather (not) …",
     "description": "できれば〜したい、〜は遠慮したい",
-    "duration": 3.33,
-    "source": "https://clip.cafe/the-bold-type-2017/id-rather-not-talk-about-it-s2/",
-    "sourceStart": 0.74,
-    "sourceEnd": 4.07,
-    "creator": "The Bold Type",
-    "sourceVideoId": "cc-e645e9dd",
+    "duration": 3.04,
+    "source": "https://clip.cafe/undergods-2021/id-rather-not-go-alone/",
+    "sourceStart": 0.36,
+    "sourceEnd": 3.4,
+    "creator": "Undergods",
+    "sourceVideoId": "cc-ea134cfa",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-58.mp4",
-    "poster": "/real-shorts/posters/real-pattern-58.jpg",
+    "video": "/real-shorts/media/real-pattern-118.mp4",
+    "poster": "/real-shorts/posters/real-pattern-118.jpg",
     "captions": [
       {
-        "id": "real-pattern-58-cue-001",
+        "id": "real-pattern-118-cue-001",
         "start": 0,
-        "end": 1.32,
-        "speechText": "What for?",
+        "end": 3.04,
+        "speechText": "I'd rather not go alone.",
         "language": "en",
-        "en": "What for?",
-        "ja": "何のために？"
-      },
-      {
-        "id": "real-pattern-58-cue-002",
-        "start": 1.32,
-        "end": 3.33,
-        "speechText": "I'd rather not talk about it.",
-        "language": "en",
-        "en": "I'd rather not talk about it.",
-        "ja": "そのことはできれば話したくないな。",
+        "en": "I'd rather not go alone.",
+        "ja": "できれば一人では行きたくないな。",
         "highlights": {
           "en": [
             "I'd rather not"
@@ -11554,36 +11476,36 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-59",
+    "id": "real-pattern-119",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Jury Duty",
+    "displayWork": "30型 · The Hunt for Raoul Moat",
     "title": "30　At the end of the day, …",
     "description": "結局のところ〜",
-    "duration": 3.91,
-    "source": "https://clip.cafe/jury-duty-2023/at-the-end-of-the-day-i-am-responsible/",
-    "sourceStart": 1.14,
-    "sourceEnd": 5.05,
-    "creator": "Jury Duty",
-    "sourceVideoId": "cc-f414003f",
+    "duration": 3.76,
+    "source": "https://clip.cafe/the-hunt-raoul-moat-2023/at-the-end-of-the-day-its-our-call/",
+    "sourceStart": 0.22,
+    "sourceEnd": 3.98,
+    "creator": "The Hunt for Raoul Moat",
+    "sourceVideoId": "cc-69198158",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-59.mp4",
-    "poster": "/real-shorts/posters/real-pattern-59.jpg",
+    "video": "/real-shorts/media/real-pattern-119.mp4",
+    "poster": "/real-shorts/posters/real-pattern-119.jpg",
     "captions": [
       {
-        "id": "real-pattern-59-cue-001",
+        "id": "real-pattern-119-cue-001",
         "start": 0,
-        "end": 3.91,
-        "speechText": "At the end of the day, I am responsible.",
+        "end": 3.76,
+        "speechText": "At the end of the day, it's our call.",
         "language": "en",
-        "en": "At the end of the day, I am responsible.",
-        "ja": "最終的に責任を負うのは私です。",
+        "en": "At the end of the day, it's our call.",
+        "ja": "結局のところ、決めるのは俺たちだ。",
         "highlights": {
           "en": [
             "At the end of the day"
           ],
           "ja": [
-            "最終的に"
+            "結局のところ"
           ]
         }
       }
@@ -11591,33 +11513,33 @@ window.REAL_SHORT_SCENES = [
     "subtitleVerification": "Source audio and English captions checked, Japanese translation and pattern spans reviewed."
   },
   {
-    "id": "real-pattern-60",
+    "id": "real-pattern-120",
     "category": "pattern",
     "work": "リアル英会話",
-    "displayWork": "30型 · Aquaman and the Lost Kingdom",
+    "displayWork": "30型 · Giannis: The Marvelous Journey",
     "title": "30　At the end of the day, …",
     "description": "結局のところ〜",
-    "duration": 3.18,
-    "source": "https://clip.cafe/aquaman-the-lost-kingdom-2023/but-at-the-end-of-the-day-theyre-family/",
-    "sourceStart": 0.43,
-    "sourceEnd": 3.61,
-    "creator": "Aquaman and the Lost Kingdom",
-    "sourceVideoId": "cc-525201a4",
+    "duration": 3.74,
+    "source": "https://clip.cafe/giannis-the-marvelous-journey-2024/at-the-end-of-the-day-we-one-another/",
+    "sourceStart": 0.58,
+    "sourceEnd": 4.32,
+    "creator": "Giannis: The Marvelous Journey",
+    "sourceVideoId": "cc-12eb6633",
     "bakedEnglish": false,
-    "video": "/real-shorts/media/real-pattern-60.mp4",
-    "poster": "/real-shorts/posters/real-pattern-60.jpg",
+    "video": "/real-shorts/media/real-pattern-120.mp4",
+    "poster": "/real-shorts/posters/real-pattern-120.jpg",
     "captions": [
       {
-        "id": "real-pattern-60-cue-001",
+        "id": "real-pattern-120-cue-001",
         "start": 0,
-        "end": 3.18,
-        "speechText": "But at the end of the day, they're family.",
+        "end": 3.74,
+        "speechText": "At the end of the day, we had one another.",
         "language": "en",
-        "en": "But at the end of the day, they're family.",
-        "ja": "でも、なんだかんだ言っても家族だからな。",
+        "en": "At the end of the day, we had one another.",
+        "ja": "なんだかんだ言っても、僕たちにはお互いがいた。",
         "highlights": {
           "en": [
-            "at the end of the day"
+            "At the end of the day"
           ],
           "ja": [
             "なんだかんだ言っても"

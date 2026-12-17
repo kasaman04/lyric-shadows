@@ -21,7 +21,7 @@ for item in items:
     counts[item['category']]+=1
     item.setdefault('nativeId',f"real-{item['category']}-{counts[item['category']]:02}")
     sid=item['nativeId']
-    digits = r'\d{2,3}' if item['category'] == 'idiom' else r'\d{2}'
+    digits = r'\d{2,3}' if item['category'] in ('idiom','pattern') else r'\d{2}'
     assert re.fullmatch(r'real-' + item['category'] + '-' + digits, sid), sid
     assert sid not in incoming_ids,('duplicate scene',sid)
     incoming_ids.add(sid)
