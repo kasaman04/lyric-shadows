@@ -108,12 +108,17 @@ test('goals and YES survive retries, weeks and reloads without crossing device i
   await Promise.all([post({goals}), post({days}), post({days})]);
   assert.equal((await post({days: {'2026-12-18': true}})).status, 400);
   assert.deepEqual(await (await fetch(url)).json(), {goals, days});
+  const events = {'2027-01-19': '英会話の体験レッスン'};
+  await store.transact(id, state => { state.calendarEvents = events; });
+  assert.deepEqual(await (await fetch(url)).json(), {goals, days, events});
+  assert.deepEqual(await (await post({days, events: {}})).json(), {goals, days, events});
   assert.deepEqual(await (await fetch(url.replace(id, 'weekly-goals-test-02'))).json(), {goals: {}, days: {}});
   now = secondWeek;
   const second = {'2026-12-21': '道を聞く'};
   await post({goals: second, days: {'2026-12-21': true}});
   await post({days: {'2026-12-17': false}});
   const restored = await new PetStore({remote, clock: () => now}).transact(id);
+  assert.deepEqual(restored.calendarEvents, events);
   assert.deepEqual(restored.weeklyGoals, {goals: {...goals, ...second}, days: {'2026-12-21': true}});
   assert.equal(restored.totalSeconds, 0);
   assert.equal(restored.pets.length, 0);

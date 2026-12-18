@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="relative-phrases.css?v=card-repeat-20261106-1">
   <link rel="stylesheet" href="movie-study.css?v=wrap-20261217-1">
   <link rel="stylesheet" href="real-shorts.css?v=wrap-20261217-1">
-  <link rel="stylesheet" href="study-calendar.css?v=lessons-20261217-1">
+  <link rel="stylesheet" href="study-calendar.css?v=event-20261219-1">
 </head>
 <body>
   <div id="app"></div>
@@ -73,15 +73,24 @@
           <div class="week-days"></div>
           <p class="week-status" role="status"></p>
         </section>
+        <button class="calendar-event" type="button" hidden aria-pressed="false" aria-controls="calendarMap">
+          <span class="event-top">
+            <span class="event-label"><i class="event-star" aria-hidden="true"></i><span>次の予定</span></span>
+            <time></time>
+            <span class="event-count"></span>
+          </span>
+          <strong></strong>
+        </button>
         <div class="calendar-key">
           <span>1ドット ＝ 1日</span>
           <div class="calendar-types">
             <span><i class="is-today"></i>今日</span>
-            <span><i></i>残りの日</span>
+            <span class="event-key" hidden><i class="event-star"></i>予定</span>
+            <span><i></i><span>残り<span class="calendar-unit">の日</span></span></span>
             <span><i class="is-past"></i>過ぎた日</span>
           </div>
         </div>
-        <div class="calendar-map" role="img">
+        <div class="calendar-map" id="calendarMap" role="img">
           <span class="calendar-finish" aria-hidden="true">
             <svg viewBox="0 0 19 20" width="16" height="17"><path d="M3.2 3v15.4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/><path fill="currentColor" d="M3 2.3c5.5-3 8.2 3.1 13.2.2v9C11.4 14.4 8.3 8.6 3 11.6Z"/></svg>出発
           </span>
@@ -129,8 +138,8 @@
   <script src="movie-study.js?v=lessons-20261217-1"></script>
   <script src="real-shorts-data.js?v=real-patterns-20261218-1"></script>
   <script src="real-shorts.js?v=lessons-20261217-1"></script>
-  <script src="weekly-goals.js?v=lessons-20261217-1"></script>
-  <script src="study-calendar.js?v=lessons-20261217-1"></script>
+  <script src="weekly-goals.js?v=event-20261219-1"></script>
+  <script src="study-calendar.js?v=event-20261219-1"></script>
   <script src="app.js?v=lessons-20261217-1"></script>
   <script src="pull-refresh.js?v=refresh-live-time-20261020-1"></script>
   <script src="identity-sync.js?v=real-shorts-expanded-50-20261123-1"></script>

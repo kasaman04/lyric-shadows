@@ -140,6 +140,7 @@
     if (hasChanges()) sync();
     return {
       sync,
+      events: () => saved.events || {},
       get: (field, date) => pending[field][date] ?? saved[field][date],
       set(field, date, value) {
         pending[field][date] = value;

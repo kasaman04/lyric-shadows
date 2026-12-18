@@ -1,11 +1,31 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
-const { countdown } = require('../public/study-calendar.js');
+const { countdown, nextEvent } = require('../public/study-calendar.js');
 
 const html = readFileSync(require.resolve('../public/index.html'), 'utf8');
 const date = html.match(/<time id="calendarDeparture" datetime="([^"]+)"/)[1];
 const at = instant => countdown(date, Date.parse(instant));
+
+test('a scheduled day keeps its dot across the new year and rolls over at midnight in Japan', () => {
+  const entries = { '2027-01-19': '英会話レッスン' };
+  const get = instant => nextEvent(entries, date, Date.parse(instant));
+  const first = get('2026-12-19T12:00:00+09:00');
+  assert.deepEqual(first, {date: '2027-01-19', title: '英会話レッスン', index: 33, remaining: 31});
+  assert.equal(get('2026-12-31T15:00:00Z').remaining, 18);
+  assert.equal(get('2027-01-18T14:59:59.999Z').remaining, 1);
+  assert.deepEqual(get('2027-01-18T15:00:00Z'), {...first, remaining: 0});
+  assert.equal(get('2027-01-19T14:59:59.999Z').index, 33);
+  assert.equal(get('2027-01-19T15:00:00Z'), null);
+});
+
+test('only the earliest valid upcoming event on the dot map is displayed', () => {
+  const now = Date.parse('2026-12-19T12:00:00+09:00');
+  const invalid = { '2026-12-18':'past', '2027-02-29':'invalid', [date]:'outside map', '2027-01-12':'  ' };
+  assert.equal(nextEvent({}, date, now), null);
+  assert.equal(nextEvent(invalid, date, now), null);
+  assert.equal(nextEvent({...invalid, '2027-03-04':'later', '2027-01-20':'next'}, date, now).title, 'next');
+});
 
 test('the calendar counts today as one dot and changes at midnight in Japan', () => {
   assert.deepEqual(at('2026-12-17T14:59:59.999Z'), {

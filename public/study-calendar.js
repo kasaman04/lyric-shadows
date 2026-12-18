@@ -17,13 +17,29 @@
     };
   }
 
+  function nextEvent(events, departureDate, now) {
+    const departure = Date.parse(departureDate);
+    for (const date of Object.keys(events).sort()) {
+      const title = events[date];
+      if (typeof title !== 'string' || !title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const stamp = Date.parse(date);
+      if (!Number.isFinite(stamp) || !new Date(stamp).toISOString().startsWith(date)) continue;
+      // Dot zero is 365 days before departure, independent of the current day.
+      const index = TOTAL - (departure - stamp) / DAY;
+      if (index < 0 || index >= TOTAL) continue;
+      const { remaining, departureToday } = countdown(date, now);
+      if (remaining || departureToday) return { date, title, index, remaining };
+    }
+    return null;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { countdown };
+    module.exports = { countdown, nextEvent };
     return;
   }
 
   const dialog = document.getElementById('studyCalendar');
-  const date = dialog.querySelector('time');
+  const date = dialog.querySelector('#calendarDeparture');
   const dateLabel = new Date(date.dateTime).toLocaleDateString('ja-JP', {
     timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
   });
@@ -32,6 +48,42 @@
   const arrival = dialog.querySelector('.calendar-arrival');
   const dots = [];
   let rollover;
+  const eventCard = dialog.querySelector('.calendar-event');
+  const eventDate = eventCard.querySelector('time');
+  const eventKey = dialog.querySelector('.event-key');
+  let marker;
+
+  function locateEvent(active) {
+    eventCard.setAttribute('aria-pressed', String(active));
+    map.classList.toggle('show-event', active);
+    if (active) marker?.scrollIntoView({ block: 'nearest' });
+  }
+  eventCard.addEventListener('click', () => locateEvent(!map.classList.contains('show-event')));
+
+  function renderEvent(now) {
+    const entry = nextEvent(store.events(), date.dateTime, now);
+    if (marker) {
+      marker.classList.remove('event-day');
+      delete marker.dataset.date;
+      marker = null;
+    }
+    eventCard.hidden = eventKey.hidden = !entry;
+    if (!entry || eventDate.dateTime !== entry.date) locateEvent(false);
+    if (!entry) return;
+    const stamp = new Date(entry.date);
+    const fullDate = stamp.toLocaleDateString('ja-JP', {
+      year: 'numeric', month: 'long', day: 'numeric', weekday: 'short', timeZone: 'Asia/Tokyo'
+    });
+    eventDate.dateTime = entry.date;
+    eventDate.textContent = fullDate;
+    eventCard.querySelector('.event-label span').textContent = entry.remaining ? '次の予定' : '今日の予定';
+    eventCard.querySelector('.event-count').textContent = entry.remaining ? 'あと' + entry.remaining + '日' : '今日';
+    eventCard.querySelector('strong').textContent = entry.title;
+    marker = dots[entry.index];
+    marker.classList.add('event-day');
+    marker.dataset.date = fullDate.split('年').pop();
+    map.setAttribute('aria-label', map.getAttribute('aria-label') + '。星は' + fullDate + 'の予定');
+  }
 
   const card = dialog.querySelector('.week-card');
   const editor = document.getElementById('goalEditor');
@@ -156,13 +208,12 @@
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
   }
 
-  function refresh() {
+  function renderCalendar() {
     clearTimeout(rollover);
     if (!dialog.open || document.hidden) return;
 
     const now = Date.now();
     showWeek(offset, now);
-    store.sync();
     const { remaining, elapsed, departureToday, nextMidnight } = countdown(date.dateTime, now);
     dialog.querySelector('h2 span').textContent = remaining ? 'フィリピン留学まで' : 'フィリピン留学';
     count.hidden = !remaining;
@@ -175,8 +226,13 @@
     dots.forEach((dot, i) => {
       dot.className = i < elapsed ? 'is-past' : i === elapsed ? 'is-today' : '';
     });
-
+    renderEvent(now);
     rollover = setTimeout(refresh, nextMidnight - now);
+  }
+
+  function refresh() {
+    renderCalendar();
+    if (dialog.open && !document.hidden) store.sync();
   }
 
   function open() {
@@ -187,6 +243,7 @@
     }
     dialog.setAttribute('aria-modal', 'true');
     offset = 0;
+    locateEvent(false);
     dialog.showModal();
     dialog.scrollTop = 0;
     refresh();
@@ -209,7 +266,7 @@
   window.addEventListener('pageshow', refresh);
   window.StudyCalendar = {
     initialize(id, onOpenLesson) {
-      store = window.WeeklyGoals.createStore(id, renderWeek);
+      store = window.WeeklyGoals.createStore(id, renderCalendar);
       openLesson = onOpenLesson;
     },
     open
