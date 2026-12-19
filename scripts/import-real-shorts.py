@@ -28,6 +28,8 @@ for item in items:
     assert sid not in by_id or by_id[sid]['sourceVideoId']==item['id'],('existing progress belongs to another video',sid)
     assert item['captions'] and item['duration']>0,sid
     if item['category']=='pattern':
+        if sid not in by_id and re.fullmatch(r'(?:\d+\s+)?I respect that[.!?]?', item['title'].strip(), re.I):
+            raise ValueError(f"{sid}: 「I respect that.」は30型の新規候補から除外されています")
         assert any(cue.get('highlights') for cue in item['captions']),sid
     previous_end=0
     for cue in item['captions']:
