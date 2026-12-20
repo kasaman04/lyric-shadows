@@ -67,6 +67,70 @@ def check(browser, url, work):
     print(work, 'passed')
 
 
+def check_shuffle(browser, url):
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True,
+                            has_touch=True, reduced_motion='reduce')
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url)
+    ids = page.evaluate("""() => {
+        const ids = RealShorts.collection('pattern').scenes.map(s => s.id);
+        window.current = () => document.querySelector('.scene.is-active');
+        window.order = () => Array.from(document.querySelectorAll('.scene:not([hidden])'))
+            .sort((a,b)=>a.offsetTop-b.offsetTop).map(el=>el.dataset.scene);
+        RealShorts.open({container:document.querySelector('#app'),work:'pattern',sceneId:ids[12]});
+        return ids;
+    }""")
+    scene = page.locator('.scene.is-active')
+    video = scene.locator('video')
+    shuffle = scene.get_by_role('button', name='ランダム再生')
+    repeat = scene.locator('.repeat')
+    page.wait_for_function('current().querySelector("video").currentTime>.2')
+    page.evaluate('window.originalVideo=current().querySelector("video")')
+    assert shuffle.bounding_box()['y'] < repeat.bounding_box()['y']
+    for width, height in [(320, 568), (375, 667), (390, 844)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        assert scene.evaluate("""s=>s.querySelector('.save').getBoundingClientRect().bottom <
+            s.querySelector('.rewind').getBoundingClientRect().top""")
+    assert repeat.get_attribute('aria-pressed') == 'true'
+    shuffle.tap()
+    queue = page.evaluate('order()')
+    assert queue[0] == ids[12] and sorted(queue) == sorted(ids) and queue[1:] != ids[13:] + ids[:12]
+    assert shuffle.get_attribute('aria-pressed') == 'true' and repeat.get_attribute('aria-pressed') == 'false'
+    assert video.evaluate('v=>v===originalVideo && v.currentTime>.15 && !v.paused')
+    # Let a real video finish and check both playback credit and audible continuation.
+    page.wait_for_function('id=>current().dataset.scene===id && originalVideo.currentTime>.1', arg=queue[1], timeout=14000)
+    assert video.evaluate('v=>v===originalVideo && !v.muted && !v.paused')
+    assert page.evaluate('id=>JSON.parse(localStorage.getItem(MovieStudyProgress.key))[id]', queue[0]) == 1
+    assert scene.locator('.scene-index').inner_text() == f'{ids.index(queue[1])+1} / {len(ids)}'
+    scene.locator('.swipe-back').tap()
+    assert scene.get_attribute('data-scene') == queue[0]
+    scene.locator('.swipe').tap()
+    assert scene.get_attribute('data-scene') == queue[1]
+    # Exercise the rest of a complete round without waiting for every MP4.
+    seen = page.evaluate("""count => Array.from({length:count},()=>{
+        current().querySelector('video').dispatchEvent(new Event('ended'));
+        return current().dataset.scene;
+    })""", len(ids)-1)
+    assert seen[:-1] == queue[2:] and seen[-1] != queue[-1]
+    page.wait_for_function('originalVideo.currentTime>.1 && !originalVideo.paused')
+    assert page.evaluate('order()') != queue
+    assert page.locator('video').count() <= 3
+    assert scene.get_attribute('data-scene') == seen[-1]
+    repeat.tap()
+    assert shuffle.get_attribute('aria-pressed') == 'false' and repeat.get_attribute('aria-pressed') == 'true'
+    assert page.evaluate('order()') == ids
+    assert scene.get_attribute('data-scene') == seen[-1]
+    shuffle.tap()
+    page.locator('select').select_option('date')
+    assert page.evaluate("order().every(id=>id.startsWith('real-date-'))")
+    shuffle.tap()
+    assert page.evaluate("order().join()===RealShorts.collection('date').scenes.map(s=>s.id).join()")
+    assert not errors, errors
+    page.close()
+    print('Shuffle, audible auto-advance, full round, manual navigation and repeat passed')
+
+
 def check_audio_after_autoplay_denied(browser, url):
     page = browser.new_page(viewport={'width': 390, 'height': 844},
                             is_mobile=True, has_touch=True, reduced_motion='reduce')
@@ -198,7 +262,7 @@ def check_circular_navigation(browser, url, work):
     print(work, 'circular swipes, taps, keyboard and mouse passed', flush=True)
 
 
-def check_completion_position(browser, url, work):
+def check_completion_position(browser, url, work, shuffle=False):
     """The cloud store can send a change notification inside complete()."""
     page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     errors = []
@@ -226,7 +290,15 @@ def check_completion_position(browser, url, work):
     page.wait_for_timeout(250)
     active = page.locator('.scene.is-active')
     assert active.get_attribute('data-scene') == ids[3]
-    for target, position in [(ids[5], 2), (ids[1], 1), (ids[0], 0), (None, None)]:
+    if shuffle:
+        active.locator('.shuffle').tap()
+        queue = page.evaluate("""()=>Array.from(document.querySelectorAll('.scene:not([hidden])'))
+            .sort((a,b)=>a.offsetTop-b.offsetTop).map(el=>el.dataset.scene)""")
+        assert queue[0] == ids[3] and set(queue) == {ids[0], ids[1], ids[3], ids[5]}
+        steps = [(scene, 0) for scene in queue[1:]] + [(None, None)]
+    else:
+        steps = [(ids[5], 2), (ids[1], 1), (ids[0], 0), (None, None)]
+    for target, position in steps:
         active.locator('video').dispatch_event('ended')
         page.wait_for_timeout(250)
         assert not errors, errors
@@ -241,7 +313,7 @@ def check_completion_position(browser, url, work):
             assert params['scene'] == [target] and params['work'] == [work], page.url
             assert page.locator('.feed').evaluate('(e)=>Math.round(e.scrollTop/e.clientHeight)') == position
     page.close()
-    print(work, 'completion position passed')
+    print(work, 'shuffle' if shuffle else 'ordered', 'completion position passed')
 
 
 if __name__ == '__main__':
@@ -251,6 +323,8 @@ if __name__ == '__main__':
         origin = 'http://127.0.0.1:' + server.stdout.readline().strip() + '/'
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            check_shuffle(browser, origin)
+            check_completion_position(browser, origin, 'date', shuffle=True)
             for work in ['pattern', 'all']:
                 check_circular_navigation(browser, origin, work)
             for work in ['date', 'sunrise']:
