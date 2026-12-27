@@ -4,25 +4,250 @@
     "name": "LyricDown",
     "url": "https://www.lyricdown.com/lrc/bruno-mars-dance-with-me-28135494",
     "version": "The Romantic album track",
-    "alignment": "Reference times for supplied lyrics; the two split hoping lines are estimated. Intro vocalizations and local MP3 alignment are pending."
+    "alignment": "Reference timings compared with the user-provided MP3 using local word timestamps (small.en and base.en) and listening checks. Added intro, split phrases and fading vocal repeat. Overlapping lead and backing vocals share a single highlight track; boundaries are approximate.",
+    "recording": {
+      "file": "68e46b2cef.mp3",
+      "duration": 219.371,
+      "sha256": "4e969657b16ff5bcad7718013c3267bd50b8bae4f632b3798f05e67eb77185ef"
+    },
+    "text": "Existing bilingual verses and local transcription of the supplied recording. Fading final repeat is partial.",
+    "lyricsReference": "https://www.lyricskid.com/lyrics/bruno-mars-lyrics/dance-with-me-lyrics.html"
+  },
+  "display": {
+    "lyrics": "Ooh-ooh-ooh, ooh, ooh, ooh, ooh (Mm)\nOoh-ooh-ooh, ooh, ooh, ooh\nDance with me, darling\nJust one more time\nTake my hand and let's just slow dance all night\nGirl, you know I'm hoping\nHoping when the music ends\nYou and I will fall in love all over again\nDance with me, darling\nJust one more time\nPut your pride aside, right here next to mine\nGirl, you know I'm hoping\nHoping when the music ends\nYou and I will fall in love all over again, yeah\n(All the stars) All the stars are out tonight\nOoh, maybe they'll shine a little light\nHelp us find what we're trying to find\nIt's been so long since I held you tight\nI won't let you go 'til we get it right\nWill you dance with me, darling?\nOne more time\nIt's the only thing that we ain't tried\nGirl, you know I'm hoping\nHoping when the music ends\nYou and I (You and I)\nWill fall in love (Fall in love)\nAll over again\nAll over again\nWill you dance with me, darling?\n(Dance with me, darling, dance with me just one more time)\nPlease, please, please\n(Dance with me, darling, dance with me just one more time)\nOh, just one more time\n(Dance with me, darling, dance with me just one more time)\nOh, I gotta let you know, baby\nI still love you\n(Dance with me, darling, dance with me just one more time)\nAnd I don't wanna dance with nobody\nNobody, nobody but you\n(Dance with me, darling, dance with me just one more time)\nNobody but you\n(Dance with me, darling, dance with me just one more time)\nOoh, ooh\n(Dance with me, darling, dance with me just one more time)\nOoh, ooh, ooh, ooh\n(Dance with me, darling, dance with me…)",
+    "lyricsJa": [
+      {
+        "en": "Ooh-ooh-ooh, ooh, ooh, ooh, ooh (Mm)",
+        "ja": "ウー、ウー、ウー（んー）"
+      },
+      {
+        "en": "Ooh-ooh-ooh, ooh, ooh, ooh",
+        "ja": "ウー、ウー、ウー"
+      },
+      {
+        "en": "Dance with me, darling",
+        "ja": "僕と踊ってよ、ダーリン"
+      },
+      {
+        "en": "Just one more time",
+        "ja": "もう一度だけ"
+      },
+      {
+        "en": "Take my hand and let's just slow dance all night",
+        "ja": "僕の手を取って、一晩中ゆっくり踊ろう"
+      },
+      {
+        "en": "Girl, you know I'm hoping",
+        "ja": "ねえ、僕が願ってることは分かってるよね"
+      },
+      {
+        "en": "Hoping when the music ends",
+        "ja": "音楽が終わるときには"
+      },
+      {
+        "en": "You and I will fall in love all over again",
+        "ja": "君と僕がもう一度恋に落ちていることを"
+      },
+      {
+        "en": "Dance with me, darling",
+        "ja": "僕と踊ってよ、ダーリン"
+      },
+      {
+        "en": "Just one more time",
+        "ja": "もう一度だけ"
+      },
+      {
+        "en": "Put your pride aside, right here next to mine",
+        "ja": "君のプライドも僕のと一緒に脇に置こう"
+      },
+      {
+        "en": "Girl, you know I'm hoping",
+        "ja": "ねえ、僕が願ってることは分かってるよね"
+      },
+      {
+        "en": "Hoping when the music ends",
+        "ja": "音楽が終わるときには"
+      },
+      {
+        "en": "You and I will fall in love all over again, yeah",
+        "ja": "君と僕がもう一度恋に落ちていることを"
+      },
+      {
+        "en": "(All the stars) All the stars are out tonight",
+        "ja": "（星が全部）今夜は空いっぱいに星が出ている"
+      },
+      {
+        "en": "Ooh, maybe they'll shine a little light",
+        "ja": "ああ、少しだけ光を照らしてくれるかもしれない"
+      },
+      {
+        "en": "Help us find what we're trying to find",
+        "ja": "僕らが探している答えを見つけるために"
+      },
+      {
+        "en": "It's been so long since I held you tight",
+        "ja": "君をぎゅっと抱きしめてから、もうずいぶん経った"
+      },
+      {
+        "en": "I won't let you go 'til we get it right",
+        "ja": "うまくいくまでは、君を離さないよ"
+      },
+      {
+        "en": "Will you dance with me, darling?",
+        "ja": "ねえ、僕と踊ってくれる？"
+      },
+      {
+        "en": "One more time",
+        "ja": "もう一度だけ"
+      },
+      {
+        "en": "It's the only thing that we ain't tried",
+        "ja": "二人でまだ試してないのは、それだけだよ"
+      },
+      {
+        "en": "Girl, you know I'm hoping",
+        "ja": "ねえ、僕が願ってることは分かってるよね"
+      },
+      {
+        "en": "Hoping when the music ends",
+        "ja": "音楽が終わるときには"
+      },
+      {
+        "en": "You and I (You and I)",
+        "ja": "君と僕が（君と僕が）"
+      },
+      {
+        "en": "Will fall in love (Fall in love)",
+        "ja": "恋に落ちる（恋に落ちる）"
+      },
+      {
+        "en": "All over again",
+        "ja": "もう一度、最初から"
+      },
+      {
+        "en": "All over again",
+        "ja": "もう一度、最初から"
+      },
+      {
+        "en": "Will you dance with me, darling?",
+        "ja": "ねえ、僕と踊ってくれる？"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Please, please, please",
+        "ja": "お願い、お願いだよ"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Oh, just one more time",
+        "ja": "ああ、あと一度だけ"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Oh, I gotta let you know, baby",
+        "ja": "ああ、君に伝えなきゃ"
+      },
+      {
+        "en": "I still love you",
+        "ja": "今も君を愛してる"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "And I don't wanna dance with nobody",
+        "ja": "ほかの誰とも踊りたくない"
+      },
+      {
+        "en": "Nobody, nobody but you",
+        "ja": "誰とも。君だけなんだ"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Nobody but you",
+        "ja": "君だけだよ"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Ooh, ooh",
+        "ja": "ウー、ウー"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me just one more time)",
+        "ja": "（ねえ、僕と踊ってよ。もう一度だけ）"
+      },
+      {
+        "en": "Ooh, ooh, ooh, ooh",
+        "ja": "ウー、ウー、ウー、ウー"
+      },
+      {
+        "en": "(Dance with me, darling, dance with me…)",
+        "ja": "（ねえ、僕と踊ってよ、僕と…）"
+      }
+    ]
   },
   "rows": [
-    { "index": 5, "start": 14.83, "end": 18.75 },
-    { "index": 6, "start": 18.75, "end": 23.07 },
-    { "index": 7, "start": 23.07, "end": 30.67 },
-    { "index": 8, "start": 30.67, "end": 33.9 },
-    { "index": 9, "start": 33.9, "end": 39.19 },
-    { "index": 10, "start": 39.19, "end": 46.41 },
-    { "index": 13, "start": 46.41, "end": 50.28 },
-    { "index": 14, "start": 50.28, "end": 54.6 },
-    { "index": 15, "start": 54.6, "end": 62.2 },
-    { "index": 16, "start": 62.2, "end": 65.4 },
-    { "index": 17, "start": 65.4, "end": 70.7 },
-    { "index": 18, "start": 70.7, "end": 77.92 },
-    { "index": 21, "start": 77.92, "end": 85.4 },
-    { "index": 22, "start": 85.4, "end": 90.04 },
-    { "index": 23, "start": 90.04, "end": 95.9 },
-    { "index": 24, "start": 95.9, "end": 102.51 },
-    { "index": 25, "start": 102.51, "end": 109.73 }
+    { "index": 0, "start": 2.88, "end": 9.93 },
+    { "index": 1, "start": 9.93, "end": 14.83 },
+    { "index": 2, "start": 14.83, "end": 18.75 },
+    { "index": 3, "start": 18.75, "end": 23.07 },
+    { "index": 4, "start": 23.07, "end": 30.67 },
+    { "index": 5, "start": 30.67, "end": 33.9 },
+    { "index": 6, "start": 33.9, "end": 39.19 },
+    { "index": 7, "start": 39.19, "end": 46.41 },
+    { "index": 8, "start": 46.41, "end": 50.28 },
+    { "index": 9, "start": 50.28, "end": 54.6 },
+    { "index": 10, "start": 54.6, "end": 62.2 },
+    { "index": 11, "start": 62.2, "end": 65.4 },
+    { "index": 12, "start": 65.4, "end": 70.7 },
+    { "index": 13, "start": 70.7, "end": 77.92 },
+    { "index": 14, "start": 77.92, "end": 85.4 },
+    { "index": 15, "start": 85.4, "end": 90.04 },
+    { "index": 16, "start": 90.04, "end": 95.9 },
+    { "index": 17, "start": 95.9, "end": 102.51 },
+    { "index": 18, "start": 102.51, "end": 109.73 },
+    { "index": 19, "start": 109.73, "end": 115.54 },
+    { "index": 20, "start": 115.54, "end": 119.75 },
+    { "index": 21, "start": 119.75, "end": 125.1 },
+    { "index": 22, "start": 125.1, "end": 128.1 },
+    { "index": 23, "start": 128.1, "end": 133.28 },
+    { "index": 24, "start": 133.28, "end": 136.56 },
+    { "index": 25, "start": 136.56, "end": 140.08 },
+    { "index": 26, "start": 140.08, "end": 148.42 },
+    { "index": 27, "start": 148.42, "end": 156.11 },
+    { "index": 28, "start": 156.11, "end": 157.55 },
+    { "index": 29, "start": 157.55, "end": 161.8 },
+    { "index": 30, "start": 161.8, "end": 165.46 },
+    { "index": 31, "start": 165.46, "end": 168.76 },
+    { "index": 32, "start": 168.76, "end": 173.26 },
+    { "index": 33, "start": 173.26, "end": 174.54 },
+    { "index": 34, "start": 174.54, "end": 179.65 },
+    { "index": 35, "start": 179.65, "end": 181.17 },
+    { "index": 36, "start": 181.17, "end": 183.96 },
+    { "index": 37, "start": 183.96, "end": 186.45 },
+    { "index": 38, "start": 186.45, "end": 189 },
+    { "index": 39, "start": 189, "end": 195.48 },
+    { "index": 40, "start": 195.48, "end": 196.89 },
+    { "index": 41, "start": 196.89, "end": 202.11 },
+    { "index": 42, "start": 202.11, "end": 204.7 },
+    { "index": 43, "start": 204.7, "end": 208.01 },
+    { "index": 44, "start": 208.01, "end": 212.58 },
+    { "index": 45, "start": 212.58, "end": 218.65 }
   ]
 }
