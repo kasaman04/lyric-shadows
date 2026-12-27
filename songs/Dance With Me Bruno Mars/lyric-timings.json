@@ -1,0 +1,28 @@
+{
+  "status": "estimated",
+  "source": {
+    "name": "LyricDown",
+    "url": "https://www.lyricdown.com/lrc/bruno-mars-dance-with-me-28135494",
+    "version": "The Romantic album track",
+    "alignment": "Reference times for supplied lyrics; the two split hoping lines are estimated. Intro vocalizations and local MP3 alignment are pending."
+  },
+  "rows": [
+    { "index": 5, "start": 14.83, "end": 18.75 },
+    { "index": 6, "start": 18.75, "end": 23.07 },
+    { "index": 7, "start": 23.07, "end": 30.67 },
+    { "index": 8, "start": 30.67, "end": 33.9 },
+    { "index": 9, "start": 33.9, "end": 39.19 },
+    { "index": 10, "start": 39.19, "end": 46.41 },
+    { "index": 13, "start": 46.41, "end": 50.28 },
+    { "index": 14, "start": 50.28, "end": 54.6 },
+    { "index": 15, "start": 54.6, "end": 62.2 },
+    { "index": 16, "start": 62.2, "end": 65.4 },
+    { "index": 17, "start": 65.4, "end": 70.7 },
+    { "index": 18, "start": 70.7, "end": 77.92 },
+    { "index": 21, "start": 77.92, "end": 85.4 },
+    { "index": 22, "start": 85.4, "end": 90.04 },
+    { "index": 23, "start": 90.04, "end": 95.9 },
+    { "index": 24, "start": 95.9, "end": 102.51 },
+    { "index": 25, "start": 102.51, "end": 109.73 }
+  ]
+}

@@ -1540,11 +1540,16 @@ function renderShadowing() {
     mediaHtml = `<div class="yt-embed-bottom"><iframe id="ytFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
   }
   const timingNote = song.lyricTimingStatus === 'estimated' ? '<p class="lyric-sync-note">仮同期：歌詞の時刻は概算です</p>' : '';
-  const videoReference = song.videoExternalOnly && song.videoId
-    ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(song.videoId)}" target="_blank" rel="noopener noreferrer">YouTubeで和訳動画を見る</a>`
+  const isExternalVideo = song.videoExternalOnly && song.videoId;
+  const recordingReference = isExternalVideo
+    ? `https://www.youtube.com/watch?v=${encodeURIComponent(song.videoId)}`
+    : song.officialRecordingUrl;
+  const recordingLabel = isExternalVideo ? 'YouTubeで和訳動画を見る' : '公式音源を開く';
+  const videoReference = /^https:\/\//i.test(recordingReference || '')
+    ? ` · <a href="${esc(recordingReference)}" target="_blank" rel="noopener noreferrer">${recordingLabel}</a>`
     : '';
   const lyricsSourceLink = /^https:\/\//i.test(song.lyricsSourceUrl || '')
-    ? `<p class="lyric-sync-note"><a href="${esc(song.lyricsSourceUrl)}" target="_blank" rel="noopener noreferrer">公式歌詞を読む</a>${videoReference}</p>`
+    ? `<p class="lyric-sync-note"><a href="${esc(song.lyricsSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(song.lyricsSourceLabel || '公式歌詞を読む')}</a>${videoReference}</p>`
     : '';
   const lyricsStatus = [
     song.lyricsCoverage && `歌詞は${song.lyricsCoverage}を収録`,
