@@ -1423,6 +1423,7 @@ function hasConversationAudio(song) {
 }
 
 function requiresSongTicket(song) {
+  if (song?.lyrics && !song.videoId && !song.hasLocalAudio) return false;
   return !song?.timingReviewMode;
 }
 
@@ -1545,7 +1546,12 @@ function renderShadowing() {
   const lyricsSourceLink = /^https:\/\//i.test(song.lyricsSourceUrl || '')
     ? `<p class="lyric-sync-note"><a href="${esc(song.lyricsSourceUrl)}" target="_blank" rel="noopener noreferrer">公式歌詞を読む</a>${videoReference}</p>`
     : '';
-  const songTabHtml = `${requiresSongTicket(song) ? renderSongTicketCard(true) : ''}${timingNote}${lyricsSourceLink}<div class="lyrics-display" ${song.hasLocalAudio ? 'style="padding-bottom: 90px;"' : ''}>${lyricsHtml}</div>${mediaHtml}`;
+  const lyricsStatus = [
+    song.lyricsCoverage && `歌詞は${song.lyricsCoverage}を収録`,
+    !song.videoId && !song.hasLocalAudio && '原曲音源は未登録',
+  ].filter(Boolean).join(' · ');
+  const lyricsStatusNote = lyricsStatus ? `<p class="lyric-sync-note">${esc(lyricsStatus)}</p>` : '';
+  const songTabHtml = `${requiresSongTicket(song) ? renderSongTicketCard(true) : ''}${timingNote}${lyricsStatusNote}${lyricsSourceLink}<div class="lyrics-display" ${song.hasLocalAudio ? 'style="padding-bottom: 90px;"' : ''}>${lyricsHtml}</div>${mediaHtml}`;
 
   app.innerHTML = `
     <div class="shadowing-view">
@@ -1563,7 +1569,7 @@ function renderShadowing() {
       </div>
       <div class="tab-bar">
         <button class="tab-btn${state.activeTab === 'conv' ? ' active' : ''}" id="tabConv" onclick="switchTab('conv')">会話</button>
-        ${song.videoId || song.hasLocalAudio ? `<button class="tab-btn${state.activeTab === 'song' ? ' active' : ''}" id="tabSong" onclick="switchTab('song')">Song</button>` : ''}
+        ${song.videoId || song.hasLocalAudio || song.lyrics ? `<button class="tab-btn${state.activeTab === 'song' ? ' active' : ''}" id="tabSong" onclick="switchTab('song')">Song</button>` : ''}
       </div>
       <div class="setting-bar" id="settingBar">
         <span class="rel-badge rel-${song.relationship}">${esc(song.relationship)}</span>

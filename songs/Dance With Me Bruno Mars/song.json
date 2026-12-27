@@ -1,0 +1,149 @@
+{
+  "id": "Dance With Me Bruno Mars",
+  "folderName": "Dance With Me Bruno Mars",
+  "songName": "Dance With Me",
+  "artist": "Bruno Mars",
+  "pattern": "A",
+  "relationship": "恋人",
+  "setting": "別れかけた恋人同士が、もう一度やり直そうとする",
+  "speakerA": {
+    "name": "Alex",
+    "type": "男性",
+    "gender": "male",
+    "age": "middle_aged",
+    "accent": "american",
+    "tone": "calm",
+    "voice": "CwhRBWXzGAHq8TQ4Fs17",
+    "voiceProfile": "roger",
+    "voiceName": "Roger"
+  },
+  "speakerB": {
+    "name": "Mia",
+    "type": "女性",
+    "gender": "female",
+    "age": "middle_aged",
+    "accent": "american",
+    "tone": "calm",
+    "voice": "w2CTE3MYza6FgBnETYNT",
+    "voiceProfile": "kimberly",
+    "voiceName": "Kimberly"
+  },
+  "videoId": null,
+  "thumbnailUrl": null,
+  "lyricsCoverage": "プレコーラスまで",
+  "lyrics": "[Intro]\nOoh-ooh-ooh, ooh, ooh, ooh, ooh (Mm)\nOoh-ooh-ooh, ooh, ooh, ooh\n\n[Verse 1]\nDance with me, darling\nJust one more time\nTake my hand and let's just slow dance all night\nGirl, you know I'm hoping\nHoping when the music ends\nYou and I will fall in love all over again\n\n[Verse 2]\nDance with me, darling\nJust one more time\nPut your pride aside, right here next to mine\nGirl, you know I'm hoping\nHoping when the music ends\nYou and I will fall in love all over again, yeah\n\n[Pre-Chorus]\n(All the stars) All the stars are out tonight\nOoh, maybe they'll shine a little light\nHelp us find what we're trying to find\nIt's been so long since I held you tight\nI won't let you go 'til we get it right",
+  "lyricsJa": "[イントロ]\nウー、ウー、ウー（んー）\nウー、ウー、ウー\n\n[Aメロ1]\n僕と踊ってよ、ダーリン\nもう一度だけ\n僕の手を取って、一晩中ゆっくり踊ろう\nねえ、僕が願ってることは分かってるよね\n音楽が終わるときには\n君と僕がもう一度恋に落ちていることを\n\n[Aメロ2]\n僕と踊ってよ、ダーリン\nもう一度だけ\n君のプライドも僕のと一緒に脇に置こう\nねえ、僕が願ってることは分かってるよね\n音楽が終わるときには\n君と僕がもう一度恋に落ちていることを\n\n[サビ前]\n（星が全部）今夜は空いっぱいに星が出ている\nああ、少しだけ光を照らしてくれるかもしれない\n僕らが探している答えを見つけるために\n君をぎゅっと抱きしめてから、もうずいぶん経った\nうまくいくまでは、君を離さないよ",
+  "lyricConnections": [
+    {
+      "lyricExpression": "Put your pride aside",
+      "conversationExpression": "put our pride aside",
+      "explanationJa": "put one’s pride aside は「プライドを捨てる」。会話では二人に共通するので our に変えている。"
+    },
+    {
+      "lyricExpression": "fall in love all over again",
+      "conversationExpression": "fall in love all over again",
+      "explanationJa": "all over again は「もう一度、最初から」。恋愛や、何かを全面的にやり直す場面で使える。"
+    },
+    {
+      "lyricExpression": "get it right",
+      "conversationExpression": "get it right",
+      "explanationJa": "get it right は「正しくやる」「今度こそうまくやる」。関係の立て直しにも使える。"
+    }
+  ],
+  "conversationAudioStatus": "ready",
+  "conversation": [
+    {
+      "speaker": "A",
+      "speakerName": "Alex",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "Do you ever miss what we had?",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/0-0.mp3"
+        }
+      ],
+      "japanese": "昔の二人に戻りたいって思うことある？"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Mia",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "I do.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/1-0.mp3"
+        },
+        {
+          "text": "I just don't want us to end up having the same arguments.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/1-1.mp3"
+        }
+      ],
+      "japanese": "あるよ。ただ、また同じ喧嘩を繰り返したくないの。"
+    },
+    {
+      "speaker": "A",
+      "speakerName": "Alex",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "What if we both put our pride aside and actually talk about what went wrong?",
+          "displayHtml": "What if we both <span class=\"lyric-phrase\">put our pride aside</span> and actually talk about what went wrong?",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/2-0.mp3"
+        }
+      ],
+      "japanese": "お互いにプライドを捨てて、何がいけなかったのかちゃんと話してみない？"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Mia",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "I'd like that.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/3-0.mp3"
+        },
+        {
+          "text": "Sometimes I wish we could fall in love all over again.",
+          "displayHtml": "Sometimes I wish we could <span class=\"lyric-phrase\">fall in love all over again</span>.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/3-1.mp3"
+        }
+      ],
+      "japanese": "そうしたいね。もう一度恋に落ちられたらいいなって思うことがある。"
+    },
+    {
+      "speaker": "A",
+      "speakerName": "Alex",
+      "speakerType": "男性",
+      "sentences": [
+        {
+          "text": "Me too.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/4-0.mp3"
+        },
+        {
+          "text": "I know it'll take time, but I want to get it right this time.",
+          "displayHtml": "I know it'll take time, but I want to <span class=\"lyric-phrase\">get it right</span> this time.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/4-1.mp3"
+        }
+      ],
+      "japanese": "僕もだよ。時間はかかると思うけど、今度こそうまくやりたい。"
+    },
+    {
+      "speaker": "B",
+      "speakerName": "Mia",
+      "speakerType": "女性",
+      "sentences": [
+        {
+          "text": "Then let's start with dinner on Friday.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/5-0.mp3"
+        },
+        {
+          "text": "Just the two of us.",
+          "audio": "/songs/Dance%20With%20Me%20Bruno%20Mars/conversation-audio/7ce2cf0bfe64cd65/5-1.mp3"
+        }
+      ],
+      "japanese": "じゃあ、金曜日に一緒にご飯を食べるところから始めよう。二人きりでね。"
+    }
+  ],
+  "createdAt": "2026-12-27T12:44:05.799Z",
+  "conversationAudioModel": "eleven_v4"
+}

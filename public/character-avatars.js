@@ -158,5 +158,9 @@ window.SONG_CHARACTER_AVATARS = {
   "Wonderwall Oasis": {
     "A": "/character-avatars/576f6e64657277616c6c204f61736973-a1ac7c2b-a.svg",
     "B": "/character-avatars/576f6e64657277616c6c204f61736973-a1ac7c2b-b.svg"
+  },
+  "Dance With Me Bruno Mars": {
+    "A": "/character-avatars/44616e63652057697468204d65204272-5e3aca7-a.svg",
+    "B": "/character-avatars/44616e63652057697468204d65204272-5e3aca7-b.svg"
   }
 };
