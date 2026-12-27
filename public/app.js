@@ -1468,9 +1468,12 @@ function updateSongTicketDisplay() {
 }
 
 function renderSongTicketCard(withButton = false) {
+  const rule = requiresSongTicket(state.currentSong)
+    ? '会話を最後まで5回聞くと、Songを1回再生できます。'
+    : '会話を最後まで5回聞くと、Song再生券が1回分たまります。';
   return `<section class="song-ticket-card" aria-label="今日のSong再生券">
     <div class="song-ticket-heading"><span>♫ 今日のSong再生券</span><strong class="song-ticket-count">0回</strong></div>
-    <p class="song-ticket-rule">会話を最後まで5回聞くと、Songを1回再生できます。</p>
+    <p class="song-ticket-rule">${rule}</p>
     <div class="song-ticket-progress-row"><span>次の1回まで</span><strong class="song-ticket-progress">0 / 5回</strong></div>
     <div class="song-ticket-bar"><div class="song-ticket-bar-fill"></div></div>
     <p class="song-ticket-listens">今日の会話：0回完了</p>
@@ -1556,7 +1559,10 @@ function renderShadowing() {
     !song.videoId && !song.hasLocalAudio && '原曲音源は未登録',
   ].filter(Boolean).join(' · ');
   const lyricsStatusNote = lyricsStatus ? `<p class="lyric-sync-note">${esc(lyricsStatus)}</p>` : '';
-  const songTabHtml = `${requiresSongTicket(song) ? renderSongTicketCard(true) : ''}${timingNote}${lyricsStatusNote}${lyricsSourceLink}<div class="lyrics-display" ${song.hasLocalAudio ? 'style="padding-bottom: 90px;"' : ''}>${lyricsHtml}</div>${mediaHtml}`;
+  // Conversation progress is saved even when this device has no recording to play.
+  const progressCard = hasAudio && !song.timingReviewMode ? renderSongTicketCard() : '';
+  const songCard = requiresSongTicket(song) ? renderSongTicketCard(true) : progressCard;
+  const songTabHtml = `${songCard}${timingNote}${lyricsStatusNote}${lyricsSourceLink}<div class="lyrics-display" ${song.hasLocalAudio ? 'style="padding-bottom: 90px;"' : ''}>${lyricsHtml}</div>${mediaHtml}`;
 
   app.innerHTML = `
     <div class="shadowing-view">
@@ -1581,7 +1587,7 @@ function renderShadowing() {
         <span class="setting-text">${esc(song.setting)}</span>
       </div>
       ${renderLyricConnections(song.lyricConnections)}
-      <div class="conversation-area" id="convArea">${hasAudio && requiresSongTicket(song) ? renderSongTicketCard() : !hasAudio ? '<p class="text-only-notice">会話文を新しい方針で作成しました。対応する会話音声はまだありません。</p>' : ''}${turnsHtml}</div>
+      <div class="conversation-area" id="convArea">${hasAudio ? progressCard : '<p class="text-only-notice">会話文を新しい方針で作成しました。対応する会話音声はまだありません。</p>'}${turnsHtml}</div>
       <div class="song-area hidden" id="songArea">${songTabHtml}</div>
       <div class="play-controls conversation-player ${hasAudio ? '' : 'hidden'}" id="playControls">
         <div class="player-dock">

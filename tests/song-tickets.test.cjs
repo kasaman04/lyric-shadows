@@ -125,6 +125,36 @@ async function main() {
   run('switchTab("song"); switchTab("conv"); togglePlay()');
   assert.equal(run('state.currentIndex'), 0, 'play from the first line after a finished conversation');
   assert.equal(run('getSongTickets().listens'), 1);
+  // A song with only lyrics and conversation audio still earns daily listens.
+  const app = {};
+  const counters = ['count', 'progress', 'listens'].reduce((map, key) => {
+    map['.song-ticket-' + key] = [{}, {}];
+    return map;
+  }, {});
+  context.document.getElementById = id => id === 'app' ? app : null;
+  context.document.querySelectorAll = selector => counters[selector] || [];
+  run(`
+    document.hidden = true;
+    state.currentSong = {
+      id: 'lyrics-only', lyrics: 'Sample', hasLocalAudio: false, videoId: null,
+      conversation: [{speaker:'A', sentences:[{text:'Hello', audio:'/a.mp3'}]}]
+    };
+    initAudio(state.currentSong);
+    saveSongTickets({listens:4, used:0});
+    renderShadowing();
+  `);
+  assert.match(app.innerHTML, /id="convArea"><section class="song-ticket-card"/);
+  assert.match(app.innerHTML, /id="songArea"><section class="song-ticket-card"/);
+  assert.doesNotMatch(app.innerHTML, /id="songTicketStart"/);
+  assert.deepEqual(counters['.song-ticket-progress'].map(el => el.textContent), ['4 / 5回', '4 / 5回']);
+  run('restartAll(); togglePlay(); state.conversationAudio.onended(); renderShadowing()');
+  for (const el of counters['.song-ticket-listens']) assert.equal(el.textContent, '今日の会話：5回完了');
+  for (const el of counters['.song-ticket-count']) assert.equal(el.textContent, '1回');
+  run('state.currentSong.hasLocalAudio = true; renderShadowing()');
+  assert.match(app.innerHTML, /id="songTicketStart"/);
+  assert.equal(run('availableSongTickets()'), 1);
+  run('state.currentSong.timingReviewMode = true; renderShadowing()');
+  assert.doesNotMatch(app.innerHTML, /class="song-ticket-card"/);
   console.log('song tickets and interrupted conversation playback passed');
 }
 
