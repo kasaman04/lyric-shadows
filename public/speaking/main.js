@@ -1,5 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call } from './call.js';
+import { goal,plays,done,progress,archived,listenPass } from './progress.js';
 import { correctionCard,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
 
@@ -26,11 +27,34 @@ function screen(html,keep=false){
   root.innerHTML=html;
   if(!keep)window.scrollTo(0,0);
 }
+function finishPlay(r,item){
+  if(current!==r||r.deleted||r.demo||done(item))return false;
+  item.reviewPlays=plays(item)+1;
+  save(r);
+  if(!done(item)){
+    $('.play-count').textContent=progress(item);
+    return false;
+  }
+  if(archived(r)){
+    savedOnly=false;
+    home('list');
+    toast(`${goal}回の復習が終わりました。「完了済み」から聞き直せます。`);
+  }else{
+    summary(r);
+    toast(`このミニ会話は${goal}回の復習が終わりました。`);
+  }
+  return true;
+}
+function historyEntry(r){
+  const label=r.items?r.items.filter(i=>!done(i)).length+'件の復習':pending.has(r.id)?'振り返り中…':'未作成';
+  return `<button class="entry" data-do="open" data-id="${r.id}">${avatar(person(r.person))}<span><strong>${person(r.person).name}　${clock(r.duration)}</strong><small>${date(r.at)} ・ ${archived(r)?'復習完了':r.editClips?.length?'会話 '+progress(r):label}</small></span>${r.saved?icon('save'):''}${icon('right')}</button>`;
+}
 function home(which=tab,keep=false){
   current=null;
   tab=which;
   const chat=tab==='chat';
-  const rows=historyList.filter(r=>!savedOnly||r.saved);
+  const list=historyList.filter(r=>!savedOnly||r.saved);
+  const rows=list.filter(r=>!archived(r)),finished=list.filter(archived);
   screen(header('スピーキング','home',ib('settings','settings','設定'))+`
     <nav><button data-do="chat" aria-pressed="${chat}">${icon('chat')} 会話</button><button data-do="list" aria-pressed="${!chat}">${icon('book')} 復習</button></nav>
     ${!storage?'<p class="warn">このブラウザでは履歴を保存できません。</p>':''}
@@ -39,7 +63,8 @@ function home(which=tab,keep=false){
       <div class="launch"><button class="primary" data-do="prepare">${icon('phone')} ${p.name}と話す</button>
       <button class="link" data-do="demo">無料の画面デモを見る</button></div>`:
     `<div class="row"><h1>これまでの会話</h1><button data-do="filter" aria-pressed="${savedOnly}" class="pill">${icon('save')} 保存済み</button></div>
-    ${rows.map(r=>`<button class="entry" data-do="open" data-id="${r.id}">${avatar(person(r.person))}<span><strong>${person(r.person).name}　${clock(r.duration)}</strong><small>${date(r.at)} ・ ${r.items?r.items.length+'件の復習':pending.has(r.id)?'振り返り中…':'未作成'}</small></span>${r.saved?icon('save'):''}${icon('right')}</button>`).join('')||`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから教材を開けます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`}
+    ${rows.map(historyEntry).join('')||(finished.length?`<p class="accent">${icon('check')} すべての会話を復習しました</p>`:`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから教材を開けます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`)}
+    ${finished.length?`<details class="completed"><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
     <p class="mutedtext">このブラウザに保存されます。サイトデータを消すと履歴も削除されます。</p>`}`,keep);
 }
 function select(key,label,options,value){
@@ -176,14 +201,16 @@ function summary(r){
   current=r;
   const partner=person(r.person);
   const count=r.items?.length;
+  const first=r.items?.findIndex(i=>!done(i));
+  const entries=completed=>r.items.map((i,n)=>done(i)!==completed?'':`<button class="entry" data-do="item" data-id="${n}"><span><small>${clock(r.lines[i.index].at)}　${esc(i.kind)}${i.blob?' ・ '+progress(i):''}</small><strong lang="en">${esc(i.english)}</strong></span>${icon('right')}</button>`).join('');
   const support=r.lines.filter(l=>l.who==='help'&&['meaning','explain','say','hint'].includes(l.kind));
   screen(header('通話の振り返り',r.demo?'chat':'list',r.demo?'':ib('delete','bin','記録を削除'))+`
     ${r.demo?'<p class="demo">デモ用の会話例です。履歴には残りません。</p>':''}
     <section class="hero"><img src="${image(partner,'smile')}" alt=""><div><small>${r.demo?'SAMPLE':date(r.at)}</small><h1>${partner.name}</h1>${icon('phone')} ${clock(r.duration)} ${count?' ・ 復習 '+count+'件':''}</div></section>
     <div id="correctionCard">${correctionCard(r)}</div>
-    ${count?`<h2>もう一度練習したい場面</h2>
-    ${r.items.map((i,n)=>`<button class="entry" data-do="item" data-id="${n}"><span><small>${clock(r.lines[i.index].at)}　${esc(i.kind)}</small><strong lang="en">${esc(i.english)}</strong></span>${icon('right')}</button>`).join('')}
-    <button class="primary" data-do="item" data-id="0">${icon('book')} 復習を始める</button>`:
+    ${count?`${first>=0?`<h2>もう一度練習したい場面</h2>${entries(false)}
+    <button class="primary" data-do="item" data-id="${first}">${icon('book')} 復習を始める</button>`:''}
+    ${r.items.some(done)?`<details class="completed"><summary>完了済みのミニ会話（${r.items.filter(done).length}）</summary>${entries(true)}</details>`:''}`:
     pending.has(r.id)?'<p class="working">会話を振り返っています…</p>':`<p class="warn">${esc(r.error||'教材はまだ作成されていません。')}</p><button class="primary" data-do="retry">復習を作成（API利用）</button>`}
     ${support.length?`<h2>通話中に確認した表現</h2>${support.map(l=>`<p class="notice">${clock(l.at)}　${esc(l.text)}</p>`).join('')}`:''}
     ${r.demo?'':`<details><summary>通話の文字起こし</summary>${r.lines.filter(l=>l.who!=='help').map(l=>`<p>${clock(l.at)}　${l.who==='me'?'あなた':partner.name}<br>${esc(l.text)}</p>`).join('')}</details>
@@ -193,12 +220,13 @@ function summary(r){
 function detail(n){
   index=n;
   const i=current.items[n], l=current.lines[i.index];
+  const next=current.items.findIndex((item,j)=>j>n&&!done(item));
   screen(header('場面の復習','summary')+`<p class="accent">${n+1} / ${current.items.length}　　 ${clock(l.at)} ・ ${esc(i.kind)}</p>
     <h2>${l.who==='me'?'あなたの発言':l.who==='help'?'確認した表現':person(current.person).name+'の発言'}</h2><section class="notice">${esc(l.text)}</section>
     <h2>自然な言い方</h2><article><strong lang="en">${esc(i.english)}</strong><p>${esc(i.japanese)}</p><div class="note">${icon('hint')} ${esc(i.note)}</div></article>
     <h2>会話を広げるなら</h2><article><strong lang="en">${esc(i.follow)}</strong><p>${esc(i.followJa)}</p></article>
     <button class="primary" data-do="dialogue">${icon('play')} ミニ会話で練習する</button>
-    ${n+1<current.items.length?`<button class="link" data-do="item" data-id="${n+1}">次の場面へ ${icon('right')}</button>`:''}`);
+    ${next>=0?`<button class="link" data-do="item" data-id="${next}">次の場面へ ${icon('right')}</button>`:''}`);
 }
 async function generate(){
   const r=current,i=r.items[index];
@@ -219,7 +247,7 @@ function dialogue(){
   screen(header('ミニ会話','detail',r.demo?'':ib('save','save',r.saved?'保存済みから外す':'保存済みに追加'))+`
     <p class="accent">${r.demo?'SAMPLE ・ 無音デモ':partner.name+' ・ '+i.kind}</p>
     <div class="lines">${i.dialogue.map((l,n)=>`<button class="line ${l.who}" data-do="jump" data-id="${n}">${l.who==='me'?'<b>YOU</b>':avatar(partner)}<span><small>${l.who==='me'?'あなた':partner.name}</small><strong lang="en">${esc(l.en)}</strong>${esc(l.ja)}</span></button>`).join('')}</div>
-    ${i.blob?`<div class="player"><input type="range" min="0" max="1" step=".05" value="0" aria-label="再生位置">
+    ${i.blob?`<div class="player"><div class="play-count" aria-live="polite">${progress(i)}</div><input type="range" min="0" max="1" step=".05" value="0" aria-label="再生位置">
     <div class="row"><button data-do="rate">1×</button>${ib('prev','prev','前の行')}${ib('play','play','再生・一時停止')}${ib('next','next','次の行')}${ib('loop','loop','繰り返し')}</div></div>`:
     r.demo?'<p class="mutedtext">実際の通話では、ここで2人分の音声を作成できます。</p>':
     pending.has(i)?'<p class="working">2人分の音声を作成中…</p>':
@@ -236,14 +264,26 @@ function dialogue(){
     const active=Math.max(0,i.cues.findLastIndex(t=>t<=audio.currentTime));
     rows.forEach((row,n)=>row.classList.toggle('active',active===n));
   };
-  range.oninput=()=>audio.currentTime=Number(range.value);
+  const pass=listenPass(()=>finishPlay(r,i));
+  audio.seekLine=(time,first=false)=>{
+    pass.seek(first||time===0,audio.ended||time>audio.currentTime);
+    audio.currentTime=time;
+  };
+  range.oninput=()=>audio.seekLine(Number(range.value));
+  audio.onended=()=>{
+    if(audio!==player||pass.end())return;
+    if(audio.repeatReview){
+      audio.currentTime=0;
+      audio.play().catch(()=>toast('音声を再生できませんでした。'));
+    }
+  };
   audio.onplay=()=>{if(audio===player)$('[data-do=play]').innerHTML=icon('pause')};
   audio.onpause=()=>{if(audio===player)$('[data-do=play]').innerHTML=icon('play')};
 }
 function playback(a,id,btn){
   if(!player)return;
   const cues=current.items[index].cues;
-  if(a==='loop'){player.loop=!player.loop;btn.setAttribute('aria-pressed',player.loop);return}
+  if(a==='loop'){player.repeatReview=!player.repeatReview;btn.setAttribute('aria-pressed',player.repeatReview);return}
   if(a==='rate'){
     const rates=[1,1.25,.75,.9];
     player.playbackRate=rates[(rates.indexOf(player.playbackRate)+1)%rates.length];
@@ -252,7 +292,10 @@ function playback(a,id,btn){
   }
   if(a==='play'&&!player.paused)return player.pause();
   const n=cues.findLastIndex(t=>t<=player.currentTime);
-  if(a!=='play')player.currentTime=cues[Math.max(0,Math.min(cues.length-1,a==='jump'?Number(id):n+(a==='prev'?-1:1)))];
+  if(a!=='play'){
+    const line=Math.max(0,Math.min(cues.length-1,a==='jump'?Number(id):n+(a==='prev'?-1:1)));
+    player.seekLine(cues[line],line===0);
+  }
   player.play().catch(()=>toast('音声を再生できませんでした。'));
 }
 document.addEventListener('click',async e=>{
@@ -295,7 +338,7 @@ document.addEventListener('click',async e=>{
     case 'start':case 'demo':start(a==='demo');break;
     case 'open':summary(historyList.find(r=>r.id===id));break;
     case 'correct':correct(current,save,refreshCorrections);break;
-    case 'corrections':showCorrections(current,person(current.person),screen,config.eleven);break;
+    case 'corrections':showCorrections(current,person(current.person),screen,config.eleven,finishPlay);break;
     case 'editGenerate':voiceCorrections(current,save,config.eleven);break;
     case 'retry':review(current);break;
     case 'summary':summary(current);break;

@@ -1,16 +1,18 @@
 import { $,api,esc,icon,ib,header,clock,toast,avatar } from './ui.js';
+import { progress,listenPass } from './progress.js';
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
 const jobs=new Map();
 const voicing=new Set();
 const spoken=r=>r.lines.map((line,index)=>({...line,index})).filter(l=>l.who==='me'||l.who==='partner');
 const complete=r=>r.edits?.length>0 && r.edits.length===spoken(r).length;
-let active,dispose;
+let active,dispose,finish;
 
 export function closeCorrections(){
   dispose?.();
   dispose=null;
   active=null;
+  finish=null;
 }
 function counts(r){
   return Object.entries(labels).map(([key,label])=>{
@@ -24,7 +26,7 @@ export function correctionCard(r){
   if(complete(r))return `<button class="grade-card" data-do="corrections">
     <span class="row"><strong>あなたの全発言を添削　${total}件</strong>${icon('right')}</span>
     <span class="grades">${counts(r)}</span>
-    <span class="grade-link">${icon('book')} 添削と会話の復習を見る</span></button>`;
+    <span class="grade-link">${icon('book')} 添削と会話の復習を見る${r.editClips?.length?' ・ '+progress(r):''}</span></button>`;
   if(jobs.has(r))return `<p class="working">全発言を添削中…　${r.edits?.length||0} / ${spoken(r).length} 行</p>`;
   return `<section class="notice"><strong>あなたの全発言を添削　${total}件</strong>${r.editError?`<p class="warn">${esc(r.editError)}</p>`:''}<p>この通話の文字起こしをOpenAIに送り、言い方と理由を確認できます。</p><button data-do="correct" class="pill">${r.edits?.length?'添削を再開':'全発言を添削'}（API利用）</button></section>`;
 }
@@ -97,7 +99,7 @@ export function groupsFor(edits){
   return groups;
 }
 
-export function showCorrections(r,p,screen,eleven){
+export function showCorrections(r,p,screen,eleven,finishPlay){
   screen(header('全発言の添削','summary')+`
     <div class="row"><h1>${p.name}との会話</h1><small>${clock(r.duration)}</small></div>
     <div class="grades">${counts(r)}</div>
@@ -107,6 +109,7 @@ export function showCorrections(r,p,screen,eleven){
     <button data-do="summary" class="link">振り返りへ戻る</button>
     <div id="editPlayer"></div>`);
   active=r;
+  finish=()=>finishPlay(r,r);
   renderAudio(r,eleven);
 }
 function renderAudio(r,eleven){
@@ -118,7 +121,7 @@ function renderAudio(r,eleven){
   if(!groups.length){area.textContent='再生できる英文がありません。';return}
   if(done===groups.length){
     area.innerHTML='<button class="pill" data-do="editPlay">'+icon('play')+' 添削後の会話を再生</button>';
-    dispose=bindPlayer(r.editClips,groups);
+    dispose=bindPlayer(r.editClips,groups,progress(r),finish);
     return;
   }
   if(voicing.has(r)){area.innerHTML=`<p class="working">復習音声を作成中…　${done} / ${groups.length}</p>`;return}
@@ -154,10 +157,11 @@ export async function voiceCorrections(r,save,eleven){
   }
 }
 
-function bindPlayer(clips,groups){
+function bindPlayer(clips,groups,label,finish){
+  const pass=listenPass(finish);
   const bar=$('#editPlayer');
   bar.className='player';
-  bar.innerHTML=`<div class="row"><button data-do="editRate">1×</button>${ib('editPrev','prev','前の発言')}${ib('editPlay','play','再生・一時停止')}${ib('editNext','next','次の発言')}${ib('editLoop','loop','リピート')}</div>`;
+  bar.innerHTML=`<div class="play-count" aria-live="polite">${label}</div><div class="row"><button data-do="editRate">1×</button>${ib('editPrev','prev','前の発言')}${ib('editPlay','play','再生・一時停止')}${ib('editNext','next','次の発言')}${ib('editLoop','loop','リピート')}</div>`;
   const audio=new Audio();
   const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,time:clips[n].cues[j]})));
   const cards=[...document.querySelectorAll('[data-turn]')];
@@ -173,8 +177,10 @@ function bindPlayer(clips,groups){
     const rect=el.getBoundingClientRect();
     if(rect.top<0||rect.bottom>bar.getBoundingClientRect().top)el.scrollIntoView({block:'center',behavior:'smooth'});
   }
-  function play(target){
+  function play(target,continuing=false){
     if(!target)return;
+    if(!continuing)pass.seek(target===targets[0],audio.ended||target.clip>part||
+      (target.clip===part && target.time>audio.currentTime));
     if(part!==target.clip){
       part=target.clip;
       if(url)URL.revokeObjectURL(url);
@@ -194,8 +200,8 @@ function bindPlayer(clips,groups){
   audio.onplay=()=>playButton.innerHTML=icon('pause');
   audio.onpause=()=>playButton.innerHTML=icon('play');
   audio.onended=()=>{
-    if(part+1<clips.length)play(targets.find(t=>t.clip===part+1));
-    else if(loop)play(targets[0]);
+    if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
+    else if(!pass.end()&&loop)play(targets[0]);
   };
   const toggle=()=>{
     if(!audio.paused)audio.pause();

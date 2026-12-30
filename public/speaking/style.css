@@ -163,6 +163,9 @@ article strong,.line strong{color:white;font-size:20px;line-height:1.4}
 .line.active{box-shadow:inset 0 0 0 2px var(--accent);background:#193e44}
 .player{position:sticky;bottom:10px;background:#253851;box-shadow:0 4px 20px #08122599;border-radius:20px;padding:16px}
 .player input{width:100%;accent-color:var(--accent)}
+.play-count{text-align:center;color:var(--accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.completed{margin:20px 0}
+.completed summary{cursor:pointer;padding:10px 0;color:var(--muted)}
 .player .row{margin-top:8px}
 .player [data-do=play]{background:var(--accent);color:var(--bg);width:52px;height:52px}
 .grade-card,.voice-order{width:100%;display:block;text-align:left;padding:16px;background:linear-gradient(130deg,#1b3744,#1b2c44);border:1px solid #427069;border-radius:18px;margin-top:16px}
