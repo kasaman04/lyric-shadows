@@ -42,7 +42,7 @@ export class Call {
     root.className='incall';
     root.innerHTML=`<section class="call">
       <div class="faces">${expressions.map(f=>`<img id="face-${f}" src="${image(p,f)}" alt="">`).join('')}</div>
-      <div class="calltop">${ib('phone','back','通話を終了')}<div><strong>${p.name}</strong><small><i></i> <time>00:00</time> ${this.demo?'・画面デモ':''}</small></div>${ib('help','book','聞き返し')}</div>
+      <div class="calltop">${ib('leave','back','保存せずに相手選択へ戻る')}<div><strong>${p.name}</strong><small><i></i> <time>00:00</time> ${this.demo?'・画面デモ':''}</small></div>${ib('help','book','聞き返し')}</div>
       <div class="callbottom"><div class="overlays"><section class="captions" hidden><strong lang="en"></strong><p lang="ja"></p></section><aside hidden aria-live="polite"></aside></div>
       <div class="wave">${Array.from({length:25},(_,i)=>`<b style="--h:${7+Math.round(24*Math.abs(Math.sin(i*51))*Math.sin(i/25*Math.PI))}px;animation-delay:-${i*.13}s"></b>`).join('')}</div>
       <div class="turn" role="status">マイクを準備中…</div>
@@ -317,7 +317,8 @@ export class Call {
     if(a==='rewind')return this.history.back();
     if(a==='captions')return this.history.toggle();
     if(a==='stopReplay')return this.history.stopReplay();
-    if(a==='phone')return this.end();
+    if(a==='leave')return this.end();
+    if(a==='phone')return this.finishAndSave();
     if(a==='sound'||a==='mic')return this.toggle(a);
     if(a==='dismiss'){this.clear();this.schedule();return}
     if(a==='again'||a==='slow')return this.replay(this.supportText||this.last(),a==='slow');
@@ -325,6 +326,7 @@ export class Call {
   }
   stop(){
     this.closed=true;
+    this.lines=[];
     this.history.close();
     for(const key of ['meter','timer','sample','watchdog','drop','greeting','hintTimer'])clearTimeout(this[key]);
     this.abort.abort();
@@ -334,9 +336,16 @@ export class Call {
     this.ctx?.close().catch(()=>{});
     this.audio.srcObject=null;
   }
+  // Only the red 終了 control may hand a transcript to the review pipeline.
+  finishAndSave(){
+    if(this.closed)return;
+    const record={person:this.p.id,at:this.started,duration:this.seconds(),lines:this.lines.sort((a,b)=>a.at-b.at),demo:this.demo};
+    this.stop();
+    this.onEnd(record);
+  }
   end(error){
     if(this.closed)return;
     this.stop();
-    this.onEnd({person:this.p.id,at:this.started,duration:this.seconds(),lines:this.lines.sort((a,b)=>a.at-b.at),demo:this.demo},error);
+    this.onEnd(null,error);
   }
 }

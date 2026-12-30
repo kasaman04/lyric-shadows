@@ -109,7 +109,6 @@ select{max-width:60%}
 .controls [data-do=hint] span{color:var(--accent);background:#24524fc9}
 .controls [data-do=phone] span{background:#f55057}
 .controls [data-do=phone] svg{transform:rotate(135deg)}
-.calltop [data-do=phone] svg{fill:none}
 .controls .muted span{background:#fcfaff;color:#2e3540}
 .muted span::after{content:"";position:absolute;width:60%;height:2px;background:currentColor;transform:rotate(45deg)}
 aside{background:#0d192be0;backdrop-filter:blur(16px);border:1px solid #ffffff40;border-radius:20px;padding:8px 16px 15px;margin:auto;text-align:left;overflow:auto;max-height:40dvh;overflow-wrap:anywhere}
