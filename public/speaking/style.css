@@ -113,6 +113,28 @@ select{max-width:60%}
 .muted span::after{content:"";position:absolute;width:60%;height:2px;background:currentColor;transform:rotate(45deg)}
 aside{background:#0d192be0;backdrop-filter:blur(16px);border:1px solid #ffffff40;border-radius:20px;padding:8px 16px 15px;margin:auto;text-align:left;overflow:auto;max-height:40dvh;overflow-wrap:anywhere}
 aside strong{font-size:21px}
+#hintText strong{display:block;font-size:clamp(18px,5.1vw,22px);line-height:1.3}
+#hintText p{margin:5px 0 0;color:var(--accent);font-size:clamp(15px,4.1vw,18px);line-height:1.42}
+.more-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:650;min-height:42px;width:100%;border:1.5px solid currentColor;border-radius:30px;margin:12px 0 0;font-size:15px}
+.more-hint svg{width:19px;height:19px;transform:rotate(90deg);stroke-width:2.6}
+.more-hint[aria-expanded=true] svg{transform:rotate(-90deg)}
+.more-hint:active{background:#87f3cb24}
+.controls [data-do=hint][aria-pressed=true] span{background:var(--accent);color:#0b2a2d}
+/* Keep the partner's face in the space above the combined subtitle and hint cards. */
+.call:has(aside:not([hidden]) #hintText){display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#0c1729}
+.call:has(aside:not([hidden]) #hintText) .calltop{position:absolute;top:0;left:0;right:0;z-index:1}
+.call:has(aside:not([hidden]) #hintText) .faces{position:relative;grid-row:1;min-height:0}
+.call:has(aside:not([hidden]) #hintText) .faces img{height:155%;object-position:50% 20%}
+.call:has(aside:not([hidden]) #hintText) .faces::after{height:155%;background:linear-gradient(#091326d9,transparent 32%,transparent 54%,#0c1729 99%)}
+.call:has(aside:not([hidden]) #hintText) .callbottom{grid-row:2}
+.overlays:has(.more-hint):has(aside:not([hidden])){max-height:min(51dvh,calc(100dvh - 340px))}
+@media(max-height:740px){
+  .overlays:has(.more-hint):has(aside:not([hidden])){max-height:max(92px,calc(100dvh - 306px))}
+  .overlays .captions{padding:10px 12px}
+  .overlays .captions strong{font-size:18px}
+  .overlays aside{padding:3px 12px 10px}
+  .more-hint{margin-top:8px}
+}
 aside p{color:white;margin-bottom:0}
 aside .row:last-child button{color:var(--accent);font-size:14px;padding:14px 0 0}
 .entry,article,.notice,.line{width:100%;background:var(--panel);border-radius:17px;padding:16px;text-align:left;margin:12px 0;overflow-wrap:anywhere}

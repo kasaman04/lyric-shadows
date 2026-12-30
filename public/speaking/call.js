@@ -13,9 +13,18 @@ export function expression(text,id) {
   if(id==='lucas' && /!/.test(text)) return 'smile';
   return 'talk';
 }
-export function starter(text) {
-  const clean=text.trim().replace(/[….,!?]+$/g,'').split(/\s+/);
-  return clean.slice(0,Math.min(5,Math.max(1,clean.length-(/[.!?]$/.test(text.trim())?1:0)))).join(' ')+' …';
+const demoHint={kind:'hint',english:'It was busy, but',japanese:'忙しかったけど',continuation:'I had fun.',fullJapanese:'忙しかったけど、楽しかったよ。'};
+const greetingHint={kind:'hint',english:'How was your',japanese:'今日はどんな',continuation:'day?',fullJapanese:'今日はどんな一日だった？'};
+function hintPair({english,japanese,continuation,fullJapanese}){
+  const clean=s=>typeof s==='string'?s.trim().replace(/^[“"]|[”"]$/g,'').trim():'';
+  const start=clean(english).replace(/(?:…+|\.{2,})$/,'').trim();
+  const ja=clean(japanese).replace(/(?:…+|\.{2,})$/,'').trim();
+  const rest=clean(continuation).replace(/^(?:…+|\.{2,})/,'').trim();
+  const fullJa=clean(fullJapanese);
+  if(!start||!ja||!rest||!fullJa||ja===fullJa||/[.!?]$/.test(start)||start.split(/\s+/).length>5)return null;
+  const full=start+' '+rest;
+  if(/^(?:you (?:can|could|should|might) (?:start|say|respond|reply|answer|try)|(?:try |start by )?saying\b|here['’]s (?:a|an) (?:hint|way|reply)|for example\b|say:)/i.test(full))return null;
+  return {short:[start+' …',ja+'…'],full:[full,fullJa]};
 }
 
 const actions=[['mic','マイク'],['sound','音声'],['hint','ヒント'],['phone','終了']];
@@ -245,25 +254,60 @@ export class Call {
     this.pauseHelp=false;
     clearTimeout(this.hintTimer);
     $('aside').hidden=true;
+    this.hint=null;
+    $('[data-do=hint]').setAttribute('aria-pressed','false');
     this.supportText='';
   }
-  support({kind,english,japanese}){
+  showHint(data){
+    const pair=hintPair(data);
+    this.clear();
+    this.pauseHelp=this.userSpeaking;
+    if(!pair){
+      if(!this.playing)this.state('あなたの番です','listen');
+      toast('ヒントを作れませんでした。もう一度ヒントを押してください。');
+      return;
+    }
+    this.log('help',pair.short.join('\n'),'hint');
+    this.hint={pair,entry:this.lines.at(-1)};
+    const box=$('aside');
+    box.innerHTML=`<div class="row"><small>${icon('hint')} ヒント</small>${ib('dismiss','close','閉じる')}</div>
+      <div id="hintText"><strong lang="en"></strong><p lang="ja"></p></div>
+      <button class="more-hint" data-do="expandHint" aria-controls="hintText">${icon('right')}<span></span></button>`;
+    box.hidden=false;
+    $('[data-do=hint]').setAttribute('aria-pressed','true');
+    this.renderHint(false);
+    if(!this.playing)this.state('あなたの番です','warm');
+  }
+  renderHint(full){
+    const hint=this.hint;
+    if(!hint)return;
+    hint.expanded=full;
+    const [en,ja]=full?hint.pair.full:hint.pair.short;
+    $('#hintText strong').textContent=en;
+    $('#hintText p').textContent=ja;
+    const button=$('[data-do=expandHint]');
+    button.setAttribute('aria-expanded',String(full));
+    button.querySelector('span').textContent=full?'短いヒントに戻す':'さらにヒント';
+    if(full)hint.entry.text=hint.pair.full.join('\n');
+    $('.overlays').scrollTop=$('.overlays').scrollHeight;
+  }
+  support(data){
+    const {kind,english,japanese}=data;
+    if(kind==='hint')return this.showHint(data);
     if(!english?.trim())return this.listen();
     this.clear();
-    const hint=kind==='hint';
-    this.pauseHelp=hint&&this.userSpeaking;
-    const text=hint?starter(english):english.trim();
+    const text=english.trim();
     const ja=['meaning','explain','say'].includes(kind)?japanese:'';
     this.log('help',text+(ja?'\n'+ja:''),kind);
     if(!['repeat','slow'].includes(kind)){
       this.supportText=text;
-      const title=({hint:'ヒント',meaning:'この表現の意味',caption:'英語字幕',say:'英語で言うと',explain:'日本語で解説',simplify:'やさしい英語'})[kind]||'聞き返し';
-      $('aside').innerHTML=`<div class="row"><small>${icon(hint?'hint':'book')} ${title}</small>${ib('dismiss','close','閉じる')}</div><strong lang="en">${esc(text)}</strong>${ja?`<p>${esc(ja)}</p>`:''}${hint?'':`<div class="row"><button data-do="again">もう一度聞く</button><button data-do="slow">ゆっくり聞く</button></div>`}`;
+      const title=({meaning:'この表現の意味',caption:'英語字幕',say:'英語で言うと',explain:'日本語で解説',simplify:'やさしい英語'})[kind]||'聞き返し';
+      $('aside').innerHTML=`<div class="row"><small>${icon('book')} ${title}</small>${ib('dismiss','close','閉じる')}</div><strong lang="en">${esc(text)}</strong>${ja?`<p>${esc(ja)}</p>`:''}<div class="row"><button data-do="again">もう一度聞く</button><button data-do="slow">ゆっくり聞く</button></div>`;
       $('aside').hidden=false;
       $('.overlays').scrollTop=$('.overlays').scrollHeight;
     }
     if(['repeat','slow','missed','simplify'].includes(kind))this.replay(text,kind==='slow');
-    else if(!this.playing)this.state('あなたの番です',hint?'warm':'listen');
+    else if(!this.playing)this.state('あなたの番です','listen');
   }
   replay(text,slow){
     if(!text)return toast('相手の発言のあとに使えます。');
@@ -283,21 +327,25 @@ export class Call {
       if(!auto)toast('少し待ってからお試しください。');
       return;
     }
-    if(!this.lines.length && kind!=='hint')return toast('相手の発言のあとに使えます。');
-    if(!this.lines.length)return this.support({kind:'hint',english:'How was your …'});
-    if(this.demo)return this.support(kind==='hint'?{kind,english:"I've been working on …"}:{kind,english:this.last(),japanese:'今日はどんな一日だった？'});
+    if(kind==='hint' && this.hint)return this.renderHint(false);
+    if(kind==='hint' && this.hintRequest===this.version)return;
+    const lines=this.lines.filter(l=>l.who!=='help').slice(-10);
+    if(!lines.length && kind!=='hint')return toast('相手の発言のあとに使えます。');
+    if(!lines.length)return this.support(greetingHint);
+    if(this.demo)return this.support(kind==='hint'?demoHint:{kind,english:this.last(),japanese:'今日はどんな一日だった？'});
     this.clear();
     this.pauseHelp=this.userSpeaking;
     const token=this.version;
+    if(kind==='hint')this.hintRequest=token;
     if(!this.playing)this.state(kind==='hint'?'ヒントを考え中…':'意味を確認中…','warm');
     try{
-      const data=await api('assist',{person:this.p.id,kind,lines:this.lines.slice(-10)},this.abort.signal);
+      const data=await api('assist',{person:this.p.id,kind,lines},this.abort.signal);
       if(token===this.version&&!this.closed)this.support({...data,kind});
     }catch(e){
       if(token!==this.version||this.closed)return;
       if(!this.playing)this.state('あなたの番です','listen');
       if(!auto)toast(e.message);
-    }
+    }finally{if(this.hintRequest===token)this.hintRequest=null}
   }
   toggle(key,value=!this[key]){
     this[key]=value;
@@ -314,6 +362,7 @@ export class Call {
     }
   }
   action(a){
+    if(a==='expandHint')return this.renderHint(!this.hint?.expanded);
     if(a==='rewind')return this.history.back();
     if(a==='captions')return this.history.toggle();
     if(a==='stopReplay')return this.history.stopReplay();

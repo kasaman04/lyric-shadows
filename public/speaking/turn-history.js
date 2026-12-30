@@ -88,10 +88,11 @@ export class TurnHistory {
     $('.overlays').scrollTop=0;
     $('[data-do=captions]').setAttribute('aria-pressed',String(this.enabled));
     if(this.enabled){
-      this.call.clear();
+      if(!this.call.hint)this.call.clear();
       if(this.selected)this.selected.failed=false;
     }
     this.draw();
+    if(this.call.hint)$('.overlays').scrollTop=$('.overlays').scrollHeight;
     this.call.schedule();
   }
   draw(){
