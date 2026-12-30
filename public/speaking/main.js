@@ -1,0 +1,263 @@
+import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
+import { Call } from './call.js';
+
+const cast=await fetch('cast.json').then(r=>r.json());
+const person=id=>cast.find(p=>p.id===id)||cast[2];
+let config={},error='',historyList=[],storage=true;
+let prefs=JSON.parse(localStorage.getItem('speaking-options')||'{}');
+let p=person(prefs.person),call,current,index=0,player,url,tab='chat',savedOnly=false;
+const pending=new Set();
+const date=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const writePrefs=()=>localStorage.setItem('speaking-options',JSON.stringify({...prefs,person:p.id}));
+try{config=await api('config')}catch(e){error=e.message}
+try{historyList=(await records('getAll')).sort((a,b)=>b.at-a.at)}catch{storage=false}
+async function save(r){
+  if(r.demo || r.deleted)return;
+  try{await records('put',r)}catch{storage=false;toast('保存できません。この画面を閉じると記録が消える場合があります。')}
+}
+function screen(html,keep=false){
+  player?.pause();
+  if(url)URL.revokeObjectURL(url);
+  url=player=null;
+  root.className='';
+  root.innerHTML=html;
+  if(!keep)window.scrollTo(0,0);
+}
+function home(which=tab,keep=false){
+  current=null;
+  tab=which;
+  const chat=tab==='chat';
+  const rows=historyList.filter(r=>!savedOnly||r.saved);
+  screen(header('スピーキング','home',ib('settings','settings','設定'))+`
+    <nav><button data-do="chat" aria-pressed="${chat}">${icon('chat')} 会話</button><button data-do="list" aria-pressed="${!chat}">${icon('book')} 復習</button></nav>
+    ${!storage?'<p class="warn">このブラウザでは履歴を保存できません。</p>':''}
+    ${chat?`<h1>今日は誰と話す？</h1>
+      <div class="grid">${cast.map(c=>`<button class="card" data-do="pick" data-id="${c.id}" aria-pressed="${c===p}"><img src="${image(c)}" alt=""><span>${c.name}<small>${c.role}</small></span><b>${icon('check')}</b></button>`).join('')}</div>
+      <div class="launch"><button class="primary" data-do="prepare">${icon('phone')} ${p.name}と話す</button>
+      <button class="link" data-do="demo">無料の画面デモを見る</button></div>`:
+    `<div class="row"><h1>これまでの会話</h1><button data-do="filter" aria-pressed="${savedOnly}" class="pill">${icon('save')} 保存済み</button></div>
+    ${rows.map(r=>`<button class="entry" data-do="open" data-id="${r.id}">${avatar(person(r.person))}<span><strong>${person(r.person).name}　${clock(r.duration)}</strong><small>${date(r.at)} ・ ${r.items?r.items.length+'件の復習':pending.has(r.id)?'振り返り中…':'未作成'}</small></span>${r.saved?icon('save'):''}${icon('right')}</button>`).join('')||`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから教材を開けます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`}
+    <p class="mutedtext">このブラウザに保存されます。サイトデータを消すと履歴も削除されます。</p>`}`,keep);
+}
+function select(key,label,options,value){
+  return `<label>${label}<select id="${key}">${options.map(([v,name])=>`<option value="${v}" ${v===value?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`;
+}
+function settings(){
+  modal('通話の設定',`
+  ${select('model','会話モデル',(config.models||['gpt-realtime-2.1-mini','gpt-realtime-2.1']).map(v=>[v,v.endsWith('mini')?'Realtime 2.1 mini':'Realtime 2.1']),prefs.model)}
+  ${select('speed','話す速さ',[[0,'相手に合わせる'],[.85,'ゆっくり'],[1,'ふつう'],[1.1,'速め']],prefs.speed)}
+  ${select('hint','自動ヒント',[[-1,'相手に合わせる'],[4,'4秒後'],[6,'6秒後'],[9,'9秒後'],[0,'手動のみ']],prefs.hint??-1)}
+  ${select('voice',p.name+'の声',(config.voices||[p.voice]).map(v=>[v,v+(v===p.voice?'（標準）':'')]),prefs.voices?.[p.id]||p.voice)}
+  <p>声は相手ごとに保存します。速さと自動ヒントは全員共通です。復習音声には別の声を使います。</p>
+  <button class="primary" data-do="apply">設定を保存</button>
+  ${config.owner?'<button class="link" data-do="lock">この端末の通話利用を解除</button>':config.locked?'<button class="link" data-do="prepare">専用コードを入力</button>':''}`);
+}
+function unlock(){
+  modal('スピーキングの利用設定',`
+  <p>通話と復習には有料APIを使用します。本人用の専用コードを入力してください。入力だけでは通話は始まりません。</p>
+  <form id="accessForm">
+    <label for="accessCode">専用コード</label>
+    <input type="password" id="accessCode" maxlength="48" required autocomplete="off" placeholder="専用コードを貼り付け">
+    <p class="warn" role="alert" id="accessError"></p>
+    <p>このブラウザで30日間有効です。設定からいつでも解除できます。</p>
+    <button type="submit" class="primary">このブラウザで利用する</button>
+  </form>
+  <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
+  $('#accessForm').onsubmit=async e=>{
+    e.preventDefault();
+    const form=e.currentTarget;
+    const btn=form.querySelector('button');
+    btn.disabled=true;
+    try{
+      config=await api('unlock',{code:form.querySelector('input').value.trim()});
+      form.reset();
+      if($('#sheet').open && form.isConnected){
+        $('#sheet').close();
+        if(tab==='list')home('list');else prepare();
+      }
+    }catch(e){form.querySelector('#accessError').textContent=e.message}
+    finally{btn.disabled=false}
+  };
+}
+function prepare(){
+  if(config.locked)return unlock();
+  modal(p.name+'と話す',`
+    <div class="profile">${avatar(p)}<div><b>${p.role}</b> <small>${p.level}</small><p>${p.topics}</p></div></div>
+    <p>最初の3秒はあなたの番です。何も言わなければ${p.name}が話し始めます。</p>
+    <p>「どういう意味？」「What does that mean?」で英文と訳を確認できます。右上の本のボタンでも表示できます。</p>
+    ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
+    <p>通話の原音は保存しません。文字起こしと教材はこのブラウザに保存し、復習画面で削除できます。</p></div>
+    <button class="primary" data-do="start">${icon('phone')} 通話を開始</button>`:`<p class="warn">${esc(error||'サーバーに OPENAI_API_KEY が設定されていません。')}</p>`}
+    <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
+}
+function start(demo){
+  const memory=historyList.filter(r=>r.person===p.id && r.memory).slice(0,3).reverse().map(r=>date(r.at)+' '+r.memory).join('\n');
+  const opts={model:prefs.model,voice:prefs.voices?.[p.id],speed:prefs.speed,hint:prefs.hint,memory};
+  call=new Call(p,opts,demo,(r,reason)=>{
+    call=null;
+    if(reason)toast(reason);
+    if(demo){
+      r.duration=36;
+      r.lines=[{at:18,who:'me',text:'This ad… um…'}];
+      r.items=[{kind:'詰まった表現',index:0,english:'What do you think about this ad?',japanese:'このCM、どう思う？',note:'相手の意見を聞くときは、What do you think about … の後に話題を置きます。',follow:'Which part did you like?',followJa:'どの部分が好きだった？',dialogue:[
+        {who:'me',en:'What do you think about this ad?',ja:'このCM、どう思う？'},
+        {who:'partner',en:'It made me laugh!',ja:'笑っちゃった！'},
+        {who:'me',en:'Which part did you like?',ja:'どの部分が好きだった？'},
+        {who:'partner',en:'The dog in the suit!',ja:'スーツを着た犬！'}
+      ]}];
+      return summary(r);
+    }
+    if(!r.lines.length){home('chat');if(!reason)toast('復習する発言はまだありません。');return}
+    r.id=crypto.randomUUID();
+    historyList.unshift(r);
+    save(r);
+    review(r);
+  });
+  call.start();
+}
+async function review(r){
+  if(pending.has(r.id))return;
+  pending.add(r.id);
+  summary(r);
+  try{
+    const data=await api('review',{person:r.person,lines:r.lines});
+    r.items=data.items;
+    r.memory=data.memory;
+    delete r.error;
+  }catch(e){r.error=e.message}
+  pending.delete(r.id);
+  await save(r);
+  if(current===r)summary(r);
+  else if(!current&&!call&&tab==='list')home('list',true);
+}
+function summary(r){
+  current=r;
+  const partner=person(r.person);
+  const count=r.items?.length;
+  const support=r.lines.filter(l=>l.who==='help'&&['meaning','explain','say','hint'].includes(l.kind));
+  screen(header('通話の振り返り',r.demo?'chat':'list',r.demo?'':ib('delete','bin','記録を削除'))+`
+    ${r.demo?'<p class="demo">デモ用の会話例です。履歴には残りません。</p>':''}
+    <section class="hero"><img src="${image(partner,'smile')}" alt=""><div><small>${r.demo?'SAMPLE':date(r.at)}</small><h1>${partner.name}</h1>${icon('phone')} ${clock(r.duration)} ${count?' ・ 復習 '+count+'件':''}</div></section>
+    ${count?`<h2>もう一度練習したい場面</h2>
+    ${r.items.map((i,n)=>`<button class="entry" data-do="item" data-id="${n}"><span><small>${clock(r.lines[i.index].at)}　${esc(i.kind)}</small><strong lang="en">${esc(i.english)}</strong></span>${icon('right')}</button>`).join('')}
+    <button class="primary" data-do="item" data-id="0">${icon('book')} 復習を始める</button>`:
+    pending.has(r.id)?'<p class="working">会話を振り返っています…</p>':`<p class="warn">${esc(r.error||'教材はまだ作成されていません。')}</p><button class="primary" data-do="retry">復習を作成（API利用）</button>`}
+    ${support.length?`<h2>通話中に確認した表現</h2>${support.map(l=>`<p class="notice">${clock(l.at)}　${esc(l.text)}</p>`).join('')}`:''}
+    ${r.demo?'':`<details><summary>通話の文字起こし</summary>${r.lines.filter(l=>l.who!=='help').map(l=>`<p>${clock(l.at)}　${l.who==='me'?'あなた':partner.name}<br>${esc(l.text)}</p>`).join('')}</details>
+    <button class="link" data-do="save">${icon('save')} ${r.saved?'保存済みから外す':'保存済みに追加'}</button>`}
+    <button class="link" data-do="chat">相手選択へ戻る</button>`);
+}
+function detail(n){
+  index=n;
+  const i=current.items[n], l=current.lines[i.index];
+  screen(header('場面の復習','summary')+`<p class="accent">${n+1} / ${current.items.length}　　 ${clock(l.at)} ・ ${esc(i.kind)}</p>
+    <h2>${l.who==='me'?'あなたの発言':l.who==='help'?'確認した表現':person(current.person).name+'の発言'}</h2><section class="notice">${esc(l.text)}</section>
+    <h2>自然な言い方</h2><article><strong lang="en">${esc(i.english)}</strong><p>${esc(i.japanese)}</p><div class="note">${icon('hint')} ${esc(i.note)}</div></article>
+    <h2>会話を広げるなら</h2><article><strong lang="en">${esc(i.follow)}</strong><p>${esc(i.followJa)}</p></article>
+    <button class="primary" data-do="dialogue">${icon('play')} ミニ会話で練習する</button>
+    ${n+1<current.items.length?`<button class="link" data-do="item" data-id="${n+1}">次の場面へ ${icon('right')}</button>`:''}`);
+}
+async function generate(){
+  const r=current,i=r.items[index];
+  if(pending.has(i)||i.blob||r.demo)return;
+  pending.add(i);
+  dialogue();
+  try{
+    const data=await api('audio',{person:r.person,turns:i.dialogue});
+    i.blob=new Blob([Uint8Array.from(atob(data.audio),x=>x.charCodeAt(0))],{type:'audio/mpeg'});
+    i.cues=data.cues;
+    await save(r);
+  }catch(e){toast(e.message)}
+  pending.delete(i);
+  if(current===r && r.items[index]===i && $('.lines'))dialogue();
+}
+function dialogue(){
+  const r=current,i=r.items[index],partner=person(r.person);
+  screen(header('ミニ会話','detail',r.demo?'':ib('save','save',r.saved?'保存済みから外す':'保存済みに追加'))+`
+    <p class="accent">${r.demo?'SAMPLE ・ 無音デモ':partner.name+' ・ '+i.kind}</p>
+    <div class="lines">${i.dialogue.map((l,n)=>`<button class="line ${l.who}" data-do="jump" data-id="${n}">${l.who==='me'?'<b>YOU</b>':avatar(partner)}<span><small>${l.who==='me'?'あなた':partner.name}</small><strong lang="en">${esc(l.en)}</strong>${esc(l.ja)}</span></button>`).join('')}</div>
+    ${i.blob?`<div class="player"><input type="range" min="0" max="1" step=".05" value="0" aria-label="再生位置">
+    <div class="row"><button data-do="rate">1×</button>${ib('prev','prev','前の行')}${ib('play','play','再生・一時停止')}${ib('next','next','次の行')}${ib('loop','loop','繰り返し')}</div></div>`:
+    r.demo?'<p class="mutedtext">実際の通話では、ここで2人分の音声を作成できます。</p>':
+    pending.has(i)?'<p class="working">2人分の音声を作成中…</p>':
+    config.eleven?'<button class="primary" data-do="generate">復習音声を作成</button><p class="mutedtext">英文をElevenLabsに送ります。作成時にクレジットを使用し、音声はこのブラウザに保存します。</p>':'<p>復習音声にはELEVENLABS_API_KEYの設定が必要です。</p>'}
+    <button class="link" data-do="summary">振り返りへ戻る</button>`);
+  if(!i.blob)return;
+  url=URL.createObjectURL(i.blob);
+  const audio=player=new Audio(url);
+  const range=$('.player input');
+  const rows=[...document.querySelectorAll('.line')];
+  audio.onloadedmetadata=()=>range.max=audio.duration;
+  audio.ontimeupdate=()=>{
+    range.value=audio.currentTime;
+    const active=Math.max(0,i.cues.findLastIndex(t=>t<=audio.currentTime));
+    rows.forEach((row,n)=>row.classList.toggle('active',active===n));
+  };
+  range.oninput=()=>audio.currentTime=Number(range.value);
+  audio.onplay=()=>{if(audio===player)$('[data-do=play]').innerHTML=icon('pause')};
+  audio.onpause=()=>{if(audio===player)$('[data-do=play]').innerHTML=icon('play')};
+}
+function playback(a,id,btn){
+  if(!player)return;
+  const cues=current.items[index].cues;
+  if(a==='loop'){player.loop=!player.loop;btn.setAttribute('aria-pressed',player.loop);return}
+  if(a==='rate'){
+    const rates=[1,1.25,.75,.9];
+    player.playbackRate=rates[(rates.indexOf(player.playbackRate)+1)%rates.length];
+    btn.textContent=player.playbackRate+'×';
+    return;
+  }
+  if(a==='play'&&!player.paused)return player.pause();
+  const n=cues.findLastIndex(t=>t<=player.currentTime);
+  if(a!=='play')player.currentTime=cues[Math.max(0,Math.min(cues.length-1,a==='jump'?Number(id):n+(a==='prev'?-1:1)))];
+  player.play().catch(()=>toast('音声を再生できませんでした。'));
+}
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-do]');
+  if(!btn)return;
+  const {do:a,id}=btn.dataset;
+  if(call)return call.action(a);
+  if(a==='apply'){
+    prefs={model:$('#model').value,speed:Number($('#speed').value),hint:Number($('#hint').value)<0?undefined:Number($('#hint').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
+    writePrefs();
+  }
+  $('#sheet').close();
+  if(config.locked && ['list','start','generate','retry'].includes(a)){tab='list';return unlock()}
+  switch(a){
+    case 'lock':
+      try{config=await api('lock',{});home('chat');toast('この端末の通話利用を解除しました。')}
+      catch(e){toast(e.message)}
+      break;
+    case 'home':location.href='/';break;
+    case 'pick':p=person(id);writePrefs();home('chat',true);break;
+    case 'chat':case 'list':home(a);break;
+    case 'filter':savedOnly=!savedOnly;home('list');break;
+    case 'settings':settings();break;
+    case 'prepare':prepare();break;
+    case 'start':case 'demo':start(a==='demo');break;
+    case 'open':summary(historyList.find(r=>r.id===id));break;
+    case 'retry':review(current);break;
+    case 'summary':summary(current);break;
+    case 'item':detail(Number(id));break;
+    case 'detail':detail(index);break;
+    case 'dialogue':dialogue();break;
+    case 'generate':generate();break;
+    case 'delete':modal('この通話を削除しますか？','<p>文字起こし、要約、復習教材、作成した音声をこのブラウザから削除します。</p><button class="primary danger" data-do="remove">削除する</button>');break;
+    case 'remove':{
+      const r=current;
+      r.deleted=true;
+      try{await records('delete',r.id)}catch{r.deleted=false;toast('削除できませんでした。');return}
+      historyList=historyList.filter(x=>x!==r);home('list');break;
+    }
+    case 'save':
+      current.saved=!current.saved;
+      save(current);
+      toast(current.saved?'保存済みに追加しました':'保存済みから外しました');
+      if(!player&&!$('.lines'))summary(current);
+      else btn.setAttribute('aria-pressed',current.saved);
+      break;
+    case 'rate':case 'loop':case 'jump':case 'play':case 'prev':case 'next':playback(a,id,btn);break;
+  }
+});
+window.addEventListener('pagehide',()=>{if(call){call.stop();call=null;home('chat')}player?.pause()});
+home();

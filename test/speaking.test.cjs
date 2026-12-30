@@ -1,0 +1,144 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const fs=require('node:fs');
+const path=require('node:path');
+const express=require('express');
+const {randomBytes, createHash}=require('node:crypto');
+const {router,sessionFor}=require('../lib/speaking');
+const people=require('../public/speaking/cast.json');
+const {TTS_MODEL_ID}=require('../lib/elevenlabs-model');
+
+test('nine distinct voices, all nine expressions per person and a learner-paced VAD',()=>{
+  assert.equal(new Set(people.map(p=>p.voice)).size,9);
+  for(const p of people) {
+    const s=sessionFor(p,{voice:'fake',model:'invalid',speed:50});
+    assert.equal(s.model,'gpt-realtime-2.1-mini');
+    assert.equal(s.audio.output.voice,p.voice);
+    assert.equal(s.audio.output.speed,p.speed);
+    assert.equal(s.audio.input.turn_detection.eagerness,'low');
+    assert.equal(s.audio.input.turn_detection.interrupt_response,true);
+    assert.ok(s.instructions.includes(p.profile));
+    assert.deepEqual(s.audio.input.transcription.languages,['en','ja']);
+    assert.ok(s.tools[0].parameters.properties.kind.enum.includes('meaning'));
+    for(const face of ['listen','warm','talk','smile','laugh','surprise','think','concern','serious']){
+      const file=path.join(__dirname,'../public/speaking/portraits',p.id,face+'.webp');
+      assert.equal(fs.readFileSync(file).toString('ascii',8,12),'WEBP');
+    }
+  }
+});
+
+async function local(t,send,env={OPENAI_API_KEY:'example-openai',ELEVENLABS_API_KEY:'example-eleven'}) {
+  const app=express();
+  app.use(express.json());
+  app.use('/test',router(env,send));
+  const server=await new Promise(resolve=>{
+    const s=app.listen(0,'127.0.0.1',()=>resolve(s));
+  });
+  t.after(()=>server.close());
+  const origin='http://127.0.0.1:'+server.address().port;
+  return (route,body,headers={})=>fetch(origin+'/test/'+route,{
+    method:body?'POST':'GET',headers:{origin,'x-speaking':'1','Content-Type':'application/json',...headers},
+    body:JSON.stringify(body)
+  });
+}
+test('reject foreign and forwarded requests, missing credentials, malformed data',async t=>{
+  let n=0;
+  const request=await local(t,()=>{n++},{});
+  for(const headers of [{origin:'https://outside.example'},{'x-forwarded-for':'127.0.0.1'},{'x-speaking':''}]){
+    assert.equal((await request('session',{person:'bella',sdp:'v=0\r\n'},headers)).status,403);
+  }
+  assert.equal((await request('session',{person:'bella',sdp:'v=0\r\n'})).status,503);
+  assert.equal((await request('session',{person:'bella',sdp:'garbage'})).status,400);
+  assert.equal((await request('assist',{person:'unknown'})).status,400);
+  assert.equal((await request('review',{person:'bella',lines:[]})).status,400);
+  assert.equal((await request('audio',{person:'sofia',turns:[{},{}]})).status,400);
+  assert.equal(n,0);
+});
+test('public endpoints require HTTPS, matching origin, and owner access before provider requests',async t=>{
+  const code=randomBytes(24).toString('base64url');
+  const env={NODE_ENV:'production',OPENAI_API_KEY:'test',SPEAKING_ACCESS_SHA256:createHash('sha256').update(code).digest('hex')};
+  let count=0;
+  const app=express();
+  app.set('trust proxy',1);
+  app.use(express.json(),router(env,()=>{count++;return new Response('mock')}));
+  const server=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s))});
+  t.after(()=>server.close());
+  const host='lyric-shadows.onrender.com';
+  const run=(path,body,headers={})=>new Promise((resolve,reject)=>{
+    const req=require('node:http').request({host:'127.0.0.1',port:server.address().port,path:'/'+path,method:body?'POST':'GET',
+      headers:{host,origin:'https://'+host,'x-forwarded-proto':'https','x-speaking':'1','content-type':'application/json',...headers}},res=>{
+      let text='';
+      res.on('data',c=>text+=c);
+      res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,data:JSON.parse(text)}));
+    });
+    req.on('error',reject);
+    req.end(JSON.stringify(body));
+  });
+  assert.equal((await run('config')).data.locked,true);
+  for(const path of ['session','review','assist','audio'])assert.equal((await run(path,{})).status,401);
+  assert.equal((await run('unlock',{code:'wrong'})).status,401);
+  assert.equal((await run('unlock',{code},{origin:'https://example.com'})).status,403);
+  assert.equal((await run('unlock',{code},{'x-forwarded-proto':'http'})).status,403);
+  const login=await run('unlock',{code});
+  assert.equal(login.data.owner,true);
+  const setCookie=login.headers['set-cookie'][0];
+  for(const flag of ['Secure','HttpOnly','SameSite=Strict'])assert.ok(setCookie.includes(flag));
+  const cookie=setCookie.split(';')[0];
+  assert.equal((await run('config',undefined,{cookie})).data.openai,true);
+  const body={person:'bella',sdp:'v=0\r\n'};
+  assert.equal((await run('session',body,{cookie,origin:'https://other.example'})).status,403);
+  assert.equal(count,0);
+  assert.equal((await run('session',body,{cookie})).status,200);
+  assert.equal(count,1);
+  assert.ok((await run('lock',{},{cookie})).headers['set-cookie'][0].includes('Expires='));
+});
+test('WebRTC exchanges the two form fields and returns only an SDP answer',async t=>{
+  let form,endpoint,auth;
+  const request=await local(t,async(url,opts)=>{
+    endpoint=url;auth=opts.headers.Authorization;
+    form=await new Response(opts.body).formData();
+    return new Response('v=0\r\nanswer');
+  });
+  assert.ok(!(await (await request('config')).text()).includes('example-'));
+  const data=await request('session',{person:'jack',sdp:'v=0\r\no=offer\r\n',model:'gpt-realtime-2.1',memory:'surfing',voice:'alloy'});
+  assert.deepEqual(await data.json(),{sdp:'v=0\r\nanswer'});
+  assert.equal(endpoint,'https://api.openai.com/v1/realtime/calls');
+  assert.equal(auth,'Bearer example-openai');
+  assert.equal(form.get('sdp'),'v=0\r\no=offer\r\n');
+  const s=JSON.parse(form.get('session'));
+  assert.equal(s.audio.output.voice,'alloy');
+  assert.equal(s.model,'gpt-realtime-2.1');
+  assert.match(s.instructions,/surfing/);
+});
+test('help is contextual, reviews retain valid source positions only, providers never return credentials',async t=>{
+  const bodies=[];
+  const request=await local(t,async(url,opts)=>{
+    const b=JSON.parse(opts.body);bodies.push(b);
+    const item={index:0,dialogue:[{who:'me'},{who:'partner'}]};
+    if(bodies.length>2)return new Response('example-openai',{status:429});
+    const payload=bodies.length===1?{kind:'hint',english:'I think …',japanese:''}:{items:[{...item,index:9},item],memory:'new job'};
+    return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify(payload)}]}]});
+  });
+  const body={person:'adrian',lines:[{who:'partner',text:'Why?'}],kind:'hint'};
+  assert.equal((await (await request('assist',body)).json()).english,'I think …');
+  assert.equal((await (await request('review',body)).json()).items.length,1);
+  assert.ok(bodies.every(b=>b.store===false && b.text.format.strict && b.input.includes('Why?')));
+  const err=await request('review',body);
+  assert.equal(err.status,502);
+  assert.doesNotMatch(await err.text(),/example-openai/);
+});
+test('ElevenLabs dialogue uses the existing model and keeps line cues in voice order',async t=>{
+  const requests=[];
+  const request=await local(t,async(url,opts)=>{
+    const b=JSON.parse(opts.body);
+    requests.push(b);
+    const segments=b.inputs.map((v,i)=>({...v,dialogue_input_index:i,start_time_seconds:i*1.5}));
+    return Response.json({audio_base64:'dGVzdA==',voice_segments:requests.length===1?segments:[]});
+  });
+  const b={person:'bella',turns:[{who:'me',en:'Ready?'},{who:'partner',en:'Sure.'}]};
+  assert.deepEqual((await (await request('audio',b)).json()).cues,[0,1.5]);
+  assert.equal(requests[0].model_id,TTS_MODEL_ID);
+  assert.notEqual(requests[0].inputs[0].voice_id,requests[0].inputs[1].voice_id);
+  assert.equal((await request('audio',b)).status,502);
+});

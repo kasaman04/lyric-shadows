@@ -405,6 +405,7 @@ function renderHome() {
         <button class="home-tab ${state.homeFilter === 'C' ? 'active' : ''}" onclick="setHomeFilter('C')" aria-current="${state.homeFilter === 'C' ? 'page' : 'false'}">💬 <span>会話フレーズ</span></button>
         <button class="home-tab ${state.homeFilter === 'M' ? 'active' : ''}" onclick="setHomeFilter('M')" aria-current="${state.homeFilter === 'M' ? 'page' : 'false'}">🎞️ <span>映画</span></button>
         <button class="home-tab ${state.homeFilter === 'R' ? 'active' : ''}" onclick="setHomeFilter('R')" aria-current="${state.homeFilter === 'R' ? 'page' : 'false'}">▶ <span>リアル</span></button>
+        <button class="home-tab" onclick="location.href='/speaking/'">🎙️ <span>スピーキング</span></button>
       </nav>
     ${renderSongGrid()}
     </main>
