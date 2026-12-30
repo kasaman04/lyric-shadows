@@ -20,12 +20,37 @@ test('nine distinct voices, all nine expressions per person and a learner-paced 
     assert.equal(s.audio.input.turn_detection.interrupt_response,true);
     assert.ok(s.instructions.includes(p.profile));
     assert.match(s.instructions,/Questions are optional/);
+    assert.match(s.instructions,/one or two short sentences/);
+    assert.match(s.instructions,/Never recite your profile/);
     assert.doesNotMatch(s.instructions,/Often ask a question back|Ask for an opinion, then reasons/);
     assert.deepEqual(s.audio.input.transcription.languages,['en','ja']);
     assert.ok(s.tools[0].parameters.properties.kind.enum.includes('meaning'));
     for(const face of ['listen','warm','talk','smile','laugh','surprise','think','concern','serious']){
       const file=path.join(__dirname,'../public/speaking/portraits',p.id,face+'.webp');
       assert.equal(fs.readFileSync(file).toString('ascii',8,12),'WEBP');
+    }
+  }
+});
+
+test('all nine partners have varied brief greetings without a required question',async()=>{
+  const {openings,nextOpening}=await import('../public/speaking/openings.mjs');
+  const history=new Map();
+  const storage={getItem:k=>history.get(k),setItem:(k,v)=>history.set(k,v)};
+  for(const {id} of people){
+    const lines=openings[id];
+    assert.equal(new Set(lines).size,6);
+    assert.ok(lines.some(l=>l.endsWith('?')) && lines.some(l=>!l.endsWith('?')));
+    for(const line of lines){
+      const words=line.trim().split(/\s+/).length;
+      assert.ok(words>=3 && words<=10,line);
+      assert.doesNotMatch(line,/start this call|feel like sharing|Florence|seaside home/i);
+    }
+    let last;
+    for(let i=0;i<30;i++){
+      const line=nextOpening(id,storage);
+      assert.ok(lines.includes(line));
+      assert.notEqual(line,last);
+      last=line;
     }
   }
 });
