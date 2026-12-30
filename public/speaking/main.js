@@ -1,5 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call } from './call.js';
+import { correctionCard,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
 
 const cast=await fetch('cast.json').then(r=>r.json());
@@ -17,6 +18,7 @@ async function save(r){
   try{await records('put',r)}catch{storage=false;toast('保存できません。この画面を閉じると記録が消える場合があります。')}
 }
 function screen(html,keep=false){
+  closeCorrections();
   player?.pause();
   if(url)URL.revokeObjectURL(url);
   url=player=null;
@@ -100,7 +102,7 @@ function prepare(){
     <p>「どういう意味？」「What does that mean?」で英文と訳を確認できます。右上の本のボタンでも表示できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
     <p>「戻る」で聞き直せるよう、相手の音声は通話中だけ端末で保持します。「英＆日 字幕」をオンにすると翻訳にもAPI料金がかかります。</p>
-    <p>赤い「終了」を押したときだけ、文字起こしをこのブラウザに保存して復習を作ります。左上の矢印で戻った場合や、通信が切れた場合は保存しません。</p></div>
+    <p>赤い「終了」を押したときだけ、文字起こしをこのブラウザに保存します。OpenAIで全発言の添削と復習を作成し、長い会話は複数回に分けて処理します。左上の矢印や通信切断では保存しません。</p></div>
     <button class="primary" data-do="start">${icon('phone')} 通話を開始</button>`:`<p class="warn">${esc(error||'サーバーに OPENAI_API_KEY が設定されていません。')}</p>`}
     <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
 }
@@ -116,13 +118,31 @@ function start(demo){
     }
     if(demo){
       r.duration=36;
-      r.lines=[{at:18,who:'me',text:'This ad… um…'}];
+      r.lines=[
+        {at:3,who:'partner',text:'How was your day?'},
+        {at:7,who:'me',text:'I work all day yesterday.'},
+        {at:10,who:'partner',text:'That sounds tiring.'},
+        {at:13,who:'me',text:'I did boring work.'},
+        {at:18,who:'me',text:'This ad… um…'},
+        {at:23,who:'partner',text:'It made me laugh!'},
+        {at:26,who:'me',text:'Which part did you like?'}
+      ];
+      r.edits=[
+        {ja:'今日はどんな一日だった？'},
+        {status:'grammar',en:'I worked all day yesterday.',ja:'昨日は一日中働いたよ。',reason:'yesterday は過去の話なので、work を過去形の worked にします。'},
+        {ja:'それは疲れそうだね。'},
+        {status:'polish',en:'Work was pretty boring.',ja:'仕事はけっこう退屈だった。',reason:'元の文も文法的には正しいです。一日の感想なら、仕事を主語にすると自然です。'},
+        {status:'unclear',en:'What do you think about this ad?',ja:'このCM、どう思う？',reason:'言いかけなので意図は断定できません。相手の感想を聞きたい場合の例です。'},
+        {ja:'笑っちゃった！'},
+        {status:'good',en:'Which part did you like?',ja:'どの部分が好きだった？',reason:'which part で相手が気に入った場面を具体的に聞けています。'}
+      ].map((t,index)=>({index,who:r.lines[index].who,en:r.lines[index].text,...t}));
       r.items=[{kind:'詰まった表現',index:0,english:'What do you think about this ad?',japanese:'このCM、どう思う？',note:'相手の意見を聞くときは、What do you think about … の後に話題を置きます。',follow:'Which part did you like?',followJa:'どの部分が好きだった？',dialogue:[
         {who:'me',en:'What do you think about this ad?',ja:'このCM、どう思う？'},
         {who:'partner',en:'It made me laugh!',ja:'笑っちゃった！'},
         {who:'me',en:'Which part did you like?',ja:'どの部分が好きだった？'},
         {who:'partner',en:'The dog in the suit!',ja:'スーツを着た犬！'}
       ]}];
+      r.items[0].index=4;
       return summary(r);
     }
     if(!r.lines.some(line=>line.who==='me'||line.who==='partner')){home('chat');toast('復習する発言はまだありません。');return}
@@ -130,6 +150,7 @@ function start(demo){
     historyList.unshift(r);
     save(r);
     review(r);
+    correct(r,save,refreshCorrections);
   });
   call.start();
 }
@@ -145,8 +166,11 @@ async function review(r){
   }catch(e){r.error=e.message}
   pending.delete(r.id);
   await save(r);
-  if(current===r)summary(r);
+  if(current===r && $('#correctionCard'))summary(r);
   else if(!current&&!call&&tab==='list')home('list',true);
+}
+function refreshCorrections(r){
+  if(current===r && !r.deleted && $('#correctionCard'))$('#correctionCard').innerHTML=correctionCard(r);
 }
 function summary(r){
   current=r;
@@ -156,6 +180,7 @@ function summary(r){
   screen(header('通話の振り返り',r.demo?'chat':'list',r.demo?'':ib('delete','bin','記録を削除'))+`
     ${r.demo?'<p class="demo">デモ用の会話例です。履歴には残りません。</p>':''}
     <section class="hero"><img src="${image(partner,'smile')}" alt=""><div><small>${r.demo?'SAMPLE':date(r.at)}</small><h1>${partner.name}</h1>${icon('phone')} ${clock(r.duration)} ${count?' ・ 復習 '+count+'件':''}</div></section>
+    <div id="correctionCard">${correctionCard(r)}</div>
     ${count?`<h2>もう一度練習したい場面</h2>
     ${r.items.map((i,n)=>`<button class="entry" data-do="item" data-id="${n}"><span><small>${clock(r.lines[i.index].at)}　${esc(i.kind)}</small><strong lang="en">${esc(i.english)}</strong></span>${icon('right')}</button>`).join('')}
     <button class="primary" data-do="item" data-id="0">${icon('book')} 復習を始める</button>`:
@@ -240,7 +265,7 @@ document.addEventListener('click',async e=>{
     writePrefs();
   }
   $('#sheet').close();
-  if(config.locked && ['list','start','generate','retry'].includes(a)){tab='list';return unlock()}
+  if(config.locked && ['list','start','generate','retry','correct','editGenerate'].includes(a)){tab='list';return unlock()}
   switch(a){
     case 'enroll':
       try{config=await enroll();toast('このスマホを登録しました。次回から自動認証します。')}
@@ -269,6 +294,9 @@ document.addEventListener('click',async e=>{
     case 'prepare':prepare();break;
     case 'start':case 'demo':start(a==='demo');break;
     case 'open':summary(historyList.find(r=>r.id===id));break;
+    case 'correct':correct(current,save,refreshCorrections);break;
+    case 'corrections':showCorrections(current,person(current.person),screen,config.eleven);break;
+    case 'editGenerate':voiceCorrections(current,save,config.eleven);break;
     case 'retry':review(current);break;
     case 'summary':summary(current);break;
     case 'item':detail(Number(id));break;
@@ -279,6 +307,7 @@ document.addEventListener('click',async e=>{
     case 'remove':{
       const r=current;
       r.deleted=true;
+      cancelCorrections(r);
       try{await records('delete',r.id)}catch{r.deleted=false;toast('削除できませんでした。');return}
       historyList=historyList.filter(x=>x!==r);home('list');break;
     }

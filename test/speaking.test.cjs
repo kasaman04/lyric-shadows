@@ -105,7 +105,7 @@ test('public endpoints require HTTPS, matching origin, and owner access before p
     req.end(JSON.stringify(body));
   });
   assert.equal((await run('config')).data.locked,true);
-  for(const path of ['session','review','assist','audio','captions'])assert.equal((await run(path,{})).status,401);
+  for(const path of ['session','review','corrections','assist','audio','captions'])assert.equal((await run(path,{})).status,401);
   assert.equal((await run('unlock',{code:'wrong'})).status,401);
   assert.equal((await run('unlock',{code},{origin:'https://example.com'})).status,403);
   assert.equal((await run('unlock',{code},{'x-forwarded-proto':'http'})).status,403);
@@ -211,6 +211,48 @@ test('bilingual captions translate only the selected partner utterance',async t=
   assert.equal(sent.length,1);
   assert.equal(sent[0].store,false);
   assert.deepEqual(JSON.parse(sent[0].input),{speaker:'Bella',utterance:body.text});
+});
+test('full review preserves the original, checks every learner turn and rejects missing results',async t=>{
+  const calls=[];
+  const request=await local(t,async(url,opts)=>{
+    const b=JSON.parse(opts.body);calls.push(b);
+    const reply={
+      turn0:{japanese:'今日はどうだった？'},
+      turn1:{status:'grammar',english:'I worked yesterday.',japanese:'昨日は働いた。',reason:'過去形です。'},
+      turn2:{status:'polish',english:'Work was boring.',japanese:'仕事が退屈だった。',reason:'感想です。'},
+      turn3:{status:'good',english:'Do not overwrite',japanese:'そうだね。',reason:'相づちとして自然。'},
+      turn4:{status:'unclear',english:'',japanese:'',reason:'聞き取りが不確かです。'}
+    };
+    if(calls.length>1)delete reply.turn2;
+    return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify(reply)}]}]});
+  });
+  const body={person:'bella',before:[{who:'partner',text:'Hi!'}],turns:[
+    {who:'partner',text:'How was your day?'},...['I work yesterday.','I did boring work.','Yeah.','in in ...'].map(text=>({who:'me',text}))
+  ]};
+  const result=await request('corrections',body);
+  const {turns}=await result.json();
+  assert.equal(turns.length,5);
+  assert.deepEqual(turns[0],{ja:'今日はどうだった？'});
+  assert.equal(turns[1].en,'I worked yesterday.');
+  assert.equal(turns[2].status,'polish');
+  assert.equal(turns[3].en,'Yeah.');
+  assert.equal(turns[4].en,'');
+  assert.equal(calls[0].store,false);
+  assert.deepEqual(calls[0].text.format.schema.required,['turn0','turn1','turn2','turn3','turn4']);
+  assert.equal((await request('corrections',body)).status,502);
+  for(const turns of [[],[{who:'help',text:'hint'}],Array(13).fill(body.turns[0])]){
+    assert.equal((await request('corrections',{...body,turns})).status,400);
+  }
+  assert.equal(calls.length,2);
+});
+test('last single line of a corrected call uses the assigned voice and starts at zero',async t=>{
+  const request=await local(t,async(url,opts)=>{
+    assert.match(url,/text-to-speech/);
+    assert.equal(JSON.parse(opts.body).text,'Goodbye.');
+    return new Response(Buffer.from('test'));
+  });
+  const response=await request('audio',{person:'bella',turns:[{who:'me',en:'Goodbye.'}]});
+  assert.deepEqual(await response.json(),{audio:'dGVzdA==',cues:[0]});
 });
 test('ElevenLabs dialogue uses the existing model and keeps line cues in voice order',async t=>{
   const requests=[];
