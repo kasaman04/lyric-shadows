@@ -78,7 +78,7 @@ test('public endpoints require HTTPS, matching origin, and owner access before p
     req.end(JSON.stringify(body));
   });
   assert.equal((await run('config')).data.locked,true);
-  for(const path of ['session','review','assist','audio'])assert.equal((await run(path,{})).status,401);
+  for(const path of ['session','review','assist','audio','captions'])assert.equal((await run(path,{})).status,401);
   assert.equal((await run('unlock',{code:'wrong'})).status,401);
   assert.equal((await run('unlock',{code},{origin:'https://example.com'})).status,403);
   assert.equal((await run('unlock',{code},{'x-forwarded-proto':'http'})).status,403);
@@ -159,6 +159,22 @@ test('help is contextual, reviews retain valid source positions only, providers 
   const err=await request('review',body);
   assert.equal(err.status,502);
   assert.doesNotMatch(await err.text(),/example-openai/);
+});
+test('bilingual captions translate only the selected partner utterance',async t=>{
+  const sent=[];
+  const request=await local(t,async(url,opts)=>{
+    sent.push(JSON.parse(opts.body));
+    return Response.json({output:[{content:[{type:'output_text',text:'{"japanese":"今日はどうだった？"}'}]}]});
+  });
+  for(const text of ['',null,' '.repeat(3),'a'.repeat(6001)]){
+    assert.equal((await request('captions',{person:'bella',text})).status,400);
+  }
+  const body={person:'bella',text:'How was your day?',lines:[{who:'me',text:'Private'}]};
+  const result=await request('captions',body);
+  assert.deepEqual(await result.json(),{japanese:'今日はどうだった？'});
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].store,false);
+  assert.deepEqual(JSON.parse(sent[0].input),{speaker:'Bella',utterance:body.text});
 });
 test('ElevenLabs dialogue uses the existing model and keeps line cues in voice order',async t=>{
   const requests=[];

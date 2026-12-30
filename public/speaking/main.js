@@ -99,7 +99,7 @@ function prepare(){
     <p>最初の3秒はあなたの番です。何も言わなければ${p.name}が話し始めます。</p>
     <p>「どういう意味？」「What does that mean?」で英文と訳を確認できます。右上の本のボタンでも表示できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
-    <p>通話の原音は保存しません。文字起こしと教材はこのブラウザに保存し、復習画面で削除できます。</p></div>
+    <p>「戻る」で聞き直せるよう、相手の音声は通話中だけ端末で保持します。「英＆日 字幕」をオンにすると翻訳にもAPI料金がかかります。文字起こしと教材はこのブラウザに保存し、復習画面で削除できます。</p></div>
     <button class="primary" data-do="start">${icon('phone')} 通話を開始</button>`:`<p class="warn">${esc(error||'サーバーに OPENAI_API_KEY が設定されていません。')}</p>`}
     <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
 }
