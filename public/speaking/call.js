@@ -117,12 +117,12 @@ export class Call {
           if(rms>0.035 && this.mic){
             this.voiceAt=Date.now();
             if(this.userSpeaking && this.pauseHelp){
-              this.clear();
+              this.clear({keepHint:true});
               this.state('話を聞いています','listen',true);
             }
           }
           // Semantic VAD can keep an unfinished sentence open for several seconds.
-          if(this.userSpeaking && this.mic && this.hintDelay && !this.pauseHelp && !this.waiting &&
+          if(this.userSpeaking && this.mic && this.hintDelay && !this.hint && !this.pauseHelp && !this.waiting &&
              this.voiceAt>=this.turnStart && Date.now()-this.voiceAt>this.hintDelay*1000){
             this.assist('hint',true);
           }
@@ -160,11 +160,12 @@ export class Call {
   reply(instructions){
     if(this.waiting || this.userSpeaking || this.closed)return;
     this.waiting=true;
-    this.clear();
+    this.clear({keepHint:true});
     this.state(this.p.name+'が考え中…','think');
     this.send({type:'response.create',response:{instructions:this.p.profile+' '+instructions}});
   }
   preview(){
+    if(this.hint)this.clear();
     const line='How was your day?';
     this.history.sample(line,'今日はどんな一日だった？');
     this.log('partner',line);
@@ -195,12 +196,12 @@ export class Call {
         this.since=this.seconds();
         this.turnStart=Date.now();
         this.turnTimes.set(e.item_id,this.since);
-        this.clear();
+        this.clear({keepHint:true});
         this.state('話を聞いています','listen',true);
         break;
       case 'input_audio_buffer.speech_stopped':
         this.userSpeaking=false;
-        if(this.pauseHelp)this.clear();
+        if(this.pauseHelp)this.clear({keepHint:true});
         this.state(this.p.name+'が考え中…','think');
         break;
       case 'conversation.item.input_audio_transcription.completed':
@@ -224,6 +225,7 @@ export class Call {
         this.log('partner',e.transcript,'',this.spokenAt);
         break;
       case 'output_audio_buffer.started':
+        if(this.hint && !this.userSpeaking)this.clear();
         this.playing=true;
         this.history.started(e.response_id);
         if(!this.userSpeaking)this.state(this.p.name+'が話しています',expression(this.partial||'',this.p.id),true);
@@ -249,10 +251,12 @@ export class Call {
         this.end('通話エラー（'+(e.error?.code||'Realtime')+'）');break;
     }
   }
-  clear(){
+  clear({keepHint=false}={}){
     this.version++;
     this.pauseHelp=false;
     clearTimeout(this.hintTimer);
+    // Cancel stale requests without resetting the learner's visible hint or its expansion.
+    if(keepHint && this.hint)return;
     $('aside').hidden=true;
     this.hint=null;
     $('[data-do=hint]').setAttribute('aria-pressed','false');
