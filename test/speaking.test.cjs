@@ -19,6 +19,8 @@ test('nine distinct voices, all nine expressions per person and a learner-paced 
     assert.equal(s.audio.input.turn_detection.eagerness,'low');
     assert.equal(s.audio.input.turn_detection.interrupt_response,true);
     assert.ok(s.instructions.includes(p.profile));
+    assert.match(s.instructions,/Questions are optional/);
+    assert.doesNotMatch(s.instructions,/Often ask a question back|Ask for an opinion, then reasons/);
     assert.deepEqual(s.audio.input.transcription.languages,['en','ja']);
     assert.ok(s.tools[0].parameters.properties.kind.enum.includes('meaning'));
     for(const face of ['listen','warm','talk','smile','laugh','surprise','think','concern','serious']){
