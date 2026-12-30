@@ -35,13 +35,86 @@ export function toast(s) {
   clearTimeout(timeout);
   timeout=setTimeout(()=>el.hidden=true,4500);
 }
-export async function api(path,body,signal) {
+export const mobile=/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)||navigator.userAgentData?.mobile===true;
+let phoneSession,renewing;
+async function deviceKey(action,value){
+  const db=await new Promise((resolve,reject)=>{
+    const r=indexedDB.open('lyric-speaking-phone',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('device');
+    r.onsuccess=()=>resolve(r.result);
+    r.onerror=()=>reject(r.error);
+  });
+  try{
+    return await new Promise((resolve,reject)=>{
+      const tx=db.transaction('device',action==='get'?'readonly':'readwrite');
+      const store=tx.objectStore('device');
+      const request=action==='put'?store.put(value,'phone'):store[action]('phone');
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onabort=()=>reject(tx.error);
+    });
+  }finally{db.close()}
+}
+const encoded=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+function accept({session,...settings}){
+  phoneSession=session;
+  return settings;
+}
+export async function enroll(){
+  if(!mobile||!crypto.subtle)throw Error('スマホの通常ブラウザで開いてください。');
+  let pair=await deviceKey('get');
+  if(!pair){
+    pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+    await deviceKey('put',pair);
+    pair=await deviceKey('get');
+  }
+  const publicKey=encoded(await crypto.subtle.exportKey('spki',pair.publicKey));
+  const result=accept(await request('phone/enroll',{publicKey}));
+  navigator.storage?.persist?.().catch(()=>{});
+  return result;
+}
+async function login(){
+  const pair=await deviceKey('get').catch(()=>null);
+  if(!pair)return null;
+  const {challenge}=await request('phone/challenge',{});
+  const signature=encoded(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,new TextEncoder().encode(challenge)));
+  try{return accept(await request('phone/login',{challenge,signature}))}
+  catch(e){
+    if(!e.revoked)throw e;
+    await deviceKey('delete');
+    return null;
+  }
+}
+function renew(){
+  if(!renewing)renewing=login().finally(()=>renewing=null);
+  return renewing;
+}
+export async function revoke(){
+  const result=await api('phone/revoke',{});
+  phoneSession=null;
+  await deviceKey('delete').catch(()=>{});
+  return result;
+}
+export async function api(path,body,signal){
+  if(path==='config'&&!phoneSession){
+    const settings=await renew();
+    if(settings)return settings;
+  }
+  try{return await request(path,body,signal)}
+  catch(e){
+    if(!e.renew)throw e;
+    phoneSession=null;
+    if(!await renew())throw Error('スマホの登録が解除されました。画面を再読み込みしてください。');
+    return request(path,body,signal);
+  }
+}
+async function request(path,body,signal) {
   const res=await fetch('/api/speaking/'+path,{
-    method:body?'POST':'GET',headers:{'X-Speaking':'1','Content-Type':'application/json'},
+    method:body?'POST':'GET',headers:{'X-Speaking':'1','Content-Type':'application/json',
+      ...(phoneSession?{'X-Speaking-Session':phoneSession}:{})},
     body:JSON.stringify(body),signal
   }).catch(()=>{throw Error('サーバーに接続できません。通信を確認してください。')});
   const data=await res.json().catch(()=>({error:'このPCのローカル版からお試しください。'}));
-  if(data.error || !res.ok) throw Error(data.error||'通信エラーです。');
+  if(data.error || !res.ok) throw Object.assign(Error(data.error||'通信エラーです。'),{renew:data.renew,revoked:data.revoked});
   return data;
 }
 

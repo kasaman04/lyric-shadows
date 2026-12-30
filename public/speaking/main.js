@@ -1,5 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call } from './call.js';
+import { mobile,enroll,revoke } from './ui.js';
 
 const cast=await fetch('cast.json').then(r=>r.json());
 const person=id=>cast.find(p=>p.id===id)||cast[2];
@@ -50,7 +51,10 @@ function settings(){
   ${select('voice',p.name+'の声',(config.voices||[p.voice]).map(v=>[v,v+(v===p.voice?'（標準）':'')]),prefs.voices?.[p.id]||p.voice)}
   <p>声は相手ごとに保存します。速さと自動ヒントは全員共通です。復習音声には別の声を使います。</p>
   <button class="primary" data-do="apply">設定を保存</button>
-  ${config.owner?'<button class="link" data-do="lock">この端末の通話利用を解除</button>':config.locked?'<button class="link" data-do="prepare">専用コードを入力</button>':''}`);
+  ${config.phone?'<p class="accent">このスマホは自動認証が有効です。</p>':''}
+  ${config.owner && !config.phone && mobile?'<button class="link" data-do="enroll">このスマホを自動認証に登録</button>':''}
+  ${config.owner?'<button class="link" data-do="revoke">スマホの自動認証を解除</button>':''}
+  ${config.owner&&!config.phone?'<button class="link" data-do="lock">この端末の通話利用を解除</button>':config.locked?'<button class="link" data-do="prepare">専用コードを入力</button>':''}`);
 }
 function unlock(){
   modal('スピーキングの利用設定',`
@@ -59,7 +63,8 @@ function unlock(){
     <label for="accessCode">専用コード</label>
     <input type="password" id="accessCode" maxlength="48" required autocomplete="off" placeholder="専用コードを貼り付け">
     <p class="warn" role="alert" id="accessError"></p>
-    <p>このブラウザで30日間有効です。設定からいつでも解除できます。</p>
+    ${mobile?`<label class="remember"><input type="checkbox" id="rememberPhone" checked>このスマホだけ次回から入力を省く</label>
+    <p>登録できるのは1台のブラウザだけです。サイトデータを消すと再登録が必要です。チェックを外すと30日間有効です。</p>`:'<p>このブラウザで30日間有効です。設定からいつでも解除できます。</p>'}
     <button type="submit" class="primary">このブラウザで利用する</button>
   </form>
   <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
@@ -69,8 +74,16 @@ function unlock(){
     const btn=form.querySelector('button');
     btn.disabled=true;
     try{
-      config=await api('unlock',{code:form.querySelector('input').value.trim()});
+      const remember=form.querySelector('#rememberPhone')?.checked;
+      config=await api('unlock',{code:form.querySelector('#accessCode').value.trim()});
       form.reset();
+      if(remember){
+        try{config=await enroll();toast('このスマホを登録しました。次回から自動認証します。')}
+        catch(e){
+          $('#sheet').close();
+          return modal('専用コードを確認しました',`<p class="warn">${esc(e.message)}</p><p>今回は30日間有効です。設定からスマホ登録をやり直せます。</p><button class="primary" data-do="settings">設定を開く</button>`);
+        }
+      }
       if($('#sheet').open && form.isConnected){
         $('#sheet').close();
         if(tab==='list')home('list');else prepare();
@@ -224,6 +237,21 @@ document.addEventListener('click',async e=>{
   $('#sheet').close();
   if(config.locked && ['list','start','generate','retry'].includes(a)){tab='list';return unlock()}
   switch(a){
+    case 'enroll':
+      try{config=await enroll();toast('このスマホを登録しました。次回から自動認証します。')}
+      catch(e){toast(e.message)}
+      break;
+    case 'revoke':
+      modal('スマホの登録を解除しますか？','<p>登録したスマホで次回から専用コードが必要になります。復習の履歴は残ります。</p><button class="primary danger" data-do="revokeConfirm">登録を解除する</button>');
+      break;
+    case 'revokeConfirm':
+      try{
+        const {removed}=await revoke();
+        config=await api('config');
+        home('chat');
+        toast(removed?'スマホの登録を解除しました。':'登録されているスマホはありません。');
+      }catch(e){toast(e.message)}
+      break;
     case 'lock':
       try{config=await api('lock',{});home('chat');toast('この端末の通話利用を解除しました。')}
       catch(e){toast(e.message)}

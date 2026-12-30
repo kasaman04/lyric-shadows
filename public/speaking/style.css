@@ -50,6 +50,8 @@ select,.pill{background:#263850;padding:10px;border-radius:12px;font-size:14px}
 select{max-width:60%}
 #accessCode{display:block;width:100%;padding:14px;border-radius:12px;background:var(--bg);color:#fff;font-size:16px;border:1px solid #586886}
 #accessCode:focus{outline:2px solid var(--accent)}
+.remember{justify-content:flex-start;gap:9px;color:var(--accent);font-weight:600}
+.remember input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
 .profile{margin:14px 0 20px}
 .profile p{margin:0}
 .avatar{width:55px;height:55px;object-fit:cover;border-radius:50%;flex-shrink:0}
