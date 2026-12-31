@@ -1,4 +1,5 @@
-import { $,root,api,esc,clock,icon,ib,image,toast } from './ui.js';
+import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
+import { captureJapanese,translateJapanese } from './japanese.js';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -28,7 +29,8 @@ function hintPair({english,japanese,continuation,fullJapanese}){
   return {short:[start+' …',ja+'…'],full:[full,fullJa]};
 }
 
-const actions=[['mic','マイク'],['sound','音声'],['hint','ヒント'],['phone','終了']];
+const actions=[['hint','ヒント'],['japanese','日本語'],['phone','終了']];
+const translateIcon=`<svg viewBox="0 0 32 32" class="translate-icon" aria-hidden="true"><path d="M16 17h-5l-5 4v-4H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2ZM18 11h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2v4l-6-4h-5a2 2 0 0 1-2-2v-7"/><text x="4" y="14">あ</text><path d="M18.5 23l3.5-9 3.5 9m-5.7-3h4.4"/></svg>`;
 const expressions=['listen','warm','talk','smile','laugh','surprise','think','concern','serious'];
 export class Call {
   constructor(person,opts,demo,onEnd) {
@@ -52,7 +54,7 @@ export class Call {
     root.className='incall';
     root.innerHTML=`<section class="call">
       <div class="faces">${expressions.map(f=>`<img id="face-${f}" src="${image(p,f)}" alt="">`).join('')}</div>
-      <div class="calltop">${ib('leave','back','保存せずに相手選択へ戻る')}<div><strong>${p.name}</strong><small><i></i> <time>00:00</time> ${this.demo?'・画面デモ':''}</small></div>${ib('help','book','聞き返し')}</div>
+      <div class="calltop">${ib('leave','back','保存せずに相手選択へ戻る')}<div><strong>${p.name}</strong><small><i></i> <time>00:00</time> ${this.demo?'・画面デモ':''}</small></div>${ib('help','book','聞き返し')}${ib('callSettings','settings','マイクと音声の設定')}</div>
       <div class="callbottom"><div class="overlays"><section class="captions" hidden><strong lang="en"></strong><p lang="ja"></p></section><aside hidden aria-live="polite"></aside></div>
       <div class="wave">${Array.from({length:25},(_,i)=>`<b style="--h:${7+Math.round(24*Math.abs(Math.sin(i*51))*Math.sin(i/25*Math.PI))}px;animation-delay:-${i*.13}s"></b>`).join('')}</div>
       <div class="turn" role="status">マイクを準備中…</div>
@@ -60,7 +62,7 @@ export class Call {
         <button data-do="rewind" title="相手の発言を1つ戻って聞く">${icon('rewind')}戻る</button>
         <button data-do="captions" aria-pressed="false">${icon('captions')}英＆日 字幕</button>
       </div>
-      <div class="controls">${actions.map(([key,label])=>`<button data-do="${key}"><span>${icon(key)}</span>${label}</button>`).join('')}</div></div>
+      <div class="controls">${actions.map(([key,label])=>`<button data-do="${key}"><span>${key==='japanese'?translateIcon:icon(key)}</span>${label}</button>`).join('')}</div></div>
       <audio autoplay playsinline></audio></section>`;
     this.face('listen');
     this.audio=$('audio');
@@ -80,7 +82,7 @@ export class Call {
       pc.ontrack=e=>{
         if(this.closed)return;
         this.audio.srcObject=e.streams[0]||new MediaStream([e.track]);
-        this.audio.play().catch(()=>{if(!this.closed){this.toggle('sound',false);toast('音声をタップして再生してください。')}});
+        this.audio.play().catch(()=>{if(!this.closed){this.toggle('sound',false);toast('上の設定から音声をオンにしてください。')}});
       };
       pc.onconnectionstatechange=()=>{
         clearTimeout(this.drop);
@@ -123,7 +125,7 @@ export class Call {
             }
           }
           // Semantic VAD can keep an unfinished sentence open for several seconds.
-          if(this.userSpeaking && this.mic && this.hintDelay && !this.hint && !this.pauseHelp && !this.waiting &&
+          if(this.userSpeaking && this.mic && this.hintDelay && !this.hint && !this.translation && !this.jaJob && !this.pauseHelp && !this.waiting &&
              this.voiceAt>=this.turnStart && Date.now()-this.voiceAt>this.hintDelay*1000){
             this.assist('hint',true);
           }
@@ -175,14 +177,14 @@ export class Call {
   }
   listen(){
     this.playing=false;
-    if(this.closed || this.userSpeaking || this.history.busy)return;
+    if(this.closed || this.userSpeaking || this.history.busy || this.jaJob)return;
     this.state('あなたの番です','listen');
     this.schedule();
   }
   schedule(){
     clearTimeout(this.hintTimer);
     const delay=this.hintDelay;
-    if(delay && !this.history.busy && !this.opening && !this.waiting && !this.playing && !this.userSpeaking && $('aside').hidden && this.mic){
+    if(delay && !this.jaJob && !this.history.busy && !this.opening && !this.waiting && !this.playing && !this.userSpeaking && $('aside').hidden && this.mic){
       this.hintTimer=setTimeout(()=>this.assist('hint',true),delay*1000);
     }
   }
@@ -226,7 +228,7 @@ export class Call {
         this.log('partner',e.transcript,'',this.spokenAt);
         break;
       case 'output_audio_buffer.started':
-        if(this.hint && !this.userSpeaking)this.clear();
+        if((this.hint||this.translation) && !this.userSpeaking)this.clear();
         this.playing=true;
         this.history.started(e.response_id);
         if(!this.userSpeaking)this.state(this.p.name+'が話しています',expression(this.partial||'',this.p.id),true);
@@ -257,7 +259,10 @@ export class Call {
     this.pauseHelp=false;
     clearTimeout(this.hintTimer);
     // Cancel stale requests without resetting the learner's visible hint or its expansion.
-    if(keepHint && this.hint)return;
+    if(this.jaJob || (keepHint && (this.hint||this.translation)))return;
+    this.translation=false;
+    $('aside').classList.remove('translation');
+    $('[data-do=japanese]').setAttribute('aria-pressed','false');
     $('aside').hidden=true;
     this.hint=null;
     $('[data-do=hint]').setAttribute('aria-pressed','false');
@@ -297,6 +302,7 @@ export class Call {
     $('.overlays').scrollTop=$('.overlays').scrollHeight;
   }
   support(data){
+    if(this.jaJob)return;
     const {kind,english,japanese}=data;
     if(kind==='hint')return this.showHint(data);
     if(!english?.trim())return this.listen();
@@ -324,6 +330,7 @@ export class Call {
   }
   last(){return this.lines.findLast(l=>l.who==='partner')?.text}
   async assist(kind,auto=false){
+    if(this.jaJob)return;
     if(this.history.busy){
       if(auto)return;
       this.history.resetPlayback();
@@ -352,13 +359,90 @@ export class Call {
       if(!auto)toast(e.message);
     }finally{if(this.hintRequest===token)this.hintRequest=null}
   }
+  japaneseCard(content){
+    const box=$('aside');
+    box.classList.add('translation');
+    box.innerHTML=`<div class="row"><small>${translateIcon} 日本語 → 英語</small>${ib('dismiss','close','閉じる')}</div>${content}`;
+    box.hidden=false;
+    $('[data-do=japanese]').setAttribute('aria-pressed','true');
+    $('.overlays').scrollTop=$('.overlays').scrollHeight;
+  }
+  stopJapanese(){
+    const job=this.jaJob;
+    if(!job)return;
+    this.jaJob=null;
+    clearTimeout(job.timeout);
+    job.abort.abort();
+    if(!this.closed){
+      this.stream?.getAudioTracks().forEach(t=>t.enabled=this.mic&&!this.history.busy);
+      $('[data-do=japanese]').classList.remove('recording');
+    }
+  }
+  async japanese(){
+    if(this.jaJob)return this.jaJob.finish?.();
+    if(!this.started||this.waiting||this.playing||this.userSpeaking||this.history.busy)
+      return toast('あなたの番になってから「日本語」を押してください。');
+    if(!this.mic)return toast('上の設定からマイクをオンにしてください。');
+    this.opening=false;
+    clearTimeout(this.greeting);
+    clearTimeout(this.sample);
+    this.clear();
+    const job=this.jaJob={abort:new AbortController()};
+    const track=this.stream?.getAudioTracks()[0];
+    if(track)track.enabled=false;
+    try{
+      let result;
+      if(this.demo){
+        result={japanese:'今日は仕事が忙しかったけど、君のことを考えてたよ。',english:'Work was hectic today, but I was thinking about you.'};
+      }else{
+        const recording=captureJapanese(track,this.ctx,job.abort.signal,()=>{
+          if(this.jaJob!==job)return;
+          job.finish=null;
+          $('[data-do=japanese]').classList.remove('recording');
+          this.japaneseCard('<p>英語に訳しています…</p>');
+          this.state('相手は待っています','think');
+        });
+        job.finish=recording.finish;
+        this.japaneseCard('<strong>日本語で話してください</strong><p>話し終わると自動で英訳します（最長15秒）。もう一度「日本語」を押しても訳せます。</p>');
+        $('[data-do=japanese]').classList.add('recording');
+        this.state('録音中・相手には聞こえません','listen',true);
+        const clip=await recording.clip;
+        if(this.jaJob!==job)return;
+        job.timeout=setTimeout(()=>job.abort.abort(new DOMException('Timed out','TimeoutError')),45000);
+        result=await translateJapanese(clip,this.p.id,this.lines,job.abort.signal);
+      }
+      if(this.jaJob!==job||this.closed)return;
+      if(!result.japanese?.trim()||!result.english?.trim())throw Error('聞き取れませんでした。もう一度お試しください。');
+      this.stopJapanese();
+      this.translation=true;
+      this.log('help',result.english+'\n'+result.japanese,'say');
+      const phrases=result.japanese.match(/[^、。！？]+[、。！？]*|[、。！？]+/gu).map(s=>`<span>${esc(s)}</span>`).join('');
+      this.japaneseCard(`<p lang="ja">${phrases}</p><strong lang="en">${esc(result.english)}</strong>`);
+      this.state('あなたの番です','warm');
+    }catch(e){
+      if(this.closed||this.jaJob!==job)return;
+      this.stopJapanese();
+      this.clear();
+      this.listen();
+      toast(job.abort.signal.reason?.name==='TimeoutError'?'英訳に時間がかかっています。もう一度お試しください。':e.message);
+    }
+  }
+  callSettings(){
+    modal('マイクと音声',`<div class="audio-settings">${[['mic','マイク'],['sound','相手の音声']].map(([key,label])=>
+      `<button class="row" data-do="${key}" aria-pressed="${this[key]}"><span>${icon(key)} ${label}</span><b>${this[key]?'オン':'オフ'}</b></button>`).join('')}</div>`);
+  }
   toggle(key,value=!this[key]){
     this[key]=value;
     const button=$('[data-do="'+key+'"]');
-    button.classList.toggle('muted',!value);
-    button.setAttribute('aria-pressed',String(value));
+    if(button){
+      button.setAttribute('aria-pressed',String(value));
+      button.querySelector('b').textContent=value?'オン':'オフ';
+    }
+    const settings=$('[data-do=callSettings]');
+    settings.classList.toggle('muted',!this.mic||!this.sound);
+    settings.setAttribute('aria-label',`マイクと音声の設定　マイク${this.mic?'オン':'オフ'}、音声${this.sound?'オン':'オフ'}`);
     if(key==='mic'){
-      this.stream?.getAudioTracks().forEach(t=>t.enabled=value&&!this.history.busy);
+      this.stream?.getAudioTracks().forEach(t=>t.enabled=value&&!this.history.busy&&!this.jaJob);
       if(!value)clearTimeout(this.hintTimer);else this.schedule();
     }else{
       this.audio.muted=!value;
@@ -367,6 +451,10 @@ export class Call {
     }
   }
   action(a){
+    if(a==='japanese')return this.japanese();
+    if(a==='close')return $('#sheet').close();
+    if(this.jaJob&&!['dismiss','phone','leave','captions'].includes(a))return toast('「×」で英訳をキャンセルできます。');
+    if(a==='callSettings')return this.callSettings();
     if(a==='expandHint')return this.renderHint(!this.hint?.expanded);
     if(a==='rewind')return this.history.back();
     if(a==='captions')return this.history.toggle();
@@ -374,12 +462,20 @@ export class Call {
     if(a==='leave')return this.end();
     if(a==='phone')return this.finishAndSave();
     if(a==='sound'||a==='mic')return this.toggle(a);
-    if(a==='dismiss'){this.clear();this.schedule();return}
+    if(a==='dismiss'){
+      const recording=!!this.jaJob;
+      this.stopJapanese();
+      this.clear();
+      if(recording)this.listen();else this.schedule();
+      return;
+    }
     if(a==='again'||a==='slow')return this.replay(this.supportText||this.last(),a==='slow');
     if(a==='help'||a==='hint')return this.assist(a==='help'?'meaning':'hint');
   }
   stop(){
     this.closed=true;
+    this.stopJapanese();
+    $('#sheet').close();
     this.lines=[];
     this.history.close();
     for(const key of ['meter','timer','sample','watchdog','drop','greeting','hintTimer'])clearTimeout(this[key]);

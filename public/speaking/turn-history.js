@@ -88,11 +88,11 @@ export class TurnHistory {
     $('.overlays').scrollTop=0;
     $('[data-do=captions]').setAttribute('aria-pressed',String(this.enabled));
     if(this.enabled){
-      if(!this.call.hint)this.call.clear();
+      if(!this.call.hint&&!this.call.jaJob&&!this.call.translation)this.call.clear();
       if(this.selected)this.selected.failed=false;
     }
     this.draw();
-    if(this.call.hint)$('.overlays').scrollTop=$('.overlays').scrollHeight;
+    if(this.call.hint||this.call.translation||this.call.jaJob)$('.overlays').scrollTop=$('.overlays').scrollHeight;
     this.call.schedule();
   }
   draw(){

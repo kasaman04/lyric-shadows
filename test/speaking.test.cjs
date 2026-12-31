@@ -105,7 +105,7 @@ test('public endpoints require HTTPS, matching origin, and owner access before p
     req.end(JSON.stringify(body));
   });
   assert.equal((await run('config')).data.locked,true);
-  for(const path of ['session','review','corrections','assist','audio','captions'])assert.equal((await run(path,{})).status,401);
+  for(const path of ['session','review','corrections','assist','audio','captions','japanese'])assert.equal((await run(path,{})).status,401);
   assert.equal((await run('unlock',{code:'wrong'})).status,401);
   assert.equal((await run('unlock',{code},{origin:'https://example.com'})).status,403);
   assert.equal((await run('unlock',{code},{'x-forwarded-proto':'http'})).status,403);
@@ -195,6 +195,43 @@ test('help is contextual, reviews retain valid source positions only, providers 
   const err=await request('review',body);
   assert.equal(err.status,502);
   assert.doesNotMatch(await err.text(),/example-openai/);
+});
+test('Japanese speech is transcribed separately and translated from the learner perspective',async t=>{
+  const calls=[];
+  let text='今週末、行ってもいい？';
+  const request=await local(t,async(url,opts)=>{
+    calls.push(url);
+    if(url.endsWith('/audio/transcriptions')){
+      assert.ok(opts.body instanceof FormData);
+      assert.equal(opts.headers['Content-Type'],undefined);
+      assert.equal(opts.body.get('model'),'gpt-transcribe');
+      assert.equal(opts.body.get('languages[]'),'ja');
+      assert.ok(opts.body.get('file').size>96);
+      return Response.json({text});
+    }
+    assert.ok(url.endsWith('/responses'));
+    const data=JSON.parse(opts.body);
+    assert.equal(data.store,false);
+    assert.match(data.instructions,/Do not answer/);
+    const input=JSON.parse(data.input);
+    assert.equal(input.japanese,text);
+    assert.deepEqual(input.context,lines);
+    return Response.json({output:[{content:[{type:'output_text',text:'{"english":"Can I come over this weekend?"}'}]}]});
+  });
+  const lines=[{who:'partner',text:'You should come visit.'}];
+  const bytes=Buffer.alloc(211);
+  bytes.writeUInt32BE(0x1a45dfa3);
+  const body={person:'bella',lines,format:'webm',audio:bytes.toString('base64')};
+  for(const change of [{format:'wav'},{format:'mp4'},{audio:''},{audio:'!'.repeat(200)},{lines:Array(7).fill(lines[0])},{lines:[{who:'help',text:'ignored'}]}]){
+    assert.equal((await request('japanese',{...body,...change})).status,400);
+  }
+  assert.equal(calls.length,0);
+  const translated=await request('japanese',body);
+  assert.deepEqual(await translated.json(),{japanese:text,english:'Can I come over this weekend?'});
+  bytes.write('ftyp',4);
+  text=' ';
+  assert.equal((await request('japanese',{...body,format:'mp4',audio:bytes.toString('base64')})).status,422);
+  assert.equal(calls.length,3);
 });
 test('bilingual captions translate only the selected partner utterance',async t=>{
   const sent=[];

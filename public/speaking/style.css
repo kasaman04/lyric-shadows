@@ -69,6 +69,14 @@ select{max-width:60%}
 .calltop small{display:block;font-size:14px;font-variant-numeric:tabular-nums;margin-top:3px}
 .calltop i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);vertical-align:2px}
 .calltop .ib,.controls span{background:#101b2c87;backdrop-filter:blur(15px);border:1px solid #ffffff2e}
+.calltop>div{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.calltop [data-do=help]{margin-left:auto}
+.calltop [data-do=callSettings].muted{color:#ffdb87;border-color:#ffdb87}
+.audio-settings button{width:100%;padding:16px 0;border-top:1px solid var(--line);margin-top:10px}
+.audio-settings span{color:white}
+.audio-settings svg{margin-right:6px}
+.audio-settings b{border-radius:16px;padding:5px 14px;background:#31415b;font-size:14px}
+.audio-settings [aria-pressed=true] b{background:var(--accent);color:var(--bg)}
 .callbottom{padding:0 6% max(env(safe-area-inset-bottom),4dvh);text-align:center}
 .wave{display:flex;align-items:center;justify-content:center;gap:4px;height:38px;margin:15px 0 2px}
 .wave b{background:var(--accent);height:5px;width:3px;border-radius:4px}
@@ -103,14 +111,23 @@ select{max-width:60%}
   .callbottom .wave{display:none}
   .controls span{height:44px}
 }
-.controls button{font-size:13px;font-weight:600}
-.controls span{margin:0 auto 7px;display:grid;place-items:center;border-radius:50%;height:clamp(50px,15vw,64px);aspect-ratio:1}
-.controls svg{width:25px;height:25px}
-.controls [data-do=hint] span{color:var(--accent);background:#24524fc9}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls button{font-size:clamp(14px,4vw,17px);font-weight:650}
+.controls span{margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;height:clamp(50px,min(17.5vw,8.4dvh),76px);aspect-ratio:1;border:1.5px solid #ffffff61}
+.controls svg{width:49%;height:49%}
+.translate-icon text{stroke:none;fill:currentColor;font-size:12px;font-weight:bold}
+.controls .translate-icon{width:55%;height:55%}
+.controls [aria-pressed=true] span{background:var(--accent);color:#0b2a2d;border-color:var(--accent)}
+.controls .recording span{box-shadow:0 0 0 5px #87f3cb40}
+.translation{border-color:var(--accent);background:#0b1729ee}
+.translation small{display:flex;align-items:center;gap:7px;font-weight:650;font-size:16px}
+.overlays .translation p{font-size:clamp(15px,4.1vw,18px);line-height:1.45;color:var(--accent);margin:4px 0 8px;text-wrap:balance}
+.translation strong{display:block;font-size:clamp(18px,5.45vw,23px);line-height:1.28;text-wrap:balance}
+.translation p span{display:inline-block;max-width:100%;vertical-align:top}
+@media(max-height:440px){.call .controls span{height:42px}}
+@media(max-width:355px){.calltop{margin-inline:8px;gap:4px}.calltop small{font-size:11px}.calltop .ib{width:36px;height:36px}}
 .controls [data-do=phone] span{background:#f55057}
 .controls [data-do=phone] svg{transform:rotate(135deg)}
-.controls .muted span{background:#fcfaff;color:#2e3540}
-.muted span::after{content:"";position:absolute;width:60%;height:2px;background:currentColor;transform:rotate(45deg)}
 aside{background:#0d192be0;backdrop-filter:blur(16px);border:1px solid #ffffff40;border-radius:20px;padding:8px 16px 15px;margin:auto;text-align:left;overflow:auto;max-height:40dvh;overflow-wrap:anywhere}
 aside strong{font-size:21px}
 #hintText strong{display:block;font-size:clamp(18px,5.1vw,22px);line-height:1.3}
@@ -119,17 +136,16 @@ aside strong{font-size:21px}
 .more-hint svg{width:19px;height:19px;transform:rotate(90deg);stroke-width:2.6}
 .more-hint[aria-expanded=true] svg{transform:rotate(-90deg)}
 .more-hint:active{background:#87f3cb24}
-.controls [data-do=hint][aria-pressed=true] span{background:var(--accent);color:#0b2a2d}
 /* Keep the partner's face in the space above the combined subtitle and hint cards. */
-.call:has(aside:not([hidden]) #hintText){display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#0c1729}
-.call:has(aside:not([hidden]) #hintText) .calltop{position:absolute;top:0;left:0;right:0;z-index:1}
-.call:has(aside:not([hidden]) #hintText) .faces{position:relative;grid-row:1;min-height:0}
-.call:has(aside:not([hidden]) #hintText) .faces img{height:155%;object-position:50% 20%}
-.call:has(aside:not([hidden]) #hintText) .faces::after{height:155%;background:linear-gradient(#091326d9,transparent 32%,transparent 54%,#0c1729 99%)}
-.call:has(aside:not([hidden]) #hintText) .callbottom{grid-row:2}
-.overlays:has(.more-hint):has(aside:not([hidden])){max-height:min(51dvh,calc(100dvh - 340px))}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])){display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#0c1729}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])) .calltop{position:absolute;top:0;left:0;right:0;z-index:1}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])) .faces{position:relative;grid-row:1;min-height:0}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])) .faces img{height:155%;object-position:50% 20%}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])) .faces::after{height:155%;background:linear-gradient(#091326d9,transparent 32%,transparent 54%,#0c1729 99%)}
+.call:has(aside:not([hidden]) #hintText,aside.translation:not([hidden])) .callbottom{grid-row:2}
+.overlays:has(.more-hint,.translation):has(aside:not([hidden])){max-height:min(51dvh,calc(100dvh - 340px))}
 @media(max-height:740px){
-  .overlays:has(.more-hint):has(aside:not([hidden])){max-height:max(92px,calc(100dvh - 306px))}
+  .overlays:has(.more-hint,.translation):has(aside:not([hidden])){max-height:max(92px,calc(100dvh - 306px))}
   .overlays .captions{padding:10px 12px}
   .overlays .captions strong{font-size:18px}
   .overlays aside{padding:3px 12px 10px}

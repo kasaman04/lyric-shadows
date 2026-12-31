@@ -126,6 +126,7 @@ function prepare(){
     <p>最初の3秒はあなたの番です。何も言わなければ${p.name}が話し始めます。</p>
     <p>「どういう意味？」「What does that mean?」で英文と訳を確認できます。右上の本のボタンでも表示できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
+    <p>「日本語」を押すと相手への送話が止まり、日本語の音声と直前の会話をOpenAIに送って英訳します（API料金あり）。英訳が出たら自分の声で話してください。</p>
     <p>「戻る」で聞き直せるよう、相手の音声は通話中だけ端末で保持します。「英＆日 字幕」をオンにすると翻訳にもAPI料金がかかります。</p>
     <p>赤い「終了」を押したときだけ、文字起こしをこのブラウザに保存します。OpenAIで全発言の添削と復習を作成し、長い会話は複数回に分けて処理します。左上の矢印や通信切断では保存しません。</p></div>
     <button class="primary" data-do="start">${icon('phone')} 通話を開始</button>`:`<p class="warn">${esc(error||'サーバーに OPENAI_API_KEY が設定されていません。')}</p>`}
