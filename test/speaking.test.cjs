@@ -20,7 +20,6 @@ test('nine distinct voices, all nine expressions per person and a learner-paced 
     assert.equal(s.audio.input.turn_detection.interrupt_response,true);
     assert.ok(s.instructions.includes(p.profile));
     assert.match(s.instructions,/Questions are optional/);
-    assert.match(s.instructions,/one or two short sentences/);
     assert.match(s.instructions,/Never recite your profile/);
     assert.doesNotMatch(s.instructions,/Often ask a question back|Ask for an opinion, then reasons/);
     assert.deepEqual(s.audio.input.transcription.languages,['en','ja']);
@@ -29,6 +28,19 @@ test('nine distinct voices, all nine expressions per person and a learner-paced 
       const file=path.join(__dirname,'../public/speaking/portraits',p.id,face+'.webp');
       assert.equal(fs.readFileSync(file).toString('ascii',8,12),'WEBP');
     }
+  }
+});
+
+test('both call models keep all nine partners brief without chaining follow-ups',()=>{
+  for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
+    const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.'});
+    assert.equal(s.model,model);
+    assert.match(s.instructions,/ONE short sentence or fragment, usually 3–8 words, at most 12 words/);
+    assert.match(s.instructions,/Never tack a question onto an answer or reaction/);
+    assert.match(s.instructions,/one point OR one question/);
+    assert.match(s.instructions,/Only when explicitly asked for more detail .*up to two short sentences/);
+    assert.doesNotMatch(s.instructions,/Longer turns are natural|one or two short sentences/);
+    assert.match(s.instructions,/learning_help tool ONLY/);
   }
 });
 
@@ -169,6 +181,7 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
   assert.equal(s.audio.output.voice,'alloy');
   assert.equal(s.model,'gpt-realtime-2.1');
   assert.match(s.instructions,/surfing/);
+  assert.match(s.instructions,/3–8 words, at most 12 words/);
 });
 test('help is contextual, reviews retain valid source positions only, providers never return credentials',async t=>{
   const bodies=[];

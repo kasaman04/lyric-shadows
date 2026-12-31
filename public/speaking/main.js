@@ -123,8 +123,8 @@ function prepare(){
   if(config.locked)return unlock();
   modal(p.name+'と話す',`
     <div class="profile">${avatar(p)}<div><b>${p.role}</b> <small>${p.level}</small><p>${p.topics}</p></div></div>
-    <p>最初の3秒はあなたの番です。何も言わなければ${p.name}が話し始めます。</p>
-    <p>「どういう意味？」「What does that mean?」で英文と訳を確認できます。右上の本のボタンでも表示できます。</p>
+    <p>最初の3秒はあなたの番です。何も言わなければ${p.name}から話しかけます。返事は短めです。詳しく聞きたいときは「Tell me more.」と伝えてください。</p>
+    <p>「どういう意味？」「What does that mean?」か右上の本のボタンで、英文と訳を確認できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
     <p>「日本語」を押すと相手への送話が止まり、日本語の音声と直前の会話をOpenAIに送って英訳します（API料金あり）。英訳が出たら自分の声で話してください。</p>
     <p>「戻る」で聞き直せるよう、相手の音声は通話中だけ端末で保持します。「英＆日 字幕」をオンにすると翻訳にもAPI料金がかかります。</p>
