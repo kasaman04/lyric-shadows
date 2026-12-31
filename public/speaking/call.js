@@ -48,6 +48,7 @@ export class Call {
     this.mic=true;
     this.sound=true;
     this.opening=true;
+    this.awaitingReply=false;
   }
   async start(){
     const p=this.p;
@@ -177,7 +178,7 @@ export class Call {
   }
   listen(){
     this.playing=false;
-    if(this.closed || this.userSpeaking || this.history.busy || this.jaJob)return;
+    if(this.closed || this.userSpeaking || this.history.busy || this.jaJob || this.awaitingReply)return;
     this.state('あなたの番です','listen');
     this.schedule();
   }
@@ -192,6 +193,7 @@ export class Call {
     switch(e.type){
       case 'session.created': this.ready();break;
       case 'input_audio_buffer.speech_started':
+        this.awaitingReply=false;
         this.history.resetPlayback();
         this.opening=false;
         clearTimeout(this.greeting);
@@ -204,6 +206,9 @@ export class Call {
         break;
       case 'input_audio_buffer.speech_stopped':
         this.userSpeaking=false;
+        // The automatic reply is pending before response.created arrives.
+        // A previous interrupted response can still finish during this gap.
+        this.awaitingReply=true;
         if(this.pauseHelp)this.clear({keepHint:true});
         this.state(this.p.name+'が考え中…','think');
         break;
@@ -215,6 +220,7 @@ export class Call {
       case 'conversation.item.input_audio_transcription.failed':
         toast('一部の発言を文字にできませんでした。');break;
       case 'response.created':
+        this.awaitingReply=false;
         this.history.begin(e.response?.id);
         this.version++;
         this.waiting=true;this.partial='';this.spokenAt=this.seconds();clearTimeout(this.hintTimer);break;
@@ -228,6 +234,7 @@ export class Call {
         this.log('partner',e.transcript,'',this.spokenAt);
         break;
       case 'output_audio_buffer.started':
+        this.awaitingReply=false;
         if((this.hint||this.translation) && !this.userSpeaking)this.clear();
         this.playing=true;
         this.history.started(e.response_id);
@@ -380,7 +387,7 @@ export class Call {
   }
   async japanese(){
     if(this.jaJob)return this.jaJob.finish?.();
-    if(!this.started||this.waiting||this.playing||this.userSpeaking||this.history.busy)
+    if(!this.started||this.awaitingReply||this.waiting||this.playing||this.userSpeaking||this.history.busy)
       return toast('あなたの番になってから「日本語」を押してください。');
     if(!this.mic)return toast('上の設定からマイクをオンにしてください。');
     this.opening=false;
