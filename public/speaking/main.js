@@ -74,9 +74,8 @@ function settings(){
   modal('通話の設定',`
   ${select('model','会話モデル',(config.models||['gpt-realtime-2.1-mini','gpt-realtime-2.1']).map(v=>[v,v.endsWith('mini')?'Realtime 2.1 mini':'Realtime 2.1']),prefs.model)}
   ${select('speed','話す速さ',[[0,'相手に合わせる'],[.85,'ゆっくり'],[1,'ふつう'],[1.1,'速め']],prefs.speed)}
-  ${select('hint','自動ヒント',[[-1,'相手に合わせる'],[4,'4秒後'],[6,'6秒後'],[9,'9秒後'],[0,'手動のみ']],prefs.hint??-1)}
   ${select('voice',p.name+'の声',(config.voices||[p.voice]).map(v=>[v,v+(v===p.voice?'（標準）':'')]),prefs.voices?.[p.id]||p.voice)}
-  <p>声は相手ごとに保存します。速さと自動ヒントは全員共通です。復習音声には別の声を使います。</p>
+  <p>声は相手ごとに保存し、速さは全員共通です。復習音声には別の声を使います。ヒントは通話中に「ヒント」を押したときだけ表示します。</p>
   <button class="primary" data-do="apply">設定を保存</button>
   ${config.phone?'<p class="accent">このスマホは自動認証が有効です。</p>':''}
   ${config.owner && !config.phone && mobile?'<button class="link" data-do="enroll">このスマホを自動認証に登録</button>':''}
@@ -134,7 +133,7 @@ function prepare(){
     <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
 }
 function start(demo){
-  const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,hint:prefs.hint,
+  const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,
     ...nextCall(p.id,demo?[]:historyList)};
   call=new Call(p,opts,demo,(r,reason)=>{
     call=null;
@@ -205,7 +204,7 @@ document.addEventListener('click',async e=>{
   const {do:a,id}=btn.dataset;
   if(call)return call.action(a);
   if(a==='apply'){
-    prefs={...prefs,model:$('#model').value,speed:Number($('#speed').value),hint:Number($('#hint').value)<0?undefined:Number($('#hint').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
+    prefs={...prefs,model:$('#model').value,speed:Number($('#speed').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
     writePrefs();
   }
   $('#sheet').close();

@@ -43,7 +43,6 @@ export class Call {
     this.p=person;
     this.opts=opts;
     this.feelings=new Feelings(person.id,demo?{}:opts.continuity);
-    this.hintDelay=opts.hint??(person.id==='sofia'?4:person.id==='adrian'?9:6);
     this.turnTimes=new Map();
     this.demo=demo;
     this.scene=demo?demoScenes[person.id]:null;
@@ -134,18 +133,7 @@ export class Call {
         this.meter=setInterval(()=>{
           analyser.getFloatTimeDomainData(samples);
           const rms=Math.sqrt(samples.reduce((v,x)=>v+x*x,0)/samples.length);
-          if(rms>0.035 && this.mic){
-            this.voiceAt=Date.now();
-            if(this.userSpeaking && this.pauseHelp){
-              this.clear({keepHint:true});
-              this.state('話を聞いています','listen',true);
-            }
-          }
-          // Semantic VAD can keep an unfinished sentence open for several seconds.
-          if(this.userSpeaking && this.mic && this.hintDelay && !this.hint && !this.translation && !this.jaJob && !this.pauseHelp && !this.waiting &&
-             this.voiceAt>=this.turnStart && Date.now()-this.voiceAt>this.hintDelay*1000){
-            this.assist('hint',true);
-          }
+          if(rms>0.035 && this.mic)this.voiceAt=Date.now();
           if(this.userSpeaking)$('.wave').style.opacity=Math.min(1,.45+6*rms);
         },40);
       }catch{}
@@ -199,14 +187,6 @@ export class Call {
     this.playing=false;
     if(this.closed || this.userSpeaking || this.history.busy || this.jaJob || this.awaitingReply)return;
     this.state('あなたの番です','listen');
-    this.schedule();
-  }
-  schedule(){
-    clearTimeout(this.hintTimer);
-    const delay=this.hintDelay;
-    if(delay && !this.jaJob && !this.history.busy && !this.opening && !this.waiting && !this.playing && !this.userSpeaking && $('aside').hidden && this.mic){
-      this.hintTimer=setTimeout(()=>this.assist('hint',true),delay*1000);
-    }
   }
   event(e){
     switch(e.type){
@@ -219,7 +199,6 @@ export class Call {
         clearTimeout(this.greeting);
         this.userSpeaking=true;
         this.since=this.seconds();
-        this.turnStart=Date.now();
         this.turnTimes.set(e.item_id,this.since);
         this.clear({keepHint:true});
         this.state('話を聞いています','listen',true);
@@ -230,7 +209,6 @@ export class Call {
         // The automatic reply is pending before response.created arrives.
         // A previous interrupted response can still finish during this gap.
         this.awaitingReply=true;
-        if(this.pauseHelp)this.clear({keepHint:true});
         this.state(this.p.name+'が考え中…','think');
         break;
       case 'conversation.item.input_audio_transcription.completed':
@@ -249,7 +227,7 @@ export class Call {
         this.awaitingReply=false;
         this.history.begin(e.response?.id);
         this.version++;
-        this.waiting=true;this.partial='';this.spokenAt=this.seconds();clearTimeout(this.hintTimer);break;
+        this.waiting=true;this.partial='';this.spokenAt=this.seconds();break;
       case 'response.output_audio_transcript.delta':
         this.partial+=e.delta;
         this.history.words(e.response_id,this.partial,false);
@@ -297,8 +275,6 @@ export class Call {
   }
   clear({keepHint=false}={}){
     this.version++;
-    this.pauseHelp=false;
-    clearTimeout(this.hintTimer);
     // Cancel stale requests without resetting the learner's visible hint or its expansion.
     if(this.jaJob || (keepHint && (this.hint||this.translation)))return;
     this.translation=false;
@@ -312,7 +288,6 @@ export class Call {
   showHint(data){
     const pair=hintPair(data);
     this.clear();
-    this.pauseHelp=this.userSpeaking;
     if(!pair){
       if(!this.playing)this.state('あなたの番です','listen');
       toast('ヒントを作れませんでした。もう一度ヒントを押してください。');
@@ -345,7 +320,8 @@ export class Call {
   support(data){
     if(this.jaJob)return;
     const {kind,english,japanese}=data;
-    if(kind==='hint')return this.showHint(data);
+    // Older realtime sessions can still emit a hint tool call.
+    if(kind==='hint')return this.listen();
     if(!english?.trim())return this.listen();
     this.clear();
     const text=english.trim();
@@ -371,34 +347,33 @@ export class Call {
     if(html){$('aside').hidden=false;this.supportText=text}
   }
   last(){return this.lines.findLast(l=>l.who==='partner')?.text}
-  async assist(kind,auto=false){
+  async assist(kind){
     if(this.jaJob)return;
-    if(this.history.busy){
-      if(auto)return;
-      this.history.resetPlayback();
-    }
+    if(this.history.busy)this.history.resetPlayback();
     if(!this.started || (this.userSpeaking && kind!=='hint') || this.waiting){
-      if(!auto)toast('少し待ってからお試しください。');
+      toast('少し待ってからお試しください。');
       return;
     }
     if(kind==='hint' && this.hint)return this.renderHint(false);
     if(kind==='hint' && this.hintRequest===this.version)return;
     const lines=this.lines.filter(l=>l.who!=='help').slice(-10);
     if(!lines.length && kind!=='hint')return toast('相手の発言のあとに使えます。');
-    if(!lines.length)return this.support(greetingHint);
-    if(this.demo)return this.support(kind==='hint'?(this.scene?.hint||demoHint):{kind,english:this.last(),japanese:this.scene?.ja||'今日はどんな一日だった？'});
+    if(!lines.length)return this.showHint(greetingHint);
+    if(this.demo&&kind==='hint')return this.showHint(this.scene?.hint||demoHint);
+    if(this.demo)return this.support({kind,english:this.last(),japanese:this.scene?.ja||'今日はどんな一日だった？'});
     this.clear();
-    this.pauseHelp=this.userSpeaking;
     const token=this.version;
     if(kind==='hint')this.hintRequest=token;
-    if(!this.playing)this.state(kind==='hint'?'ヒントを考え中…':'意味を確認中…','warm');
+    if(!this.playing&&!this.userSpeaking)this.state(kind==='hint'?'ヒントを考え中…':'意味を確認中…','warm');
     try{
       const data=await api('assist',{person:this.p.id,kind,lines},this.abort.signal);
-      if(token===this.version&&!this.closed)this.support({...data,kind});
+      if(token!==this.version||this.closed)return;
+      if(kind==='hint')this.showHint(data);
+      else this.support({...data,kind});
     }catch(e){
       if(token!==this.version||this.closed)return;
       if(!this.playing)this.state('あなたの番です','listen');
-      if(!auto)toast(e.message);
+      toast(e.message);
     }finally{if(this.hintRequest===token)this.hintRequest=null}
   }
   japaneseCard(content,reading=false){
@@ -537,7 +512,6 @@ export class Call {
     settings.setAttribute('aria-label',`マイクと音声の設定　マイク${this.mic?'オン':'オフ'}、音声${this.sound?'オン':'オフ'}`);
     if(key==='mic'){
       this.stream?.getAudioTracks().forEach(t=>t.enabled=value&&!this.history.busy&&!this.jaJob);
-      if(!value)clearTimeout(this.hintTimer);else this.schedule();
     }else{
       this.audio.muted=!value;
       this.history.player.muted=!value;
@@ -563,7 +537,7 @@ export class Call {
       const recording=!!this.jaJob;
       this.stopJapanese();
       this.clear();
-      if(recording)this.listen();else this.schedule();
+      if(recording)this.listen();
       return;
     }
     if(a==='again'||a==='slow')return this.replay(this.supportText||this.last(),a==='slow');
@@ -576,7 +550,7 @@ export class Call {
     $('#sheet').close();
     this.lines=[];
     this.history.close();
-    for(const key of ['meter','timer','sample','watchdog','drop','greeting','hintTimer'])clearTimeout(this[key]);
+    for(const key of ['meter','timer','sample','watchdog','drop','greeting'])clearTimeout(this[key]);
     this.abort.abort();
     this.dc?.close();
     this.pc?.close();

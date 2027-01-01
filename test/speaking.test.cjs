@@ -340,9 +340,15 @@ test('help is contextual, reviews retain valid source positions only, providers 
   assert.equal(hint.fullJapanese,'時間を節約できると思います。');
   const fields=['english','japanese','continuation','fullJapanese'];
   assert.deepEqual(bodies[0].text.format.schema.required,fields);
-  const realtime=sessionFor(people[1],{});
-  assert.ok(fields.every(f=>realtime.tools[0].parameters.required.includes(f)));
-  assert.match(realtime.instructions,/fullJapanese/);
+  for(const p of people){
+    const realtime=sessionFor(p,{hint:4});
+    const tool=realtime.tools[0];
+    assert.deepEqual(tool.parameters.required,['kind','english','japanese']);
+    assert.ok(!tool.parameters.properties.kind.enum.includes('hint'));
+    assert.ok(tool.parameters.properties.kind.enum.includes('meaning'));
+    assert.match(realtime.instructions,/Reply hints are button-only/);
+    assert.doesNotMatch(realtime.instructions,/fullJapanese|Give generous encouragement and more hints/);
+  }
   assert.equal((await (await request('review',body)).json()).items.length,1);
   assert.ok(bodies.every(b=>b.store===false && b.text.format.strict && b.input.includes('Why?')));
   const err=await request('review',body);

@@ -93,7 +93,6 @@ export class TurnHistory {
     }
     this.draw();
     if(this.call.hint||this.call.translation||this.call.jaJob)$('.overlays').scrollTop=$('.overlays').scrollHeight;
-    this.call.schedule();
   }
   draw(){
     const t=this.selected;
