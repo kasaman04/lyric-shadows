@@ -1,5 +1,5 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
-import { Call } from './call.js';
+import { Call,demoScenes } from './call.js';
 import { goal,plays,done,progress,archived } from './progress.js';
 import { refreshConversation,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
@@ -116,6 +116,7 @@ function prepare(){
   if(config.locked)return unlock();
   modal(p.name+'と話す',`
     <div class="profile">${avatar(p)}<div><b>${p.role}</b> <small>${p.level}</small><p>${p.topics}</p></div></div>
+    ${p.intro?`<p class="scene-intro">${esc(p.intro)}</p>`:''}
     <p>最初の3秒はあなたの番です。何も言わなければ${p.name}から話しかけます。返事は短めです。詳しく聞きたいときは「Tell me more.」と伝えてください。</p>
     <p>「どういう意味？」「What does that mean?」か右上の本のボタンで、英文と訳を確認できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
@@ -136,16 +137,17 @@ function start(demo){
       return;
     }
     if(demo){
-      r.duration=96;
+      const scene=demoScenes[r.person];
+      r.duration=scene?16:96;
       r.lines=[
-        {at:3,who:'partner',text:'How was your day?'},
-        {at:9,who:'me',text:'I work all day.'},
-        {at:14,who:'partner',text:'You must be tired.'}
+        {at:3,who:'partner',text:scene?.first||'How was your day?'},
+        {at:9,who:'me',text:scene?.mistake||'I work all day.'},
+        {at:14,who:'partner',text:scene?.last||'You must be tired.'}
       ];
       r.edits=[
-        {ja:'今日はどうだった？'},
-        {status:'grammar',en:'I worked all day.',ja:'一日中働いてたよ。'},
-        {ja:'疲れたでしょ。'}
+        {ja:scene?.ja||'今日はどうだった？'},
+        {status:'grammar',en:scene?scene.hint.english+' '+scene.hint.continuation:'I worked all day.',ja:scene?.hint.fullJapanese||'一日中働いてたよ。'},
+        {ja:scene?.lastJa||'疲れたでしょ。'}
       ].map((t,index)=>({index,who:r.lines[index].who,en:r.lines[index].text,...t}));
       return summary(r);
     }

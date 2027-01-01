@@ -24,10 +24,14 @@ h1{font-size:clamp(21px,5.6vw,26px);margin:clamp(15px,2.65dvh,26px) 0 clamp(14px
 h2{font-size:18px;margin:24px 0 12px}
 p,.notice,details{font-size:14px;line-height:1.75;overflow-wrap:anywhere}
 p,details{color:var(--muted);margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.6dvh,15px) clamp(8px,2.5vw,14px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.25dvh,13px) clamp(8px,2.5vw,14px)}
+.grid .card{grid-column:span 2}
+.grid .card:nth-last-child(2):nth-child(3n+1),.grid .card:last-child:nth-child(3n+2){grid-column:span 3}
+.grid .card:nth-last-child(-n+2) img{object-position:50% 30%}
+.scene-intro{border-left:3px solid var(--accent);padding-left:12px;color:#e4f1fa}
 .card{position:relative;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 3px 9px #02091942,inset 0 0 0 1px #ffffff0c}
-.card>img{display:block;width:100%;height:clamp(79px,min(29vw,calc((100dvh - 435px)/3)),162px);object-fit:cover;object-position:center 36%}
-.card>span{display:block;padding:7px 1px 9px;font-size:clamp(16px,4.4vw,19px);font-weight:700;line-height:1.2}
+.card>img{display:block;width:100%;height:clamp(72px,min(28vw,calc((100dvh - 520px)/4)),145px);object-fit:cover;object-position:center 36%}
+.card>span{display:block;padding:5px 1px 7px;font-size:clamp(16px,4.4vw,19px);font-weight:700;line-height:1.2}
 .card small{display:block;margin-top:4px;font-size:clamp(10px,2.9vw,13px);font-weight:500;color:#ced8e8}
 .card b{display:none;position:absolute;right:7px;top:7px;background:var(--accent);height:23px;width:23px;border-radius:50%;color:#0e2b2c}
 .card b svg{width:17px;stroke-width:3}
@@ -227,5 +231,21 @@ summary{cursor:pointer}
 @media(max-height:740px){
   header{height:44px}nav button{height:38px}h1{margin:12px 0}.card>span{padding:5px 0 7px;font-size:16px}.card small{font-size:11px}.grid{row-gap:9px}.launch .primary{min-height:46px;margin-top:14px}.launch .link{margin:0}
 }
-@media(min-width:600px){#app{box-shadow:0 0 90px #0003}.card>img{height:clamp(100px,calc((100dvh - 455px)/3),165px)}}
+@media(min-width:600px){#app{box-shadow:0 0 90px #0003}.card>img{height:clamp(96px,calc((100dvh - 525px)/4),145px)}}
+/* Keep the last two names clear of the call controls on short viewports. */
+#app:has(>.grid){padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.grid+.launch .primary{margin-top:14px}
+.grid+.launch .link{margin-top:0}
+@media(max-height:820px){
+  .grid{row-gap:8px}
+  .grid .card>span{font-size:16px;padding:4px 1px 6px}
+  .grid .card small{margin-top:2px;font-size:11px}
+  .grid .card>img{height:clamp(64px,calc((100dvh - 452px)/4),94px)}
+  h1:has(+.grid){font-size:20px;margin:10px 0}
+}
+@media(max-height:710px){
+  h1:has(+.grid){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .grid{margin-top:12px}
+  .grid+.launch .primary{margin-top:10px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

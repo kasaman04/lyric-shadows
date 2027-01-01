@@ -5,6 +5,12 @@ import { nextOpening } from './openings.mjs';
 
 export function expression(text,id) {
   if (/sad|sorry to hear|tough|hurt|difficult|worr|lost my|stress|sick|lonely|upset|辛い|悲し/i.test(text)) return 'concern';
+  if(id==='tyler'){
+    if(/\b(no shot|for real|wait, what|you're kidding)\b/i.test(text))return 'surprise';
+    if(/\b(lol|lmao|skill issue|got wrecked|you got me)\b/i.test(text))return 'laugh';
+    if(/\b(bro|dude|yo|gg|nice try|bet)\b/i.test(text))return 'warm';
+  }
+  if(id==='alina'&&/karaoke|duet|sing together|cheers|welcome in/i.test(text))return 'smile';
   if (/joke|funny|haha|hilarious|laugh|笑った/i.test(text)) return 'laugh';
   if (/really\?|no way|wow|amazing|surpris|guess what|believe it|まさか/i.test(text)) return 'surprise';
   if (/disagree|argument|consider|however|challenge|serious|evidence|opposite|反対/i.test(text)) return 'serious';
@@ -15,6 +21,22 @@ export function expression(text,id) {
   if(id==='lucas' && /!/.test(text)) return 'smile';
   return 'talk';
 }
+export const demoScenes={
+  alina:{
+    first:'Hey, is this your first time here?',ja:'ねえ、ここは初めて？',
+    hint:{kind:'hint',english:"Yeah, I've never",japanese:'うん、今まで一度も',continuation:'been here before.',fullJapanese:'うん、ここに来るのは初めてだよ。'},
+    mistake:"Yeah, I've never came here before.",
+    last:'Welcome! I’m Alina.',lastJa:'いらっしゃい！ アリーナだよ。',
+    retry:{english:'Actually, I came here last week.',japanese:'実は先週も来たんだ。'}
+  },
+  tyler:{
+    first:'Yo, you play anything?',ja:'よっ、なんかゲームやってる？',
+    hint:{kind:'hint',english:'I play',japanese:'やってるのは',continuation:'shooters with my friends.',fullJapanese:'友達とシューティングゲームをやってるよ。'},
+    mistake:'I plays shooters with my friends.',
+    last:'Bet I could beat you.',lastJa:'俺の方が絶対強いって。',
+    retry:{english:'I mostly play racing games.',japanese:'レースゲームが多いかな。'}
+  }
+};
 const demoHint={kind:'hint',english:'It was busy, but',japanese:'忙しかったけど',continuation:'I had fun.',fullJapanese:'忙しかったけど、楽しかったよ。'};
 const greetingHint={kind:'hint',english:'How was your',japanese:'今日はどんな',continuation:'day?',fullJapanese:'今日はどんな一日だった？'};
 function hintPair({english,japanese,continuation,fullJapanese}){
@@ -39,6 +61,7 @@ export class Call {
     this.hintDelay=opts.hint??(person.id==='sofia'?4:person.id==='adrian'?9:6);
     this.turnTimes=new Map();
     this.demo=demo;
+    this.scene=demo?demoScenes[person.id]:null;
     this.onEnd=onEnd;
     this.lines=[];
     this.history=new TurnHistory(this);
@@ -178,8 +201,8 @@ export class Call {
   }
   preview(){
     if(this.hint)this.clear();
-    const line='How was your day?';
-    this.history.sample(line,'今日はどんな一日だった？');
+    const line=this.scene?.first||'How was your day?';
+    this.history.sample(line,this.scene?.ja||'今日はどんな一日だった？');
     this.log('partner',line);
     this.state(this.p.name+'が話しています（無音デモ）','smile',true);
     this.sample=setTimeout(()=>this.listen(),2400);
@@ -359,7 +382,7 @@ export class Call {
     const lines=this.lines.filter(l=>l.who!=='help').slice(-10);
     if(!lines.length && kind!=='hint')return toast('相手の発言のあとに使えます。');
     if(!lines.length)return this.support(greetingHint);
-    if(this.demo)return this.support(kind==='hint'?demoHint:{kind,english:this.last(),japanese:'今日はどんな一日だった？'});
+    if(this.demo)return this.support(kind==='hint'?(this.scene?.hint||demoHint):{kind,english:this.last(),japanese:this.scene?.ja||'今日はどんな一日だった？'});
     this.clear();
     this.pauseHelp=this.userSpeaking;
     const token=this.version;
@@ -416,7 +439,10 @@ export class Call {
     try{
       let result;
       if(this.demo){
-        result=retry
+        if(this.scene){
+          const {hint,retry:another}=this.scene;
+          result=retry?another:{english:hint.english+' '+hint.continuation,japanese:hint.fullJapanese};
+        }else result=retry
           ? {japanese:'今日は忙しかったけど、ずっと会いたかったよ。',english:'I was busy today, but I missed you the whole time.'}
           : {japanese:'今日は仕事が忙しかったけど、君のことを考えてたよ。',english:'Work was hectic today, but I was thinking about you.'};
       }else{

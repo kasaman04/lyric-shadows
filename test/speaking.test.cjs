@@ -9,8 +9,11 @@ const {router,sessionFor}=require('../lib/speaking');
 const people=require('../public/speaking/cast.json');
 const {TTS_MODEL_ID}=require('../lib/elevenlabs-model');
 
-test('nine distinct voices, all nine expressions per person and a learner-paced VAD',()=>{
-  assert.equal(new Set(people.map(p=>p.voice)).size,9);
+test('eleven partners with nine expressions per person and a learner-paced VAD',()=>{
+  assert.equal(people.length,11);
+  assert.equal(new Set(people.map(p=>p.id)).size,11);
+  assert.equal(new Set(people.slice(0,9).map(p=>p.voice)).size,9);
+  assert.equal(new Set(people.map(p=>p.voice)).size,10);
   for(const p of people) {
     const s=sessionFor(p,{voice:'fake',model:'invalid',speed:50});
     assert.equal(s.model,'gpt-realtime-2.1-mini');
@@ -31,7 +34,39 @@ test('nine distinct voices, all nine expressions per person and a learner-paced 
   }
 });
 
-test('both call models keep all nine partners brief without chaining follow-ups',()=>{
+test('pub and random chat have independent settings and review voices',async t=>{
+  const {VOICE_PROFILES}=require('../lib/voice-catalog');
+  const {openings}=await import('../public/speaking/openings.mjs');
+  let sent,reviewId;
+  const request=await local(t,async(url,opts)=>{
+    if(url.endsWith('/realtime/calls')){
+      const form=await new Response(opts.body).formData();
+      sent=JSON.parse(form.get('session'));
+      return new Response('v=0\r\nanswer');
+    }
+    const {inputs}=JSON.parse(opts.body);
+    reviewId=inputs[0].voice_id;
+    const segments=inputs.map((v,i)=>({...v,dialogue_input_index:i,start_time_seconds:i}));
+    return Response.json({audio_base64:'dGVzdA==',voice_segments:segments});
+  });
+  const config=await (await request('config')).json();
+  for(const [id,scene,voice,review] of [['alina',/karaoke pub in Japan/,'alloy','laura'],['tyler',/random video chat/,'echo','liam']]){
+    const p=people.find(p=>p.id===id);
+    assert.equal((await request('session',{person:id,sdp:'v=0\r\no=offer\r\n'})).status,200);
+    const session=sent;
+    assert.match(session.instructions,scene);
+    assert.doesNotMatch(session.instructions,/study in the Philippines|after graduation/);
+    assert.equal(session.audio.output.voice,voice);
+    assert.ok(config.voices.includes(voice));
+    assert.equal(p.review,review);
+    assert.ok(VOICE_PROFILES.some(v=>v.key===review));
+    const turns=[{who:'partner',en:openings[id][0]},{who:'me',en:'Hey!'}];
+    assert.deepEqual((await (await request('audio',{person:id,turns})).json()).cues,[0,1]);
+    assert.equal(reviewId,VOICE_PROFILES.find(v=>v.key===review).id);
+  }
+  assert.match(sessionFor(people[2],{}).instructions,/study in the Philippines/);
+});
+test('both call models keep all partners brief without chaining follow-ups',()=>{
   for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
     const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.'});
     assert.equal(s.model,model);
@@ -44,7 +79,7 @@ test('both call models keep all nine partners brief without chaining follow-ups'
   }
 });
 
-test('all nine partners have varied brief greetings without a required question',async()=>{
+test('all partners have varied brief greetings without a required question',async()=>{
   const {openings,nextOpening}=await import('../public/speaking/openings.mjs');
   const history=new Map();
   const storage={getItem:k=>history.get(k),setItem:(k,v)=>history.set(k,v)};

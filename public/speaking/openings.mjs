@@ -41,6 +41,16 @@ export const openings = {
     "Hey, what's new with you?", "Hi, glad we could catch up.",
     "Hey, how's work going?", "Hey, good to hear from you."
   ],
+  alina: [
+    "Hey, is this your first time here?", "Hi, welcome in!",
+    "Hey, do you sing?", "That song's my favorite!",
+    "Hi, how's your night going?", "Hey, I'm Alina."
+  ],
+  tyler: [
+    "Yo, you play anything?", "Bro, my ping is terrible.",
+    "Yo, can you hear me?", "Hey, what's up?",
+    "Dude, I just got wrecked.", "Yo, nice timing."
+  ],
   mei: [
     "Hey, how are you?", "Hi, it's nice to see you.",
     "Hi! How was class?", "Hey, I just finished studying.",
