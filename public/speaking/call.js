@@ -1,5 +1,5 @@
 import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
-import { captureJapanese,translateJapanese } from './japanese.js';
+import { captureJapanese,translateJapanese,watchReading } from './japanese.js';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -212,6 +212,7 @@ export class Call {
     switch(e.type){
       case 'session.created': this.ready();break;
       case 'input_audio_buffer.speech_started':
+        if(this.jaJob)return;
         this.awaitingReply=false;
         this.history.resetPlayback();
         this.opening=false;
@@ -224,6 +225,7 @@ export class Call {
         this.state('話を聞いています','listen',true);
         break;
       case 'input_audio_buffer.speech_stopped':
+        if(this.jaJob)return;
         this.userSpeaking=false;
         // The automatic reply is pending before response.created arrives.
         // A previous interrupted response can still finish during this gap.
@@ -232,6 +234,7 @@ export class Call {
         this.state(this.p.name+'が考え中…','think');
         break;
       case 'conversation.item.input_audio_transcription.completed':
+        if(this.jaJob&&!this.turnTimes.has(e.item_id))return;
         this.log('me',e.transcript,'',this.turnTimes.get(e.item_id)??this.since);
         this.turnTimes.delete(e.item_id);
         if(!this.userSpeaking && (this.awaitingReply||(this.waiting&&!this.partial))){
@@ -264,6 +267,7 @@ export class Call {
         break;
       case 'output_audio_buffer.started':
         this.awaitingReply=false;
+        if(this.jaJob?.sent)this.stopJapanese();
         if((this.hint||this.translation) && !this.userSpeaking)this.clear();
         this.playing=true;
         this.history.started(e.response_id);
@@ -274,6 +278,7 @@ export class Call {
         this.history.finish(e.response_id,e.type==='output_audio_buffer.cleared');
         this.listen();break;
       case 'response.done': {
+        if(this.jaJob?.sent){this.stopJapanese();this.clear()}
         this.waiting=false;
         const calls=(e.response.output||[]).filter(o=>o.type==='function_call');
         if(calls.length||e.response.status==='cancelled'||e.response.status==='failed')this.history.finish(e.response.id,true);
@@ -396,14 +401,44 @@ export class Call {
       if(!auto)toast(e.message);
     }finally{if(this.hintRequest===token)this.hintRequest=null}
   }
-  japaneseCard(content){
+  japaneseCard(content,reading=false){
     const box=$('aside');
     box.classList.add('translation');
+    const retry=`<button class="retry-japanese" data-do="retryJapanese">${icon('rewind')} もう一度話す</button>`;
     box.innerHTML=`<div class="row"><small>${translateIcon} 日本語 → 英語</small>${ib('dismiss','close','閉じる')}</div>${content}
-      <button class="retry-japanese" data-do="retryJapanese">${icon('rewind')} もう一度話す</button>`;
+      ${reading?`<div class="reading-actions">${retry}<button class="retry-japanese" data-do="finishReading">読み終えた</button></div>`:retry}`;
     box.hidden=false;
     $('[data-do=japanese]').setAttribute('aria-pressed','true');
     $('.overlays').scrollTop=$('.overlays').scrollHeight;
+  }
+  finishReading(job){
+    if(!job?.english||job!==this.jaJob||job.sent||this.closed)return;
+    if(this.dc?.readyState!=='open')return this.end('接続が切れました。');
+    if(this.playing||this.waiting||this.userSpeaking||this.awaitingReply){
+      toast('相手が話し終わったら「読み終えた」を押してください。');
+      return;
+    }
+    // One text turn, followed by one voice response using the session persona.
+    // Keep the uplink muted until the reply so a trailing syllable cannot interrupt.
+    job.sent=true;
+    job.abort.abort();
+    this.waiting=true;
+    try{
+      this.send({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:job.english}]}});
+      this.send({type:'response.create'});
+    }catch{return this.end('英文を送信できませんでした。')}
+    this.log('me',job.english,'translated',job.readAt??this.seconds());
+    $('aside .reading-actions')?.remove();
+    $('aside [data-do=dismiss]')?.remove();
+    job.timeout=setTimeout(()=>{
+      if(this.jaJob!==job||this.closed)return;
+      this.stopJapanese();
+      this.clear();
+      this.waiting=false;
+      this.listen();
+      toast('英文は送信済みですが、返事を確認できませんでした。');
+    },35000);
+    this.state(this.p.name+'が考え中…',this.feelings.hear(job.english));
   }
   stopJapanese({resumeMic=true}={}){
     const job=this.jaJob;
@@ -417,16 +452,16 @@ export class Call {
     }
   }
   async japanese(retry=false){
+    if(this.jaJob?.sent)return;
+    if(this.jaJob?.english)retry=true;
     if(this.jaJob&&!retry)return this.jaJob.finish?.();
     if(retry&&!this.jaJob&&!this.translation)return;
     if(!this.started||this.awaitingReply||this.waiting||this.playing||this.userSpeaking||this.history.busy)
       return toast('あなたの番になってから「日本語」を押してください。');
     if(!this.mic)return toast('上の設定からマイクをオンにしてください。');
     if(retry){
-      // Keep WebRTC muted across takes. Only discard the displayed translation,
-      // even if a delayed transcript was appended more recently.
+      // Drafts never enter the conversation or the review log.
       this.stopJapanese({resumeMic:false});
-      if(this.translation)this.lines=this.lines.filter(line=>line!==this.translation);
     }
     this.opening=false;
     clearTimeout(this.greeting);
@@ -463,12 +498,21 @@ export class Call {
       }
       if(this.jaJob!==job||this.closed)return;
       if(!result.japanese?.trim()||!result.english?.trim())throw Error('聞き取れませんでした。もう一度お試しください。');
-      this.stopJapanese();
-      this.log('help',result.english+'\n'+result.japanese,'say');
-      this.translation=this.lines.at(-1);
+      clearTimeout(job.timeout);
+      job.english=result.english.trim();
+      this.translation=true;
       const phrases=result.japanese.match(/[^、。！？]+[、。！？]*|[、。！？]+/gu).map(s=>`<span>${esc(s)}</span>`).join('');
-      this.japaneseCard(`<p lang="ja">${phrases}</p><strong lang="en">${esc(result.english)}</strong>`);
-      this.state('あなたの番です','warm');
+      this.japaneseCard(`<p lang="ja">${phrases}</p><strong lang="en">${esc(job.english)}</strong>`,!this.demo);
+      if(this.demo){
+        this.stopJapanese();
+        this.state('あなたの番です','warm');
+        return;
+      }
+      this.state(this.ctx?'英文を読み終えると自動送信します':'声に出して「読み終えた」を押してください','warm');
+      watchReading(track,this.ctx,job.abort.signal,()=>{
+        job.readAt=this.seconds();
+        this.state('読み上げ中・話し終わると送信','listen',true);
+      },()=>this.finishReading(job));
     }catch(e){
       if(this.closed||this.jaJob!==job)return;
       this.stopJapanese();
@@ -501,10 +545,12 @@ export class Call {
     }
   }
   action(a){
+    if(a==='finishReading')return this.finishReading(this.jaJob);
     if(a==='japanese')return this.japanese();
     if(a==='retryJapanese')return this.japanese(true);
     if(a==='close')return $('#sheet').close();
-    if(this.jaJob&&!['dismiss','phone','leave','captions'].includes(a))return toast('「×」で英訳をキャンセルできます。');
+    if(this.jaJob?.sent&&a==='dismiss')return;
+    if(this.jaJob&&!['dismiss','phone','leave','captions'].includes(a))return toast(this.jaJob.sent?'返事をお待ちください。':'「×」で英訳をキャンセルできます。');
     if(a==='callSettings')return this.callSettings();
     if(a==='expandHint')return this.renderHint(!this.hint?.expanded);
     if(a==='rewind')return this.history.back();

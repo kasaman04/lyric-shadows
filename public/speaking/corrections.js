@@ -36,6 +36,7 @@ export async function correct(r,save,refresh){
       const batch=turns.map((t,i)=>{
         const {index,who,text}=all[start+i];
         if(who==='partner')return {index,who,en:text,ja:t.ja};
+        if(all[start+i].kind==='translated')return {index,who,status:'good',en:text,ja:t.ja};
         if(!Object.hasOwn(labels,t.status))throw Error('添削結果を確認できませんでした。');
         return {...t,index,who,en:t.status==='good'?text:t.en};
       });
