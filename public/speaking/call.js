@@ -67,6 +67,14 @@ export class Call {
       <audio autoplay playsinline></audio></section>`;
     this.face('listen');
     this.audio=$('audio');
+    // Keep the retry control in view when mobile Safari resizes the call.
+    if(window.ResizeObserver){
+      const overlays=$('.overlays');
+      this.overlaySize=new ResizeObserver(()=>{
+        if(!this.closed&&(this.jaJob||this.translation))overlays.scrollTop=overlays.scrollHeight;
+      });
+      this.overlaySize.observe(overlays);
+    }
     if(this.demo) return this.ready();
     try {
       if(!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) throw Error('この環境ではマイク通話を利用できません。PCのlocalhostで開いてください。');
@@ -369,27 +377,35 @@ export class Call {
   japaneseCard(content){
     const box=$('aside');
     box.classList.add('translation');
-    box.innerHTML=`<div class="row"><small>${translateIcon} 日本語 → 英語</small>${ib('dismiss','close','閉じる')}</div>${content}`;
+    box.innerHTML=`<div class="row"><small>${translateIcon} 日本語 → 英語</small>${ib('dismiss','close','閉じる')}</div>${content}
+      <button class="retry-japanese" data-do="retryJapanese">${icon('rewind')} もう一度話す</button>`;
     box.hidden=false;
     $('[data-do=japanese]').setAttribute('aria-pressed','true');
     $('.overlays').scrollTop=$('.overlays').scrollHeight;
   }
-  stopJapanese(){
+  stopJapanese({resumeMic=true}={}){
     const job=this.jaJob;
     if(!job)return;
     this.jaJob=null;
     clearTimeout(job.timeout);
     job.abort.abort();
     if(!this.closed){
-      this.stream?.getAudioTracks().forEach(t=>t.enabled=this.mic&&!this.history.busy);
+      if(resumeMic)this.stream?.getAudioTracks().forEach(t=>t.enabled=this.mic&&!this.history.busy);
       $('[data-do=japanese]').classList.remove('recording');
     }
   }
-  async japanese(){
-    if(this.jaJob)return this.jaJob.finish?.();
+  async japanese(retry=false){
+    if(this.jaJob&&!retry)return this.jaJob.finish?.();
+    if(retry&&!this.jaJob&&!this.translation)return;
     if(!this.started||this.awaitingReply||this.waiting||this.playing||this.userSpeaking||this.history.busy)
       return toast('あなたの番になってから「日本語」を押してください。');
     if(!this.mic)return toast('上の設定からマイクをオンにしてください。');
+    if(retry){
+      // Keep WebRTC muted across takes. Only discard the displayed translation,
+      // even if a delayed transcript was appended more recently.
+      this.stopJapanese({resumeMic:false});
+      if(this.translation)this.lines=this.lines.filter(line=>line!==this.translation);
+    }
     this.opening=false;
     clearTimeout(this.greeting);
     clearTimeout(this.sample);
@@ -400,7 +416,9 @@ export class Call {
     try{
       let result;
       if(this.demo){
-        result={japanese:'今日は仕事が忙しかったけど、君のことを考えてたよ。',english:'Work was hectic today, but I was thinking about you.'};
+        result=retry
+          ? {japanese:'今日は忙しかったけど、ずっと会いたかったよ。',english:'I was busy today, but I missed you the whole time.'}
+          : {japanese:'今日は仕事が忙しかったけど、君のことを考えてたよ。',english:'Work was hectic today, but I was thinking about you.'};
       }else{
         const recording=captureJapanese(track,this.ctx,job.abort.signal,()=>{
           if(this.jaJob!==job)return;
@@ -410,7 +428,7 @@ export class Call {
           this.state('相手は待っています','think');
         });
         job.finish=recording.finish;
-        this.japaneseCard('<strong>日本語で話してください</strong><p>話し終わると自動で英訳します（最長15秒）。もう一度「日本語」を押しても訳せます。</p>');
+        this.japaneseCard(`<strong>${retry?'もう一度、日本語で話してください':'日本語で話してください'}</strong><p>最長15秒。話し終わるか、下の「日本語」を押すと英訳します。</p>`);
         $('[data-do=japanese]').classList.add('recording');
         this.state('録音中・相手には聞こえません','listen',true);
         const clip=await recording.clip;
@@ -421,8 +439,8 @@ export class Call {
       if(this.jaJob!==job||this.closed)return;
       if(!result.japanese?.trim()||!result.english?.trim())throw Error('聞き取れませんでした。もう一度お試しください。');
       this.stopJapanese();
-      this.translation=true;
       this.log('help',result.english+'\n'+result.japanese,'say');
+      this.translation=this.lines.at(-1);
       const phrases=result.japanese.match(/[^、。！？]+[、。！？]*|[、。！？]+/gu).map(s=>`<span>${esc(s)}</span>`).join('');
       this.japaneseCard(`<p lang="ja">${phrases}</p><strong lang="en">${esc(result.english)}</strong>`);
       this.state('あなたの番です','warm');
@@ -459,6 +477,7 @@ export class Call {
   }
   action(a){
     if(a==='japanese')return this.japanese();
+    if(a==='retryJapanese')return this.japanese(true);
     if(a==='close')return $('#sheet').close();
     if(this.jaJob&&!['dismiss','phone','leave','captions'].includes(a))return toast('「×」で英訳をキャンセルできます。');
     if(a==='callSettings')return this.callSettings();
@@ -481,6 +500,7 @@ export class Call {
   }
   stop(){
     this.closed=true;
+    this.overlaySize?.disconnect();
     this.stopJapanese();
     $('#sheet').close();
     this.lines=[];
