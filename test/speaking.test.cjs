@@ -13,7 +13,7 @@ test('eleven partners with nine expressions per person and a learner-paced VAD',
   assert.equal(people.length,11);
   assert.equal(new Set(people.map(p=>p.id)).size,11);
   assert.equal(new Set(people.slice(0,9).map(p=>p.voice)).size,9);
-  assert.equal(new Set(people.map(p=>p.voice)).size,10);
+  assert.equal(new Set(people.map(p=>p.voice)).size,9);
   for(const p of people) {
     const s=sessionFor(p,{voice:'fake',model:'invalid',speed:50});
     assert.equal(s.model,'gpt-realtime-2.1-mini');
@@ -50,11 +50,13 @@ test('pub and random chat have independent settings and review voices',async t=>
     return Response.json({audio_base64:'dGVzdA==',voice_segments:segments});
   });
   const config=await (await request('config')).json();
-  for(const [id,scene,voice,review] of [['alina',/karaoke pub in Japan/,'alloy','laura'],['tyler',/random video chat/,'echo','liam']]){
+  for(const [id,scene,voice,review] of [['alina',/karaoke pub in Japan/,'marin','laura'],['tyler',/random video chat/,'ballad','liam']]){
     const p=people.find(p=>p.id===id);
     assert.equal((await request('session',{person:id,sdp:'v=0\r\no=offer\r\n'})).status,200);
     const session=sent;
     assert.match(session.instructions,scene);
+    assert.ok(p.delivery && session.instructions.includes(p.delivery));
+    assert.equal(session.audio.output.speed,id==='alina'?0.98:1.1);
     assert.doesNotMatch(session.instructions,/study in the Philippines|after graduation/);
     assert.equal(session.audio.output.voice,voice);
     assert.ok(config.voices.includes(voice));

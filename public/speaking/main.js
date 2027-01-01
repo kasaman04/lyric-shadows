@@ -4,10 +4,16 @@ import { goal,plays,done,progress,archived } from './progress.js';
 import { refreshConversation,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
 
-const cast=await fetch('cast.json').then(r=>r.json());
+const cast=await fetch('cast.json',{cache:'no-cache'}).then(r=>r.json());
 const person=id=>cast.find(p=>p.id===id)||cast[2];
 let config={},error='',historyList=[],storage=true;
 let prefs=JSON.parse(localStorage.getItem('speaking-options')||'{}');
+// Older versions stored the standard voice even when only changing hint timing.
+if(!prefs.voiceRevision){
+  if(prefs.voices?.alina==='alloy')delete prefs.voices.alina;
+  if(prefs.voices?.tyler==='echo')delete prefs.voices.tyler;
+  prefs.voiceRevision=1;
+}
 let p=person(prefs.person),call,current,tab='chat',savedOnly=false;
 const date=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const writePrefs=()=>localStorage.setItem('speaking-options',JSON.stringify({...prefs,person:p.id}));
@@ -128,7 +134,7 @@ function prepare(){
 }
 function start(demo){
   const memory=historyList.filter(r=>r.person===p.id && r.memory).slice(0,3).reverse().map(r=>date(r.at)+' '+r.memory).join('\n');
-  const opts={model:prefs.model,voice:prefs.voices?.[p.id],speed:prefs.speed,hint:prefs.hint,memory};
+  const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,hint:prefs.hint,memory};
   call=new Call(p,opts,demo,(r,reason)=>{
     call=null;
     if(!r){
@@ -193,7 +199,7 @@ document.addEventListener('click',async e=>{
   const {do:a,id}=btn.dataset;
   if(call)return call.action(a);
   if(a==='apply'){
-    prefs={model:$('#model').value,speed:Number($('#speed').value),hint:Number($('#hint').value)<0?undefined:Number($('#hint').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
+    prefs={...prefs,model:$('#model').value,speed:Number($('#speed').value),hint:Number($('#hint').value)<0?undefined:Number($('#hint').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
     writePrefs();
   }
   $('#sheet').close();

@@ -170,7 +170,8 @@ export class Call {
       if(Date.now()-this.voiceAt<550){this.greeting=setTimeout(greet,180);return;}
       this.opening=false;
       if(this.demo)return this.preview();
-      this.reply('Say only the following greeting verbatim, once, in a natural conversational voice. Stop there and wait. No extra words or tools. '+JSON.stringify(nextOpening(this.p.id)));
+      const delivery=this.p.delivery?this.p.delivery+' ':'';
+      this.reply(delivery+'Say only the following greeting verbatim, once, in a natural conversational voice. Stop there and wait. No extra words or tools. '+JSON.stringify(nextOpening(this.p.id)));
     };
     this.greeting=setTimeout(greet,3000);
   }
