@@ -46,7 +46,40 @@ test('one long utterance loops across clips without the surrounding speakers',as
   await assert.rejects(readTurn(ctx,clips,groups,1,()=>true),/boundary/);
 });
 
-test('eleven partners with nine expressions per person and a learner-paced VAD',()=>{
+test('hold to talk sends only on the owning release, cancels on interruptions and detaches on exit',async()=>{
+  const {bindHold}=await import('../public/speaking/hold.mjs');
+  const win=new EventTarget(),doc=Object.assign(new EventTarget(),{defaultView:win});
+  const button=Object.assign(new EventTarget(),{ownerDocument:doc,setPointerCapture(){}});
+  const controller=new AbortController();
+  const log=[];
+  bindHold(button,()=>log.push('start'),cancel=>log.push(cancel?'cancel':'send'),controller.signal);
+  const fire=(target,type,fields={})=>target.dispatchEvent(Object.assign(new Event(type),fields));
+  const down=()=>fire(button,'pointerdown',{isPrimary:true,pointerId:1,button:0});
+  const up=()=>fire(button,'pointerup',{pointerId:1});
+  down();
+  fire(button,'pointerup',{pointerId:2});
+  assert.deepEqual(log,['start']);
+  up();up();
+  fire(button,'lostpointercapture',{pointerId:1});
+  assert.deepEqual(log.splice(0),['start','send']);
+  for(const cancel of [
+    ()=>fire(button,'pointercancel',{pointerId:1}),
+    ()=>fire(button,'lostpointercapture',{pointerId:1}),
+    ()=>fire(win,'blur'),
+    ()=>{doc.hidden=true;fire(doc,'visibilitychange');doc.hidden=false}
+  ]){
+    down();cancel();up();
+    assert.deepEqual(log.splice(0),['start','cancel']);
+  }
+  fire(button,'keydown',{key:' '});
+  fire(button,'keydown',{key:' ',repeat:true});
+  fire(win,'keyup',{key:' '});
+  controller.abort();
+  down();up();
+  assert.deepEqual(log,['start','send']);
+});
+
+test('all eleven partners use manual end-of-turn for both realtime models',()=>{
   assert.equal(people.length,11);
   assert.equal(new Set(people.map(p=>p.id)).size,11);
   assert.equal(new Set(people.slice(0,9).map(p=>p.voice)).size,9);
@@ -56,8 +89,8 @@ test('eleven partners with nine expressions per person and a learner-paced VAD',
     assert.equal(s.model,'gpt-realtime-2.1-mini');
     assert.equal(s.audio.output.voice,p.voice);
     assert.equal(s.audio.output.speed,p.speed);
-    assert.equal(s.audio.input.turn_detection.eagerness,'low');
-    assert.equal(s.audio.input.turn_detection.interrupt_response,true);
+    assert.equal(s.audio.input.turn_detection,null);
+    assert.equal(sessionFor(p,{model:'gpt-realtime-2.1'}).audio.input.turn_detection,null);
     assert.ok(s.instructions.includes(p.profile));
     assert.match(s.instructions,/Questions are optional/);
     assert.match(s.instructions,/Never recite your profile/);

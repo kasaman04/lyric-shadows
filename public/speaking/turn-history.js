@@ -137,7 +137,6 @@ export class TurnHistory {
     if(!this.busy)return;
     this.busy=false;
     if(this.call.closed)return;
-    this.call.stream?.getAudioTracks().forEach(t=>t.enabled=this.call.mic);
     if(resume)this.call.listen();
   }
   async back(){
@@ -157,8 +156,6 @@ export class TurnHistory {
     const turn=this.turns.at(-1-this.offset);
     this.select(turn);
     this.busy=true;
-    // Prevent loudspeaker playback from becoming a new user turn.
-    c.stream?.getAudioTracks().forEach(t=>t.enabled=false);
     const n=this.sequence;
     const message=this.offset===0?'直前の発言を再生中':(this.offset+1)+'つ前の発言を再生中';
     c.state(message,'talk',true);

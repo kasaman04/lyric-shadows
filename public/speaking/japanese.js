@@ -73,46 +73,6 @@ export function captureJapanese(source,ctx,signal,processing){
   return {clip,finish};
 }
 
-// The reading is local practice. No recorder, transcription or network stream
-// is attached to this clone. A manual finish also works without Web Audio.
-export function watchReading(source,ctx,signal,onStart,onFinish){
-  if(!ctx||signal.aborted)return;
-  let track,input,timer;
-  function stop(){
-    clearInterval(timer);
-    input?.disconnect();
-    track?.stop();
-    signal.removeEventListener('abort',stop);
-  }
-  try{
-    track=source.clone();
-    track.enabled=true;
-    signal.addEventListener('abort',stop,{once:true});
-    ctx.resume().catch(()=>{});
-    const analyser=ctx.createAnalyser();
-    input=ctx.createMediaStreamSource(new MediaStream([track]));
-    input.connect(analyser);
-    const samples=new Float32Array(analyser.fftSize);
-    const ready=performance.now()+240;
-    let last=0,voiced=0,started=false,noise=0;
-    timer=setInterval(()=>{
-      if(ctx.state!=='running'||signal.aborted)return;
-      analyser.getFloatTimeDomainData(samples);
-      const rms=Math.sqrt(samples.reduce((v,x)=>v+x*x,0)/samples.length);
-      const now=performance.now();
-      if(now<ready){noise=Math.min(.03,noise*.6+rms*.4);return}
-      if(rms>Math.max(started ? .009 : .014,noise*1.8)){
-        if(now-last>300)voiced=0;
-        last=now;
-        if(++voiced>=4&&!started){started=true;onStart()}
-      }else if(started&&now-last>1800){
-        stop();
-        onFinish();
-      }else if(!started)noise*=.98;
-    },50);
-  }catch{stop()}
-}
-
 export async function translateJapanese(blob,person,history,signal){
   const lines=history.filter(l=>l.who!=='help').slice(-6)
     .map(({who,text})=>({who,text:text.slice(-500)}));
