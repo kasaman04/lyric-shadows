@@ -443,6 +443,7 @@ test('bilingual captions translate only the selected partner utterance',async t=
   assert.deepEqual(await result.json(),{japanese:'今日はどうだった？'});
   assert.equal(sent.length,1);
   assert.equal(sent[0].store,false);
+  assert.equal(sent[0].model,'gpt-6-luna');
   assert.deepEqual(JSON.parse(sent[0].input),{speaker:'Bella',utterance:body.text});
 });
 test('full review preserves the original, checks every learner turn and rejects missing results',async t=>{

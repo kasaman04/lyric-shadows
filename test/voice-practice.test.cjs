@@ -127,6 +127,7 @@ test('spoken scenario uses private Japanese transcription then editable settings
   assert.deepEqual((await (await s.call('/sessions/' + second.id)).json()).turns, []);
   await s.call('/sessions/' + first.id + '/hints', { turns: [{ id: 'a', role: 'assistant', text: 'How did you two meet?' }], partial: '' });
   const hint = mock.calls.filter(c => c.url.endsWith('/responses')).at(-1), prompt = JSON.parse(hint.request.body);
+  assert.equal(prompt.model, 'gpt-6-luna');
   assert.match(prompt.instructions, /do NOT begin with I or You/); assert.match(prompt.instructions, /never discard or rewrite their unfinished words/);
   assert.match(JSON.parse(prompt.input).scene, /友人の家/);
 });
