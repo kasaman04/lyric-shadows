@@ -223,6 +223,25 @@ test('monologues stop at a late break or a hard ceiling and the next reply start
   assert.equal(excerpt(prefix+' '+long,12000),prefix);
 });
 
+test('each partner gets only their own quick, everyday and developed examples on both models',()=>{
+  const {lives}=require('../lib/speaking-life');
+  for(const p of people){
+    const examples=lives[p.id].rhythm;
+    assert.equal(examples.length,3,p.id);
+    const [quick,chat,detail]=examples.map(([,answer])=>answer.trim().split(/\s+/).length);
+    assert.ok(quick<=5 && quick<chat && chat<=15 && detail>15,p.id);
+    for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
+      const {instructions}=sessionFor(p,{model,memory:'We discussed a trip last time.'});
+      assert.match(instructions,/first natural handoff.*last few replies ran long/);
+      assert.match(instructions,/5–15 words, a guide only/);
+      assert.match(instructions,/short follow-up can invite a fuller answer/);
+      assert.match(instructions,/Never treat these as memories or scripts/);
+      const pairs=instructions.split('\n').filter(line=>line.startsWith('Learner: '));
+      assert.deepEqual(pairs,examples.map(([q,a])=>'Learner: '+q+' → You: '+a));
+    }
+  }
+});
+
 test('both call models leave pacing to the conversation for every partner',()=>{
   for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
     const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.'});
