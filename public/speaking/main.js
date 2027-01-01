@@ -1,5 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call,demoScenes } from './call.js';
+import { nextCall } from './continuity.mjs';
 import { goal,plays,done,progress,archived } from './progress.js';
 import { refreshConversation,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
@@ -128,13 +129,13 @@ function prepare(){
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
     <p>「日本語」を押すと相手への送話が止まり、日本語の音声と直前の会話をOpenAIに送って英訳します（API料金あり）。英訳が出たら自分の声で話してください。</p>
     <p>「戻る」で聞き直せるよう、相手の音声は通話中だけ端末で保持します。「英＆日 字幕」をオンにすると翻訳にもAPI料金がかかります。</p>
-    <p>赤い「終了」を押したときだけ、文字起こしをこのブラウザに保存します。OpenAIで発言の添削・和訳と次回用の要約を作成し、長い会話は複数回に分けて処理します。左上の矢印や通信切断では保存しません。</p></div>
+    <p>赤い「終了」を押した通話だけ、このブラウザに保存します。OpenAIで添削・和訳し、次回に向けて話題や約束、相手の近況・気持ち・関係の変化をまとめます。記憶は相手ごとに分かれ、通話を削除するとその記録も消えます。長い会話は複数回に分けて処理します。</p></div>
     <button class="primary" data-do="start">${icon('phone')} 通話を開始</button>`:`<p class="warn">${esc(error||'サーバーに OPENAI_API_KEY が設定されていません。')}</p>`}
     <button class="link" data-do="demo">画面デモを試す（無音・無料）</button>`);
 }
 function start(demo){
-  const memory=historyList.filter(r=>r.person===p.id && r.memory).slice(0,3).reverse().map(r=>date(r.at)+' '+r.memory).join('\n');
-  const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,hint:prefs.hint,memory};
+  const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,hint:prefs.hint,
+    ...nextCall(p.id,demo?[]:historyList)};
   call=new Call(p,opts,demo,(r,reason)=>{
     call=null;
     if(!r){
@@ -169,10 +170,15 @@ function start(demo){
 }
 async function remember(r){
   try{
-    const lines=r.lines.filter(l=>l.who==='partner'||l.who==='me');
-    const data=await api('review',{person:r.person,lines,memoryOnly:true});
+    const lines=r.lines.filter(l=>(l.who==='partner'||l.who==='me')&&l.kind!=='replay');
+    if(!lines.some(l=>l.who==='me'))return;
+    const data=await api('review',{person:r.person,lines,memoryOnly:true,continuity:true});
     if(r.deleted)return;
     r.memory=data.memory;
+    r.story=data.story;
+    r.milestone=data.milestone;
+    r.mood=data.mood;
+    r.bond=data.bond;
     await save(r);
   }catch{
     if(current===r&&!r.deleted)toast('次の通話用の要約を保存できませんでした。');
@@ -234,7 +240,7 @@ document.addEventListener('click',async e=>{
     case 'open':summary(historyList.find(r=>r.id===id));break;
     case 'correct':correct(current,save,refreshCorrections);break;
     case 'editGenerate':voiceCorrections(current,save,config.eleven);break;
-    case 'delete':modal('この通話を削除しますか？','<p>文字起こし、要約、添削、作成した音声をこのブラウザから削除します。</p><button class="primary danger" data-do="remove">削除する</button>');break;
+    case 'delete':modal('この通話を削除しますか？','<p>文字起こし、添削、作成した音声と、この通話から作った相手の記憶を削除します。</p><button class="primary danger" data-do="remove">削除する</button>');break;
     case 'remove':{
       const r=current;
       r.deleted=true;

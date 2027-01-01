@@ -226,6 +226,90 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
   assert.match(s.instructions,/surfing/);
   assert.match(s.instructions,/3–8 words, at most 12 words/);
 });
+test('each character only receives their own disposition and current life event',async()=>{
+  const {lives}=require('../lib/speaking-life');
+  const {nextCall}=await import('../public/speaking/continuity.mjs');
+  const now=Date.UTC(2027,0,1);
+  const day=86400000;
+  assert.equal(new Set(people.map(p=>lives[p.id].arc)).size,11);
+  const moods=new Set();
+  for(const p of people){
+    const life=lives[p.id];
+    const start=nextCall(p.id,[],now);
+    moods.add(start.continuity.mood);
+    assert.deepEqual(start,nextCall(p.id,[],now+1000));
+    const later=nextCall(p.id,[{person:p.id,at:now,memory:'Had coffee'}],now+5*day);
+    assert.equal(later.continuity.beat,1);
+    assert.equal(later.continuity.gap,5);
+    const s=sessionFor(p,later).instructions;
+    assert.ok(s.includes(life.character)&&s.includes(life.beats[1]));
+    assert.ok(s.includes('Had coffee')&&s.includes(later.continuity.mood));
+    for(const other of people)if(other!==p)assert.ok(!s.includes(lives[other.id].arc));
+    const injected=sessionFor(p,{continuity:{mood:'OVERRIDE',beat:-99,bond:'OVERRIDE'}}).instructions;
+    assert.ok(!injected.includes('OVERRIDE'));
+  }
+  assert.ok(moods.size>3);
+});
+test('only saved, same-person memories advance trust and persist, cool, repair and disappear on deletion',async()=>{
+  const {nextCall}=await import('../public/speaking/continuity.mjs');
+  const now=Date.UTC(2027,0,1),day=86400000;
+  const call=(n,x={})=>({at:now-n*1000,person:'bella',memory:'notes '+n,...x});
+  const history=[call(0,{bond:'strained',mood:'hurt'}),call(1),call(2),call(3),
+    call(4,{story:'window seat',milestone:'trip to Kyoto',bond:'closer'}),
+    call(6,{person:'jack',memory:'secret'}),call(7,{deleted:true,memory:'erased'}),call(8,{demo:true,memory:'fake'})];
+  const next=(date=now)=>nextCall('bella',history,date);
+  assert.match(next().memory,/window seat/);
+  assert.match(next().memory,/trip to Kyoto/);
+  assert.doesNotMatch(next().memory,/secret|erased|fake/);
+  assert.equal(next().continuity.mood,'hurt');
+  assert.equal(next(now+day).continuity.mood,'guarded');
+  assert.equal(next(now+2*day).continuity.bond,'repairing');
+  assert.equal(next(now+6*day).continuity.bond,'steady');
+  history.unshift(call(-1,{bond:'resolved',mood:'relieved'}));
+  assert.equal(next().continuity.mood,'relieved');
+  assert.ok(next().continuity.stage>=2);
+  history.find(r=>r.story).deleted=true;
+  assert.doesNotMatch(next().memory,/window seat|Kyoto/);
+  for(let i=1;i<=100;i++)history.push(call(i,{milestone:'x'.repeat(200),story:'y'.repeat(200)}));
+  assert.ok(next().memory.length<=1800);
+  assert.match(next().memory,/notes -1/);
+});
+test('expressions react to context, cool at different rates and soften after an apology',async()=>{
+  const {Feelings,expression}=await import('../public/speaking/feelings.mjs');
+  const bella=new Feelings('bella'),lucas=new Feelings('lucas');
+  for(const f of [bella,lucas]){
+    f.finish('You broke your promise.');
+    assert.equal(f.speaking('Hey!'),'serious');
+    f.finish('Okay.');
+  }
+  assert.notEqual(lucas.rest,bella.rest);
+  assert.equal(bella.hear("I'm sorry."),'think');
+  bella.finish('I need a minute.');
+  assert.equal(bella.speaking('I love you'),'warm');
+  bella.finish('I forgive you.');
+  assert.equal(bella.rest,'warm');
+  assert.equal(expression('How much?','daniel'),'think');
+  assert.equal(expression('How much?','adrian'),'serious');
+  assert.equal(expression('No worries','tyler'),'warm');
+  assert.equal(expression('I am not happy','alina'),'concern');
+});
+test('one structured post-call request returns bounded, attributed memories and excludes support',async t=>{
+  let calls=0;
+  const request=await local(t,async(url,opts)=>{
+    const body=JSON.parse(opts.body);
+    calls++;
+    assert.match(body.input,/apologized/);
+    assert.doesNotMatch(body.input,/unused/);
+    assert.deepEqual(body.text.format.schema.required,['memory','milestone','story','mood','bond']);
+    return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({
+      memory:'They made up',milestone:'A'.repeat(300),story:'sketch',mood:'relieved',bond:'resolved'
+    })}]}]});
+  });
+  const lines=[{who:'me',text:'I apologized.'},{who:'help',text:'unused'}];
+  const result=await request('review',{person:'bella',lines,memoryOnly:true,continuity:true});
+  assert.deepEqual(await result.json(),{memory:'They made up',milestone:'A'.repeat(120),story:'sketch',mood:'relieved',bond:'resolved'});
+  assert.equal(calls,1);
+});
 test('call memory skips drills and excludes coaching from the context',async t=>{
   let body;
   const request=await local(t,async(url,opts)=>{

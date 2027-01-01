@@ -58,8 +58,13 @@ export const openings = {
   ]
 };
 
-export function nextOpening(id, storage){
-  const lines=openings[id];
+export function nextOpening(id, storage, context={}){
+  let lines=openings[id];
+  if(id==='alina'&&context.returning)lines=["Hey, you're back!", "Good to see you again!",...lines.slice(1,5)];
+  if(['strained','repairing'].includes(context.bond)){
+    lines=id==='bella'?["Hey, I'm here.", "Hey, can we talk?", "Hi, I'm listening."]:
+      ["Hey, how are you?", "Hi, good to hear from you.", "Hey, how's it going?"];
+  }
   const key='speaking-opening:'+id;
   let last=-1;
   try{
