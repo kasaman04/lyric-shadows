@@ -176,44 +176,54 @@ aside .row:last-child button{color:var(--accent);font-size:14px;padding:14px 0 0
 .hero h1{font-size:30px;margin:5px 0}
 details{padding:12px 0}
 summary{cursor:pointer}
-article strong,.line strong{color:white;font-size:20px;line-height:1.4}
-.note{padding-top:12px;border-top:1px solid var(--line);line-height:1.7;font-size:14px}
-.line{align-items:flex-start;color:var(--muted);font-size:14px}
-.line strong{font-size:18px;margin:4px 0}
-.line .avatar,.line b{width:40px;height:40px}
-.line b{border-radius:50%;display:grid;place-items:center;background:#24534f;color:var(--accent);font-size:12px;flex-shrink:0}
-.line.active{box-shadow:inset 0 0 0 2px var(--accent);background:#193e44}
-.player{position:sticky;bottom:10px;background:#253851;box-shadow:0 4px 20px #08122599;border-radius:20px;padding:16px}
-.player input{width:100%;accent-color:var(--accent)}
 .play-count{text-align:center;color:var(--accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:5px}
 .completed{margin:20px 0}
 .completed summary{cursor:pointer;padding:10px 0;color:var(--muted)}
-.player .row{margin-top:8px}
-.player [data-do=play]{background:var(--accent);color:var(--bg);width:52px;height:52px}
-.grade-card,.voice-order{width:100%;display:block;text-align:left;padding:16px;background:linear-gradient(130deg,#1b3744,#1b2c44);border:1px solid #427069;border-radius:18px;margin-top:16px}
-.grade-card:hover{border-color:var(--accent)}
-.grade-card strong{font-size:17px}
-.grades{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.grade{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;line-height:1.35;background:#ffffff0b;padding:6px 9px;border-radius:30px}
-.grade:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.grade.grammar{color:#ff999e}
-.grade.polish{color:#ffdb87}
-.grade.good,.grade-link{color:var(--accent)}
-.grade.unclear{color:#c5cef6}
-.grade-link{display:flex;align-items:center;gap:8px;font-size:14px}
-.voice-order .pill,#voiceOrder .pill{color:#0d2530;background:var(--accent);font-weight:700;padding:12px 18px;border-radius:24px}
-.partner-turn{margin:22px 0;display:flex;gap:12px;font-size:17px;line-height:1.4;overflow-wrap:anywhere;padding:8px}
-.partner-turn .avatar{width:39px;height:39px}
-.partner-turn p,.learner-turn p{margin:5px 0 10px;line-height:1.55}
-.partner-turn small,.learner-turn .row small{color:var(--muted);display:block;font-size:13px;margin-bottom:5px}
-.learner-turn strong{display:block;margin-top:5px;font-size:19px}
-.learner-turn .source{color:#d1d9e7;padding:5px 0;font-size:16px}
-.learner-turn .note{color:#d4e1ec}
-.edited-talk [role=button]{cursor:pointer;scroll-margin-bottom:100px}
+/* One transcript, with its audio controls anchored above the phone's safe area. */
+.history-row{position:relative}
+.history-row .entry{padding-right:55px}
+.history-row .ib{position:absolute;right:7px;top:50%;translate:0 -50%;color:var(--muted)}
+.history-row .ib[aria-pressed=true] svg{color:var(--accent);fill:currentColor}
+#app.review{display:flex;flex-direction:column;padding-bottom:0;background:linear-gradient(160deg,#0d1c33,#09152a 65%)}
+.review header>.ib{background:#2a3b54;margin-left:3px;width:38px;height:38px}
+.review .hero{margin:10px 0 0;border-radius:18px}
+.review .hero>div{padding:clamp(12px,2.9dvh,26px) 16px;font-size:15px}
+.review .hero h1{font-size:clamp(27px,8vw,34px);margin:5px 0 8px}
+.review .hero img{object-position:center 37%}
+.review h2{margin:clamp(16px,2.8dvh,27px) 0 5px;font-size:clamp(21px,6vw,25px)}
+.edited-talk{padding-bottom:16px}
+.edited-talk section{display:flex;align-items:flex-start;gap:11px;font-size:clamp(17px,4.9vw,20px);line-height:1.36;overflow-wrap:anywhere;padding:clamp(11px,1.95dvh,18px) 0}
+.edited-talk .avatar,.learner-turn>svg{width:34px;height:34px;flex:none}
+.edited-talk .avatar{object-position:center 35%}
+.edited-talk section>div{min-width:0;flex:1}
+.edited-talk .speaker{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:17px;font-weight:700;margin-bottom:6px}
+.edited-talk time{font-weight:400;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.edited-talk .learner-turn{background:#1b2d44;border-radius:17px;margin:5px -9px;padding-inline:9px}
+.edited-talk .learner-turn .speaker,.learner-turn>svg{color:#83dcf8}
+.edited-talk .source{color:#a4b2c7;margin-bottom:3px;font-weight:600}
+.edited-talk .revised{display:block;color:var(--accent)}
+.edited-talk .spoken{font-weight:650}
+.edited-talk .unclear{display:block;font-size:13px;color:#ffda99;margin:5px 0}
+.edited-talk p{color:#c4cede;font-size:clamp(15px,4.3vw,17px);margin:4px 0 0;line-height:1.45}
+.partner-turn+.partner-turn{border-top:1px solid var(--line)}
+.edited-talk [role=button]{cursor:pointer;scroll-margin-bottom:125px}
 .edited-talk .active{outline:2px solid var(--accent);border-radius:16px;background:#1b3b43}
+.review-audio{position:sticky;bottom:0;margin:auto -10px 0;text-align:center;background:linear-gradient(transparent,#09152a 15px);padding:18px 10px max(12px,env(safe-area-inset-bottom))}
+#voiceOrder p{margin:0 0 9px;line-height:1.4}
+#voiceOrder .primary{margin:0;border-radius:16px;min-height:55px;font-size:19px}
+#voiceOrder .primary svg{width:28px;height:28px;stroke-width:2.5;fill:none}
+#voiceOrder small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+#voiceOrder .primary:disabled{cursor:default}
+#editPlayer.player{background:#253851;box-shadow:0 4px 20px #08122599;border-radius:20px;padding:10px 14px}
 #editPlayer [data-do=editPlay]{background:var(--accent);color:var(--bg);width:52px;height:52px}
-#editPlayer .row{margin-top:0}
-#editPlayer{bottom:max(10px,env(safe-area-inset-bottom))}
+#editPlayer .row{gap:2px}
+@media(max-height:660px){
+  .review .hero>div{padding-block:9px}
+  .review .hero h1{font-size:24px;margin:2px 0}
+  .edited-talk section{font-size:17px;padding-block:10px}
+  .edited-talk .speaker{margin-bottom:2px;font-size:15px}
+  #voiceOrder .primary{min-height:46px;font-size:17px}
+}
 @media(max-height:740px){
   header{height:44px}nav button{height:38px}h1{margin:12px 0}.card>span{padding:5px 0 7px;font-size:16px}.card small{font-size:11px}.grid{row-gap:9px}.launch .primary{min-height:46px;margin-top:14px}.launch .link{margin:0}
 }

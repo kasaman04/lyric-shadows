@@ -183,6 +183,19 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
   assert.match(s.instructions,/surfing/);
   assert.match(s.instructions,/3–8 words, at most 12 words/);
 });
+test('call memory skips drills and excludes coaching from the context',async t=>{
+  let body;
+  const request=await local(t,async(url,opts)=>{
+    body=JSON.parse(opts.body);
+    return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({memory:'work'})}]}]});
+  });
+  const lines=[{who:'me',text:'I worked.'},{who:'help',text:'unused hint'}];
+  const result=await request('review',{person:'bella',lines,memoryOnly:true});
+  assert.deepEqual(await result.json(),{memory:'work'});
+  assert.deepEqual(body.text.format.schema.required,['memory']);
+  assert.match(body.input,/I worked/);
+  assert.doesNotMatch(body.input,/unused hint/);
+});
 test('help is contextual, reviews retain valid source positions only, providers never return credentials',async t=>{
   const bodies=[];
   const request=await local(t,async(url,opts)=>{

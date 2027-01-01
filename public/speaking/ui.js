@@ -1,4 +1,6 @@
 const paths={
+  learner:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 8 0 0 1 16 0Z',
+  waveform:'M2 11v2M6 6v12M10 2v20M14 8v8M18 5v14M22 11v2',
   rewind:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
   captions:'M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 9a2.6 2.6 0 1 0 0 3.5M17 9a2.6 2.6 0 1 0 0 3.5',
   back:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', close:'M6 6l12 12M6 18L18 6',

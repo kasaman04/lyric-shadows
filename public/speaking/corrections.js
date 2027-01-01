@@ -1,4 +1,4 @@
-import { $,api,esc,icon,ib,header,clock,toast,avatar } from './ui.js';
+import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
 import { progress,listenPass } from './progress.js';
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
@@ -14,27 +14,11 @@ export function closeCorrections(){
   active=null;
   finish=null;
 }
-function counts(r){
-  return Object.entries(labels).map(([key,label])=>{
-    const n=r.edits.filter(l=>l.status===key).length;
-    return n?`<span class="grade ${key}">${label} ${n}</span>`:'';
-  }).join('');
-}
-export function correctionCard(r){
-  const total=r.lines.filter(l=>l.who==='me').length;
-  if(!total)return '';
-  if(complete(r))return `<button class="grade-card" data-do="corrections">
-    <span class="row"><strong>あなたの全発言を添削　${total}件</strong>${icon('right')}</span>
-    <span class="grades">${counts(r)}</span>
-    <span class="grade-link">${icon('book')} 添削と会話の復習を見る${r.editClips?.length?' ・ '+progress(r):''}</span></button>`;
-  if(jobs.has(r))return `<p class="working">全発言を添削中…　${r.edits?.length||0} / ${spoken(r).length} 行</p>`;
-  return `<section class="notice"><strong>あなたの全発言を添削　${total}件</strong>${r.editError?`<p class="warn">${esc(r.editError)}</p>`:''}<p>この通話の文字起こしをOpenAIに送り、言い方と理由を確認できます。</p><button data-do="correct" class="pill">${r.edits?.length?'添削を再開':'全発言を添削'}（API利用）</button></section>`;
-}
 export function cancelCorrections(r){
   jobs.get(r)?.abort();
 }
 export async function correct(r,save,refresh){
-  if(r.demo||r.deleted||jobs.has(r)||complete(r)||!r.lines.some(l=>l.who==='me'))return;
+  if(r.demo||r.deleted||jobs.has(r)||complete(r)||!spoken(r).length)return;
   const abort=new AbortController();
   jobs.set(r,abort);
   r.edits??=[];
@@ -57,24 +41,32 @@ export async function correct(r,save,refresh){
       });
       r.edits.push(...batch);
       await save(r);
-      refresh(r);
+      if(end<all.length)refresh(r);
     }
   }catch(e){
     if(!r.deleted){r.editError=e.message;await save(r)}
   }finally{jobs.delete(r);refresh(r)}
 }
 
-function row(r,t,p,i){
-  const line=r.lines[t.index];
-  const time=`<time>${clock(line.at)}</time>`;
-  if(t.who==='partner')return `<section class="partner-turn" data-turn="${i}">
-    ${avatar(p)}<div><small>${p.name}　${time}</small><div lang="en">${esc(line.text)}</div><p>${esc(t.ja)}</p></div></section>`;
-  const good=t.status==='good';
-  return `<article class="learner-turn" data-turn="${i}">
-    <div class="row"><small>あなた　${time}</small><span class="grade ${t.status}">${labels[t.status]}</span></div>
-    ${good?'':`<p class="source">${esc(line.text)}</p>`}
-    ${t.en?`${good?'':`<small class="accent">${t.status==='unclear'?'文脈からの推測':'言い換え例'}</small>`}<strong lang="en">${esc(t.en)}</strong><p>${esc(t.ja)}</p>`:''}
-    <div class="note">${icon('hint')} ${esc(t.reason)}</div></article>`;
+// Mark just the changed span. Escape transcript text before adding markup.
+function original(text,corrected){
+  const words=text.split(/\s+/),target=corrected.split(/\s+/);
+  let begin=0,end=words.length,last=target.length;
+  while(begin<end && words[begin]===target[begin])begin++;
+  while(end>begin && last>begin && words[end-1]===target[last-1]){end--;last--}
+  return words.map((word,i)=>i>=begin&&i<end?`<s>${esc(word)}</s>`:esc(word)).join(' ');
+}
+function row(line,t,p,i){
+  const me=line.who==='me',unclear=t?.status==='unclear';
+  const changed=me&&t?.en&&t.en!==line.text;
+  const source=changed&&t.status==='grammar'?original(line.text,t.en):esc(line.text);
+  return `<section class="${me?'learner-turn':'partner-turn'}" data-turn="${i}">
+    ${me?icon('learner'):avatar(p)}
+    <div><div class="speaker">${me?'あなた':esc(p.name)} <time>${clock(line.at)}</time></div>
+    <div lang="en" class="${changed?'source':'spoken'}">${source}</div>
+    ${unclear?`<small class="unclear">${t.en?'聞き取りが不確かなため推測':'聞き取り要確認'}</small>`:''}
+    ${changed?`<strong lang="en" class="revised"><span aria-hidden="true">→</span> ${esc(t.en)}</strong>`:''}
+    ${t?.ja?`<p>${esc(t.ja)}</p>`:''}</div></section>`;
 }
 
 // Split only the audio request. Keep one card per source utterance in the UI.
@@ -99,44 +91,61 @@ export function groupsFor(edits){
   return groups;
 }
 
-export function showCorrections(r,p,screen,eleven,finishPlay){
-  screen(header('全発言の添削','summary')+`
-    <div class="row"><h1>${p.name}との会話</h1><small>${clock(r.duration)}</small></div>
-    <div class="grades">${counts(r)}</div>
-    <p>「要確認」は、聞き取り違いや言いかけの可能性がある発言です。文法ミスには数えません。</p>
-    <div id="voiceOrder"></div>
-    <div class="edited-talk">${r.edits.map((t,i)=>row(r,t,p,i)).join('')}</div>
-    <button data-do="summary" class="link">振り返りへ戻る</button>
-    <div id="editPlayer"></div>`);
+export function showCorrections(r,p,config,finishPlay){
   active=r;
-  finish=()=>finishPlay(r,r);
-  renderAudio(r,eleven);
+  finish=()=>finishPlay(r);
+  refreshConversation(r,p,config);
+}
+export function refreshConversation(r,p,config){
+  if(active!==r)return;
+  const lines=spoken(r);
+  const talk=$('.edited-talk');
+  const area=$('#voiceOrder');
+  if(!talk.childElementCount){
+    talk.innerHTML=lines.map((line,i)=>row(line,r.edits?.[i],p,i)).join('');
+  }else{
+    for(let i=Number(talk.dataset.edited);i<(r.edits?.length||0);i++){
+      talk.children[i].outerHTML=row(lines[i],r.edits[i],p,i);
+    }
+  }
+  talk.dataset.edited=r.edits?.length||0;
+  if(!lines.length){area.textContent='この通話には発言がありません。';return}
+  if(jobs.has(r)){
+    area.innerHTML=`<p class="working">添削・和訳中…　${r.edits.length} / ${lines.length} 行</p>`;
+    return;
+  }
+  if(!complete(r)){
+    area.innerHTML=`${r.editError?`<p class="warn">${esc(r.editError)}</p>`:''}
+      <button class="primary" data-do="correct">${r.edits?.length?'添削・和訳を再開':'添削・和訳を作成'}（API利用）</button>`;
+    return;
+  }
+  renderAudio(r,config.eleven);
 }
 function renderAudio(r,eleven){
   if(active!==r)return;
   const area=$('#voiceOrder');
   const groups=groupsFor(r.edits);
   const done=r.editClips?.length||0;
-  if(r.demo){area.innerHTML='<p class="demo">無音デモ ・ 添削の例です</p>';return}
   if(!groups.length){area.textContent='再生できる英文がありません。';return}
+  if(voicing.has(r)){area.innerHTML=`<p class="working">音声を作成中…　${done} / ${groups.length}</p>`;return}
   if(done===groups.length){
-    area.innerHTML='<button class="pill" data-do="editPlay">'+icon('play')+' 添削後の会話を再生</button>';
+    area.innerHTML='';
     dispose=bindPlayer(r.editClips,groups,progress(r),finish);
     return;
   }
-  if(voicing.has(r)){area.innerHTML=`<p class="working">復習音声を作成中…　${done} / ${groups.length}</p>`;return}
-  if(!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}
+  if(!r.demo&&!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}
   const remaining=groups.slice(done).flat().reduce((n,t)=>n+t.en.length,0);
-  area.innerHTML=`<div class="voice-order">
-    <strong>添削後の会話を音声で復習</strong>
-    <p>相手の発言とあなたの添削後の英文を、元の順番で読み上げます。推測例も含み、英文がない箇所は飛ばします。</p>
-    <p>残り${remaining.toLocaleString('ja-JP')}文字をElevenLabsに送り、クレジットを使用します。作った音声はこのブラウザに保存します。</p>
-    <button class="pill" data-do="editGenerate">${icon('sound')} ${done?'音声作成を再開':'会話の音声を作成'}</button></div>`;
+  const both=new Set(groups.flat().map(t=>t.who)).size===2;
+  const note=r.edits.some(t=>t.status==='unclear'&&t.en)?'（推測を含みます）':'';
+  area.innerHTML=`<p>${both?'添削後の会話を2人の声で読み上げます':'会話の英文を読み上げます'}${note}</p>
+    <button class="primary" data-do="editGenerate" ${r.demo?'disabled':''}>${icon('waveform')} ${done?'音声作成を再開':'会話の音声を作成'}</button>
+    <small>${r.demo?'画面デモでは音声を作成しません':`ElevenLabsのクレジットを使用（${remaining.toLocaleString('ja-JP')}文字）`}</small>`;
 }
 
 export async function voiceCorrections(r,save,eleven){
-  if(r.demo||r.deleted||r!==active||!eleven||voicing.has(r))return;
+  if(r.demo||r.deleted||!complete(r)||r!==active||!eleven||voicing.has(r))return;
   const groups=groupsFor(r.edits);
+  if((r.editClips?.length||0)>=groups.length)return;
   r.editClips??=[];
   voicing.add(r);
   renderAudio(r,eleven);
@@ -216,7 +225,7 @@ function bindPlayer(clips,groups,label,finish){
     el.onclick=()=>jump(i);
     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(i)}};
   });
-  document.querySelectorAll('[data-do=editPlay]').forEach(b=>b.onclick=toggle);
+  playButton.onclick=toggle;
   $('[data-do=editNext]').onclick=()=>play(targets.find(t=>t.row>selected) || targets[0]);
   $('[data-do=editPrev]').onclick=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
   $('[data-do=editRate]').onclick=e=>{
