@@ -1,7 +1,7 @@
 import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
 import { captureJapanese,translateJapanese } from './japanese.js';
 import { bindHold } from './hold.mjs';
-import { ReplyLimit,excerpt,contextDecision } from './reply-limit.mjs';
+import { ReplyLimit,excerpt,isLongReply } from './reply-limit.mjs';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -117,7 +117,7 @@ export class Call {
       dc.onclose=()=>this.end('通話が終了しました。');
       const offer=await pc.createOffer();
       await pc.setLocalDescription(offer);
-      const {sdp}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts,contextualReplies:true},this.abort.signal);
+      const {sdp}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
       if(!this.closed)await pc.setRemoteDescription({type:'answer',sdp});
     }catch(e){
       this.end(e.name==='NotAllowedError'?'通話にはマイクの許可が必要です。':e.name==='NotFoundError'?'マイクが見つかりません。':e.message);
@@ -193,7 +193,7 @@ export class Call {
     if(!this.demo&&!reading){
       this.send({type:'input_audio_buffer.clear'});
       if(this.playing){
-        this.stopPartner(false);
+        this.stopPartner();
       }
       this.ctx?.resume().catch(()=>{});
       this.stream.getAudioTracks()[0].enabled=true;
@@ -262,7 +262,7 @@ export class Call {
     if(text?.trim())this.lines.push({who,text:text.trim(),kind,at});
   }
   send(event){if(this.dc?.readyState==='open')this.dc.send(JSON.stringify(event))}
-  stopPartner(limited){
+  stopPartner(elapsed=0){
     this.limit.reset();
     this.interrupted=this.responseId;
     this.audio.muted=true;
@@ -270,41 +270,23 @@ export class Call {
     this.send({type:'output_audio_buffer.clear'});
     this.waiting=false;
     this.playing=false;
-    if(limited){
-      // Buffered transcript events may already include unplayed sentences.
-      const short=excerpt(this.partial,this.detail);
+    if(elapsed){
+      const short=excerpt(this.partial,elapsed,this.opts.speed||this.p.speed);
       if(this.partnerLine)this.partnerLine.text=short;
       else if(short)this.log('partner',short,'',this.spokenAt);
       this.history.clip(this.responseId,short);
       this.listen();
     }else this.history.finish(this.responseId,true);
   }
-  get detail(){return this.replyMode==='context'}
   askPartner(){
-    this.replyMode='conversation';
     this.send({type:'response.create'});
-  }
-  continueReply(purpose){
-    // One continuation only. Keep the session's character, memory and voice.
-    this.replyMode=purpose?'context':'brief';
-    this.waiting=true;
-    this.state(this.p.name+'が考え中…','think');
-    this.send({type:'response.create',response:{tool_choice:'none'}});
-    if(this.jaJob?.sent)return; // The translation has its own timeout.
-    this.replyTimeout=setTimeout(()=>{
-      if(this.closed)return;
-      this.waiting=false;
-      this.listen();
-      toast('返事を確認できませんでした。');
-    },35000);
   }
   reply(instructions){
     if(this.waiting || this.userSpeaking || this.closed)return;
     this.waiting=true;
     this.clear({keepHint:true});
     this.state(this.p.name+'が考え中…','think');
-    this.replyMode='fixed';
-    this.send({type:'response.create',response:{instructions,tool_choice:'none',...(this.replayPending?{max_output_tokens:512}:{})}});
+    this.send({type:'response.create',response:{instructions,tool_choice:'none'}});
   }
   preview(){
     if(this.hint)this.clear();
@@ -363,7 +345,7 @@ export class Call {
         const repeated=this.replayId!=null&&this.replayId===e.response_id;
         // A long, already-generated transcript may still be cut during playback.
         // Translate only the final caption in that case.
-        this.history.words(e.response_id,this.partial,repeated||excerpt(this.partial,this.detail)===this.partial.trim());
+        this.history.words(e.response_id,this.partial,repeated||!isLongReply(this.partial));
         this.log('partner',e.transcript,repeated?'replay':'',this.spokenAt);
         if(e.transcript?.trim())this.partnerLine=this.lines.at(-1);
         if(!repeated&&!this.userSpeaking){
@@ -375,7 +357,7 @@ export class Call {
       case 'output_audio_buffer.started':
         if(this.playing)break;
         this.audio.muted=!this.sound;
-        if(!this.replayId)this.limit.start(this.detail,()=>this.stopPartner(true));
+        if(!this.replayId)this.limit.start(elapsed=>this.stopPartner(elapsed));
         this.awaitingReply=false;
         if(this.jaJob?.sent)this.stopJapanese();
         if((this.hint||this.translation) && !this.userSpeaking)this.clear();
@@ -393,17 +375,9 @@ export class Call {
         this.waiting=false;
         const calls=(e.response.output||[]).filter(o=>o.type==='function_call');
         const help=calls.find(c=>c.name==='learning_help'||!c.name);
-        const purpose=contextDecision(e.response,this.replyMode==='conversation'&&!this.userSpeaking&&!this.playing&&!this.partial);
         if(calls.length||e.response.status==='cancelled'||e.response.status==='failed')this.history.finish(e.response.id,true);
         for(const c of calls){
-          const output=c.name!=='give_context'?'Handled on screen. Wait for the next user turn.':
-            purpose?'For this turn only, give one '+purpose+' in character. Keep it within two short sentences and 20 words.':
-            'No extra detail. Keep this turn brief.';
-          this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:c.call_id,output}});
-        }
-        if(purpose!==null){
-          this.continueReply(purpose);
-          break;
+          this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:c.call_id,output:'Handled on screen. Wait for the next user turn.'}});
         }
         if(this.jaJob?.sent){this.stopJapanese();this.clear()}
         if(this.userSpeaking)break;
