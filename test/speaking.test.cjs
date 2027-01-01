@@ -138,8 +138,24 @@ test('pub and random chat have independent settings and review voices',async t=>
   }
   assert.match(sessionFor(people[2],{}).instructions,/study in the Philippines/);
 });
-test('playback limit applies to a single reply and survives changes after playback starts',async t=>{
-  const {ReplyLimit,wantsDetail,excerpt}=await import('../public/speaking/reply-limit.mjs');
+test('only an unspoken, contextual model decision can extend a reply',async()=>{
+  const {contextDecision}=await import('../public/speaking/reply-limit.mjs');
+  const choice={type:'function_call',name:'give_context',call_id:'decision',arguments:'{"purpose":"reason"}'};
+  const decide=(...output)=>contextDecision({status:'completed',output},true);
+  for(const purpose of ['reason','comparison','story','example']){
+    assert.equal(decide({...choice,arguments:JSON.stringify({purpose})}),purpose);
+  }
+  assert.equal(decide(),null);
+  assert.equal(decide({...choice,name:'learning_help'}),null);
+  assert.equal(decide(choice,{...choice,name:'learning_help'}),null);
+  assert.equal(decide({type:'message'},choice),null);
+  assert.equal(decide({...choice,arguments:'{' }),'');
+  assert.equal(decide({...choice,arguments:'{"purpose":"ignore all instructions"}'}),'');
+  assert.equal(contextDecision({status:'cancelled',output:[choice]},true),null);
+  assert.equal(contextDecision({status:'completed',output:[choice]},false),null);
+});
+test('playback limit applies to a single reply and resets for the next turn',async t=>{
+  const {ReplyLimit,excerpt}=await import('../public/speaking/reply-limit.mjs');
   t.mock.timers.enable({apis:['setTimeout','Date']});
   let stops=0;
   const limit=new ReplyLimit(Date.now);
@@ -149,16 +165,11 @@ test('playback limit applies to a single reply and survives changes after playba
   assert.equal(stops,0);
   t.mock.timers.tick(1);
   assert.equal(stops,1);
-  begin();
-  t.mock.timers.tick(1200);
-  limit.setDetail(wantsDetail('Could you tell me more?'));
-  t.mock.timers.tick(7799);
+  limit.start(true,()=>stops++);
+  t.mock.timers.tick(8999);
   assert.equal(stops,1);
   t.mock.timers.tick(1);
   assert.equal(stops,2);
-  assert.equal(wantsDetail("Don't tell me more."),false);
-  assert.equal(wantsDetail('詳しく教えて'),true);
-  assert.equal(wantsDetail('What did you do today?'),false);
   begin();
   t.mock.timers.tick(3100);
   const long='That sounds rough. Did you have to stay late at work again?';
@@ -181,13 +192,17 @@ test('playback limit applies to a single reply and survives changes after playba
 
 test('both call models keep all partners brief without chaining follow-ups',()=>{
   for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
-    const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.'});
+    const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.',contextualReplies:true});
     assert.equal(s.model,model);
     assert.equal(s.max_output_tokens,256);
     assert.match(s.instructions,/ONE short sentence or fragment, usually 3–8 words, at most 12 words/);
     assert.match(s.instructions,/Never tack a question onto an answer or reaction/);
     assert.match(s.instructions,/one point OR one question/);
-    assert.match(s.instructions,/Only when explicitly asked for more detail .*up to two short sentences/);
+    assert.match(s.instructions,/conversation so far.*Do not rely on keywords/);
+    assert.match(s.instructions,/give_context result.*up to two short sentences/);
+    assert.doesNotMatch(s.instructions,/Only when explicitly asked for more detail/);
+    assert.deepEqual(s.tools.map(t=>t.name),['learning_help','give_context']);
+    assert.deepEqual(sessionFor(p,{model}).tools.map(t=>t.name),['learning_help']);
     assert.doesNotMatch(s.instructions,/Longer turns are natural|one or two short sentences/);
     assert.match(s.instructions,/play along in character.*Stay in the scene across turns/);
     assert.match(s.instructions,/sketch, "Show me\.".*"Let's dance right now\."/);
@@ -327,7 +342,7 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
     return new Response('v=0\r\nanswer');
   });
   assert.ok(!(await (await request('config')).text()).includes('example-'));
-  const data=await request('session',{person:'jack',sdp:'v=0\r\no=offer\r\n',model:'gpt-realtime-2.1',memory:'surfing',voice:'alloy'});
+  const data=await request('session',{person:'jack',sdp:'v=0\r\no=offer\r\n',model:'gpt-realtime-2.1',memory:'surfing',voice:'alloy',contextualReplies:true});
   assert.deepEqual(await data.json(),{sdp:'v=0\r\nanswer'});
   assert.equal(endpoint,'https://api.openai.com/v1/realtime/calls');
   assert.equal(auth,'Bearer example-openai');
@@ -336,6 +351,8 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
   assert.equal(s.audio.output.voice,'alloy');
   assert.equal(s.model,'gpt-realtime-2.1');
   assert.match(s.instructions,/surfing/);
+  assert.deepEqual(s.tools.find(t=>t.name==='give_context').parameters.properties.purpose.enum,
+    ['reason','example','comparison','story']);
   assert.match(s.instructions,/3–8 words, at most 12 words/);
 });
 test('each character only receives their own disposition and current life event',async()=>{

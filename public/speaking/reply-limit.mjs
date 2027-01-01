@@ -1,11 +1,22 @@
-// The transcript can run ahead of WebRTC playback. Use it to decide whether
-// to look for a pause, never as a clock for cutting the speaker off.
-export function wantsDetail(text=''){
-  return !/\b(?:don't|do not|no need to|stop)\b/i.test(text) &&
-    (/\b(?:tell (?:me|us) more|(?:say|explain|share|elaborate|talk|describe) (?:a (?:little|bit) )?more|(?:can|could|please|would)(?: you)? elaborate|in (?:more |greater )?detail|more details|go (?:deeper|into detail))\b/i.test(text)
-    || /詳しく|くわしく|もっと教えて/.test(text));
+// Only the model sees the whole live exchange. A silent tool call reserves
+// room for one explanation. A spoken answer must never trigger a second one.
+export function contextDecision(response,eligible){
+  if(!eligible||response.status!=='completed')return null;
+  const output=response.output||[];
+  if(output.some(o=>o.type==='message'))return null;
+  const calls=output.filter(o=>o.type==='function_call');
+  if(!calls.length||calls.some(c=>c.name!=='give_context'||!c.call_id))return null;
+  if(calls.length!==1)return '';
+  try{
+    const {purpose}=JSON.parse(calls[0].arguments);
+    if(['reason','example','comparison','story'].includes(purpose))return purpose;
+  }catch{}
+  // Malformed choice: allow one ordinary short answer instead of silence.
+  return '';
 }
 
+// The transcript can run ahead of WebRTC playback. Use it to decide whether
+// to look for a pause, never as a clock for cutting the speaker off.
 export function excerpt(text,detail){
   const max=detail?20:12;
   const words=text.trim().split(/\s+/);
@@ -26,14 +37,8 @@ export class ReplyLimit {
     this.reset();
     this.started=this.now();
     this.stop=stop;
-    this.setDetail(detail);
-  }
-  setDetail(detail){
-    if(!this.stop)return;
-    clearTimeout(this.timer);
     this.detail=detail;
-    const remaining=(detail?9000:5000)-(this.now()-this.started);
-    this.timer=setTimeout(()=>this.finish(),Math.max(0,remaining));
+    this.timer=setTimeout(()=>this.finish(),detail?9000:5000);
   }
   // Called from the 40 ms level meter. A moment of quiet near a sentence
   // boundary is preferable to cutting a word in half at the deadline.

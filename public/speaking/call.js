@@ -1,7 +1,7 @@
 import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
 import { captureJapanese,translateJapanese } from './japanese.js';
 import { bindHold } from './hold.mjs';
-import { ReplyLimit,excerpt,wantsDetail } from './reply-limit.mjs';
+import { ReplyLimit,excerpt,contextDecision } from './reply-limit.mjs';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -117,7 +117,7 @@ export class Call {
       dc.onclose=()=>this.end('通話が終了しました。');
       const offer=await pc.createOffer();
       await pc.setLocalDescription(offer);
-      const {sdp}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
+      const {sdp}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts,contextualReplies:true},this.abort.signal);
       if(!this.closed)await pc.setRemoteDescription({type:'answer',sdp});
     }catch(e){
       this.end(e.name==='NotAllowedError'?'通話にはマイクの許可が必要です。':e.name==='NotFoundError'?'マイクが見つかりません。':e.message);
@@ -279,14 +279,32 @@ export class Call {
       this.listen();
     }else this.history.finish(this.responseId,true);
   }
+  get detail(){return this.replyMode==='context'}
+  askPartner(){
+    this.replyMode='conversation';
+    this.send({type:'response.create'});
+  }
+  continueReply(purpose){
+    // One continuation only. Keep the session's character, memory and voice.
+    this.replyMode=purpose?'context':'brief';
+    this.waiting=true;
+    this.state(this.p.name+'が考え中…','think');
+    this.send({type:'response.create',response:{tool_choice:'none'}});
+    if(this.jaJob?.sent)return; // The translation has its own timeout.
+    this.replyTimeout=setTimeout(()=>{
+      if(this.closed)return;
+      this.waiting=false;
+      this.listen();
+      toast('返事を確認できませんでした。');
+    },35000);
+  }
   reply(instructions){
     if(this.waiting || this.userSpeaking || this.closed)return;
     this.waiting=true;
     this.clear({keepHint:true});
     this.state(this.p.name+'が考え中…','think');
-    this.detail=false;
-    this.detailItem=null;
-    this.send({type:'response.create',response:{instructions,...(this.replayPending?{max_output_tokens:512}:{})}});
+    this.replyMode='fixed';
+    this.send({type:'response.create',response:{instructions,tool_choice:'none',...(this.replayPending?{max_output_tokens:512}:{})}});
   }
   preview(){
     if(this.hint)this.clear();
@@ -310,16 +328,10 @@ export class Call {
         if(!this.pendingCommit)break;
         this.pendingCommit=false;
         this.turnTimes.set(e.item_id,this.since??this.seconds());
-        this.detailItem=e.item_id;
-        this.detail=false;
         // Only ask for a reply once the server has accepted this turn.
-        this.send({type:'response.create'});
+        this.askPartner();
         break;
       case 'conversation.item.input_audio_transcription.completed':
-        if(e.item_id&&this.detailItem===e.item_id){
-          this.detail=wantsDetail(e.transcript);
-          this.limit.setDetail(this.detail);
-        }
         if(this.jaJob&&!this.turnTimes.has(e.item_id))return;
         this.log('me',e.transcript,'',this.turnTimes.get(e.item_id)??this.since);
         this.turnTimes.delete(e.item_id);
@@ -377,15 +389,27 @@ export class Call {
         this.history.finish(e.response_id,e.type==='output_audio_buffer.cleared');
         this.listen();break;
       case 'response.done': {
-        if(this.jaJob?.sent){this.stopJapanese();this.clear()}
+        if(id&&this.responseId&&id!==this.responseId)break;
         this.waiting=false;
         const calls=(e.response.output||[]).filter(o=>o.type==='function_call');
+        const help=calls.find(c=>c.name==='learning_help'||!c.name);
+        const purpose=contextDecision(e.response,this.replyMode==='conversation'&&!this.userSpeaking&&!this.playing&&!this.partial);
         if(calls.length||e.response.status==='cancelled'||e.response.status==='failed')this.history.finish(e.response.id,true);
-        for(const c of calls)this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:c.call_id,output:'Handled on screen. Wait for the next user turn.'}});
+        for(const c of calls){
+          const output=c.name!=='give_context'?'Handled on screen. Wait for the next user turn.':
+            purpose?'For this turn only, give one '+purpose+' in character. Keep it within two short sentences and 20 words.':
+            'No extra detail. Keep this turn brief.';
+          this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:c.call_id,output}});
+        }
+        if(purpose!==null){
+          this.continueReply(purpose);
+          break;
+        }
+        if(this.jaJob?.sent){this.stopJapanese();this.clear()}
         if(this.userSpeaking)break;
         if(e.response.status==='cancelled'){this.limit.reset();this.listen();break}
-        if(calls.length){
-          try{this.support(JSON.parse(calls[0].arguments))}catch{this.listen();toast('聞き返しをもう一度お願いします。')}
+        if(help){
+          try{this.support(JSON.parse(help.arguments))}catch{this.listen();toast('聞き返しをもう一度お願いします。')}
         }else if(e.response.status==='failed')this.end('応答に失敗しました。APIの利用状況を確認してください。');
         else if(!this.playing)this.listen();
         break;
@@ -522,13 +546,11 @@ export class Call {
     // One text turn, followed by one voice response using the session persona.
     // Keep the uplink muted until the reply so a trailing syllable cannot interrupt.
     job.sent=true;
-    this.detailItem=null;
-    this.detail=wantsDetail(job.english);
     job.abort.abort();
     this.waiting=true;
     try{
       this.send({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:job.english}]}});
-      this.send({type:'response.create'});
+      this.askPartner();
     }catch{return this.end('英文を送信できませんでした。')}
     this.log('me',job.english,'translated',job.readAt??this.seconds());
     $('aside .retry-japanese')?.remove();
