@@ -138,6 +138,43 @@ test('pub and random chat have independent settings and review voices',async t=>
   }
   assert.match(sessionFor(people[2],{}).instructions,/study in the Philippines/);
 });
+test('replay moves through partner turns, jumps to latest and resets on push-to-talk',async t=>{
+  const nodes=new Map();
+  global.document={querySelector(key){
+    if(!nodes.has(key))nodes.set(key,{});
+    return nodes.get(key);
+  }};
+  global.Audio=class {};
+  let history;
+  t.after(()=>{history?.close();delete global.Audio;delete global.document});
+  const {TurnHistory}=await import('../public/speaking/turn-history.js');
+  history=new TurnHistory({demo:true,clear(){},state(){},listen(){history.showPosition()}});
+  for(const line of ['first','second','third','fourth'])history.sample(line,'');
+  const forward=()=>nodes.get('[data-do=forward]');
+  await history.back();
+  assert.equal(history.selected.text,'fourth');
+  assert.equal(forward().disabled,true);
+  await history.back();
+  await history.back();
+  history.stopReplay();
+  assert.equal(history.selected.text,'second');
+  assert.match(nodes.get('.turn').innerHTML,/3つ前の発言.*最新に戻る/);
+  assert.equal(forward().disabled,false);
+  await history.forward();
+  assert.equal(history.selected.text,'third');
+  await history.back();
+  await history.forward(true);
+  assert.equal(history.selected.text,'fourth');
+  assert.equal(forward().disabled,true);
+  await history.back();
+  history.resetPlayback();
+  assert.equal(history.selected.text,'fourth');
+  assert.equal(history.busy,false);
+  assert.equal(forward().disabled,true);
+  await history.back();
+  assert.equal(history.selected.text,'fourth');
+});
+
 test('normal speech can cross both old deadlines and pause without being cut',async t=>{
   const {ReplyLimit,isLongReply}=await import('../public/speaking/reply-limit.mjs');
   t.mock.timers.enable({apis:['setTimeout','Date']});

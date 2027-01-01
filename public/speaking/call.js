@@ -72,6 +72,7 @@ export class Call {
       <button type="button" class="hold-mic" aria-pressed="false" disabled>${icon('mic')}<span>長押しで話す</span></button>
       <div class="listen-tools">
         <button data-do="rewind" title="相手の発言を1つ戻って聞く">${icon('rewind')}戻る</button>
+        <button data-do="forward" title="相手の発言を1つ進んで聞く" disabled>${icon('rewind')}進む</button>
         <button data-do="captions" aria-pressed="false">${icon('captions')}英＆日 字幕</button>
       </div>
       <div class="controls">${actions.map(([key,label])=>`<button data-do="${key}"><span>${key==='japanese'?translateIcon:icon(key)}</span>${label}</button>`).join('')}</div></div>
@@ -300,6 +301,7 @@ export class Call {
     this.playing=false;
     if(this.closed || this.userSpeaking || this.history.busy || this.jaJob || this.awaitingReply)return;
     this.state('あなたの番です','listen');
+    this.history.showPosition();
   }
   event(e){
     const id=e.response_id||e.response?.id;
@@ -477,7 +479,7 @@ export class Call {
   last(){return this.lines.findLast(l=>l.who==='partner')?.text}
   async assist(kind){
     if(this.jaJob)return;
-    if(this.history.busy)this.history.resetPlayback();
+    if(this.history.offset>=0)this.history.resetPlayback();
     if(!this.started || (this.userSpeaking && kind!=='hint') || this.waiting){
       toast('少し待ってからお試しください。');
       return;
@@ -557,6 +559,7 @@ export class Call {
     if(!this.started||this.awaitingReply||this.waiting||this.playing||this.userSpeaking||this.history.busy)
       return toast('あなたの番になってから「日本語」を押してください。');
     if(!this.mic)return toast('上の設定からマイクをオンにしてください。');
+    if(this.history.offset>=0)this.history.resetPlayback();
     if(retry){
       // Drafts never enter the conversation or the review log.
       this.stopJapanese();
@@ -649,6 +652,7 @@ export class Call {
     if(a==='callSettings')return this.callSettings();
     if(a==='expandHint')return this.renderHint(!this.hint?.expanded);
     if(a==='rewind')return this.history.back();
+    if(a==='forward'||a==='latest')return this.history.forward(a==='latest');
     if(a==='captions')return this.history.toggle();
     if(a==='stopReplay')return this.history.stopReplay();
     if(a==='leave')return this.end();

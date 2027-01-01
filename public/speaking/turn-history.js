@@ -131,9 +131,27 @@ export class TurnHistory {
     }
   }
   resetPlayback(){
+    const browsing=this.offset>=0;
     this.offset=-1;
     this.queued=false;
     this.stopReplay(false);
+    if(browsing&&!this.call.closed){
+      if(this.selected!==this.turns.at(-1))this.select(this.turns.at(-1));
+      this.showPosition();
+    }
+  }
+  showPosition(){
+    const older=this.offset>0;
+    $('[data-do=forward]').disabled=!older;
+    if(!this.busy&&!older){
+      if($('.history-position'))$('.turn').textContent='あなたの番です';
+      return;
+    }
+    const position=older?(this.offset+1)+'つ前の発言':'直前の発言';
+    const label=position+(this.busy?'を再生中':'');
+    const stop=this.busy?'<button data-do="stopReplay">■ 停止</button>':'';
+    const latest=older?'<button data-do="latest" title="直前の発言を再生">最新に戻る</button>':'';
+    $('.turn').innerHTML=`<span class="history-position"><span>${label}</span>${stop}${latest}</span>`;
   }
   stopReplay(resume=true){
     this.sequence++;
@@ -152,10 +170,17 @@ export class TurnHistory {
     if(this.call.closed)return;
     if(resume)this.call.listen();
   }
-  async back(){
+  back(){
+    return this.playAt(this.offset+1);
+  }
+  forward(latest=false){
+    if(this.offset>0)return this.playAt(latest?0:this.offset-1);
+  }
+  async playAt(offset){
     const c=this.call;
     if(c.userSpeaking)return toast('話し終わってから聞き直せます。');
-    if(!c.sound&&!c.demo)return toast('「音声」をオンにすると聞き直せます。');
+    const muted=!c.sound&&!c.demo;
+    if(muted&&!this.enabled&&this.offset<0)return toast('「音声」をオンにすると聞き直せます。');
     if(this.active?.started && c.playing){
       this.queued=true;
       return toast('相手が話し終わったら聞き直します。');
@@ -165,14 +190,14 @@ export class TurnHistory {
     this.stopReplay(false);
     c.clear();
     clearTimeout(c.sample);
-    this.offset=Math.min(this.offset+1,this.turns.length-1);
+    this.offset=Math.min(offset,this.turns.length-1);
     const turn=this.turns.at(-1-this.offset);
     this.select(turn);
+    if(muted)return c.listen();
     this.busy=true;
     const n=this.sequence;
-    const message=this.offset===0?'直前の発言を再生中':(this.offset+1)+'つ前の発言を再生中';
-    c.state(message,'talk',true);
-    $('.turn').innerHTML=`<button data-do="stopReplay">${message}　■ 停止</button>`;
+    c.state('再生中','talk',true);
+    this.showPosition();
     if(c.demo){
       this.previewTimer=setTimeout(()=>this.stopReplay(),2600);
       return;

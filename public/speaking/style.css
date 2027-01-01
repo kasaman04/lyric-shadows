@@ -93,12 +93,17 @@ select{max-width:60%}
 .hold-mic[aria-pressed=true]{background:#17463f;color:#a0ffdc;border-color:var(--accent);box-shadow:0 0 0 5px #87f3cb26,inset 0 3px 10px #071a1d55;transform:scale(.974)}
 .hold-mic:disabled{background:#253851;color:#c4cede}
 .listen-tools,.controls{margin:clamp(12px,2.3dvh,24px) auto 0;max-width:420px}
-.listen-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.listen-tools{display:grid;grid-template-columns:1fr 1fr 1.48fr;gap:clamp(6px,2vw,10px)}
 .listen-tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:clamp(46px,6.4dvh,56px);border-radius:32px;background:#243145de;backdrop-filter:blur(14px);border:1px solid #ffffff6b;font-size:clamp(14px,4.1vw,18px);font-weight:650;white-space:nowrap}
-.listen-tools svg{width:24px;height:24px}
-.listen-tools [data-do=rewind] svg{color:var(--accent);stroke-width:2.4}
+.listen-tools svg{width:clamp(18px,5.4vw,23px);height:auto;aspect-ratio:1}
+.listen-tools :is([data-do=rewind],[data-do=forward]) svg{color:var(--accent);stroke-width:2.4}
+.listen-tools [data-do=forward] svg{transform:scaleX(-1)}
+.listen-tools button:disabled{opacity:.48;cursor:default;transform:none}
 .listen-tools button[aria-pressed=true]{background:var(--accent);color:#0b2a2d;border-color:var(--accent)}
-.turn [data-do=stopReplay]{color:var(--accent);font-weight:600}
+.history-position{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,12px);font-size:clamp(12px,3.5vw,14px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.history-position button{color:var(--accent);font-weight:650;min-height:36px;padding:0 5px}
+.history-position [data-do=latest]{background:#12332fdb;border:1px solid #87f3cb85;border-radius:22px;padding:0 10px}
+.callbottom:has(.history-position) .wave{margin-top:2px}
 .overlays{width:100%;max-width:500px;margin:auto;max-height:min(43dvh,calc(100dvh - 360px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .captions{background:#0d192bd9;backdrop-filter:blur(16px);border:1px solid #ffffff40;border-radius:19px;padding:16px 15px;overflow-wrap:anywhere}
 .captions strong{font-size:clamp(19px,5.4vw,24px);line-height:1.35}
@@ -169,7 +174,7 @@ aside strong{font-size:21px}
 aside p{color:white;margin-bottom:0}
 aside .row:last-child button{color:var(--accent);font-size:14px;padding:14px 0 0}
 .callbottom .listen-tools{margin-top:14px}
-.callbottom .listen-tools button{min-height:46px;font-size:15px}
+.callbottom .listen-tools button{min-height:46px;font-size:clamp(13px,3.9vw,15px);gap:clamp(4px,1.4vw,7px)}
 .callbottom .listen-tools [aria-pressed=true]{background:#173a38;color:var(--accent);border-color:#76ddbc}
 .callbottom .controls span{height:clamp(44px,7dvh,58px)}
 .callbottom .overlays,.callbottom .overlays:has(aside:not([hidden])){max-height:min(45dvh,calc(100dvh - 405px))}
