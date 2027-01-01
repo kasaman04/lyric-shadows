@@ -1,5 +1,8 @@
 import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
 import { progress,listenPass } from './progress.js';
+import { turnLoop } from './turn-loop.mjs';
+import { groupsFor } from './review-audio.mjs';
+export { groupsFor };
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
 const jobs=new Map();
@@ -70,31 +73,31 @@ function row(line,t,p,i){
     ${t?.ja?`<p>${esc(t.ja)}</p>`:''}</div></section>`;
 }
 
-// Split only the audio request. Keep one card per source utterance in the UI.
-export function groupsFor(edits){
-  const parts=[];
-  edits.forEach(({who,en},row)=>{
-    let text=en.trim();
-    while(text.length>300){
-      const space=text.lastIndexOf(' ',300);
-      const n=space>120?space:300;
-      parts.push({row,who,en:text.slice(0,n)});
-      text=text.slice(n).trim();
-    }
-    if(text)parts.push({row,who,en:text});
-  });
-  const groups=[];
-  for(let at=0;at<parts.length;){
-    const size=parts.length-at===9?7:8;
-    groups.push(parts.slice(at,at+size));
-    at+=size;
-  }
-  return groups;
+function selectable(r){
+  return !voicing.has(r)&&!r.editClips?.length&&complete(r);
 }
 
-export function showCorrections(r,p,config,finishPlay){
+export function showCorrections(r,p,config,finishPlay,save){
   active=r;
   finish=()=>finishPlay(r);
+  const talk=$('.edited-talk');
+  function select(excluded){
+    if(active!==r||!selectable(r))return;
+    r.audioExcluded=excluded;
+    save(r);
+    renderAudio(r,config.eleven);
+  }
+  talk.onchange=e=>{
+    if(!e.target.matches('.include-turn'))return;
+    const excluded=[...talk.querySelectorAll('.include-turn:not(:checked)')].map(box=>Number(box.value));
+    select(excluded);
+  };
+  $('#voiceOrder').onclick=e=>{
+    const button=e.target.closest('[data-select-audio]');
+    if(!button)return;
+    const boxes=[...talk.querySelectorAll('.include-turn')];
+    select(button.dataset.selectAudio==='all'?[]:boxes.map(box=>Number(box.value)));
+  };
   refreshConversation(r,p,config);
 }
 export function refreshConversation(r,p,config){
@@ -122,30 +125,68 @@ export function refreshConversation(r,p,config){
   }
   renderAudio(r,config.eleven);
 }
+// Row numbers refer to the full edited conversation, even when a help
+// event sits between two turns or one utterance spans multiple clips.
+function selectionControls(r,editable){
+  const skip=new Set(r.audioExcluded);
+  let total=0,selected=0;
+  const cards=$('.edited-talk').children;
+  r.edits.forEach((turn,i)=>{
+    const card=cards[i],speaker=card.querySelector('.speaker');
+    const eligible=!!turn.en.trim();
+    const included=eligible&&!skip.has(i);
+    if(eligible)total++;
+    if(included)selected++;
+    card.classList.toggle('audio-excluded',!included);
+    let control=speaker.querySelector('.audio-choice');
+    if(editable&&eligible){
+      if(!control){
+        control=document.createElement('label');
+        control.className='audio-choice';
+        const box=document.createElement('input');
+        box.type='checkbox';
+        box.className='include-turn';
+        box.value=i;
+        box.setAttribute('aria-label',speaker.textContent.trim()+' の発言を音声に含める');
+        control.append(box);
+        speaker.append(control);
+      }
+      control.firstElementChild.checked=included;
+    }else control?.remove();
+    let badge=speaker.querySelector('.no-audio');
+    if(!included&&(!eligible||!editable)){
+      if(!badge)speaker.insertAdjacentHTML('beforeend','<small class="no-audio">音声なし</small>');
+    }else badge?.remove();
+  });
+  return {selected,total};
+}
 function renderAudio(r,eleven){
   if(active!==r)return;
   const area=$('#voiceOrder');
-  const groups=groupsFor(r.edits);
+  const groups=groupsFor(r.edits,r.audioExcluded);
   const done=r.editClips?.length||0;
-  if(!groups.length){area.textContent='再生できる英文がありません。';return}
+  const editable=selectable(r);
+  const {selected,total}=selectionControls(r,editable);
+  if(!total){area.textContent='再生できる英文がありません。';return}
   if(voicing.has(r)){area.innerHTML=`<p class="working">音声を作成中…　${done} / ${groups.length}</p>`;return}
-  if(done===groups.length){
+  if(done&&done===groups.length){
     area.innerHTML='';
     dispose=bindPlayer(r.editClips,groups,progress(r),finish);
     return;
   }
   if(!r.demo&&!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}
   const remaining=groups.slice(done).flat().reduce((n,t)=>n+t.en.length,0);
-  const both=new Set(groups.flat().map(t=>t.who)).size===2;
-  const note=r.edits.some(t=>t.status==='unclear'&&t.en)?'（推測を含みます）':'';
-  area.innerHTML=`<p>${both?'添削後の会話を2人の声で読み上げます':'会話の英文を読み上げます'}${note}</p>
-    <button class="primary" data-do="editGenerate" ${r.demo?'disabled':''}>${icon('waveform')} ${done?'音声作成を再開':'会話の音声を作成'}</button>
+  const note=groups.some(g=>g.some(t=>r.edits[t.row].status==='unclear'))?'（推測を含む）':'';
+  const all=selected===total;
+  area.innerHTML=`${editable?`<div class="audio-selection"><span aria-live="polite">音声に含める <b>${selected} / ${total} 件</b>${note}</span>
+    <button type="button" data-select-audio="${all?'none':'all'}">${all?'全解除':'全選択'}</button></div>`:`<p>選択済みの${selected}件${note}を続きから作成します</p>`}
+    <button class="primary" data-do="editGenerate" ${r.demo||!selected?'disabled':''}>${icon('waveform')} ${done?'音声作成を再開':'会話の音声を作成'}</button>
     <small>${r.demo?'画面デモでは音声を作成しません':`ElevenLabsのクレジットを使用（${remaining.toLocaleString('ja-JP')}文字）`}</small>`;
 }
 
 export async function voiceCorrections(r,save,eleven){
   if(r.demo||r.deleted||!complete(r)||r!==active||!eleven||voicing.has(r))return;
-  const groups=groupsFor(r.edits);
+  const groups=groupsFor(r.edits,r.audioExcluded);
   if((r.editClips?.length||0)>=groups.length)return;
   r.editClips??=[];
   voicing.add(r);
@@ -176,8 +217,41 @@ function bindPlayer(clips,groups,label,finish){
   const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,time:clips[n].cues[j]})));
   const cards=[...document.querySelectorAll('[data-turn]')];
   const playButton=bar.querySelector('[data-do=editPlay]');
+  const loopButton=bar.querySelector('[data-do=editLoop]');
+  const count=bar.querySelector('.play-count');
+  count.insertAdjacentHTML('afterend','<div class="turn-loop" hidden><span>この発言だけ・1.5秒間隔</span><button type="button" data-do="exitTurn">全体に戻る</button></div>');
+  const indicator=bar.querySelector('.turn-loop');
   const rates=[1,1.25,.75,.9];
   let part=-1,selected=-1,url,loop=false,rate=0;
+  let single=false;
+  const showPlaying=playing=>playButton.innerHTML=icon(playing?'pause':'play');
+  const repeat=turnLoop(clips,groups,showPlaying,()=>{
+    exitTurn();
+    toast('この発言の音声を再生できませんでした。');
+  });
+  function mode(on){
+    single=on;
+    count.hidden=on;
+    indicator.hidden=!on;
+    loopButton.setAttribute('aria-pressed',String(on||loop));
+    loopButton.setAttribute('aria-label',on?'発言のリピートを解除':'会話全体をリピート');
+  }
+  function choose(row){
+    audio.pause();
+    mode(true);
+    highlight(row);
+    repeat.select(row,rates[rate]);
+  }
+  function exitTurn(){
+    const resume=repeat.running;
+    repeat.reset();
+    mode(false);
+    cards[selected]?.classList.remove('active');
+    selected=part=-1;
+    showPlaying(false);
+    if(resume)play(targets[0]);
+  }
+  mode(false);
   function highlight(row){
     if(row===selected)return;
     cards[selected]?.classList.remove('active');
@@ -203,42 +277,52 @@ function bindPlayer(clips,groups,label,finish){
     audio.play().catch(e=>{if(e.name!=='AbortError')toast('再生できませんでした。再生ボタンを押してください。')});
   }
   audio.ontimeupdate=()=>{
-    if(part<0||audio.ended)return;
+    if(single||part<0||audio.ended)return;
     const cue=clips[part].cues.findLastIndex(t=>t<=audio.currentTime);
     if(cue>=0)highlight(groups[part][cue].row);
   };
-  audio.onplay=()=>playButton.innerHTML=icon('pause');
-  audio.onpause=()=>playButton.innerHTML=icon('play');
+  audio.onplay=()=>{if(!single)showPlaying(true)};
+  audio.onpause=()=>{if(!single)showPlaying(false)};
   audio.onended=()=>{
+    if(single||part<0||!audio.ended)return;
     if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
     else if(!pass.end()&&loop)play(targets[0]);
   };
   const toggle=()=>{
+    if(single)return repeat.toggle();
     if(!audio.paused)audio.pause();
     else if(part<0||audio.ended)play(targets[0]);
     else audio.play().catch(()=>toast('音声を再生できませんでした。'));
   };
-  const jump=row=>play(targets.find(t=>t.row===row));
+  const jump=row=>single?choose(row):play(targets.find(t=>t.row===row));
   cards.forEach((el,i)=>{
     if(!targets.some(t=>t.row===i))return;
     el.tabIndex=0;
     el.setAttribute('role','button');
-    el.onclick=()=>jump(i);
-    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(i)}};
+    el.setAttribute('aria-description','この発言だけを1.5秒間隔でリピート');
+    el.onclick=()=>choose(i);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}};
   });
   playButton.onclick=toggle;
-  $('[data-do=editNext]').onclick=()=>play(targets.find(t=>t.row>selected) || targets[0]);
+  $('[data-do=editNext]').onclick=()=>jump(targets.find(t=>t.row>selected)?.row??targets[0].row);
   $('[data-do=editPrev]').onclick=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
   $('[data-do=editRate]').onclick=e=>{
     rate=(rate+1)%rates.length;
     audio.playbackRate=rates[rate];
+    repeat.setRate(rates[rate]);
     e.currentTarget.textContent=rates[rate]+'×';
   };
-  $('[data-do=editLoop]').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(loop=!loop));
-  const pause=()=>audio.pause();
+  loopButton.onclick=()=>{
+    if(single)return exitTurn();
+    loop=!loop;
+    mode(false);
+  };
+  bar.querySelector('[data-do=exitTurn]').onclick=exitTurn;
+  const pause=()=>single?repeat.pause():audio.pause();
   window.addEventListener('pagehide',pause);
   return ()=>{
     window.removeEventListener('pagehide',pause);
+    repeat.close();
     audio.ontimeupdate=audio.onended=audio.onplay=audio.onpause=null;
     audio.pause();
     if(url)URL.revokeObjectURL(url);

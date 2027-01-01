@@ -196,7 +196,7 @@ function summary(r){
     <div class="edited-talk"></div>
     <footer class="review-audio"><div id="voiceOrder" aria-live="polite"></div><div id="editPlayer"></div></footer>`);
   root.className='review';
-  showCorrections(r,partner,config,finishPlay);
+  showCorrections(r,partner,config,finishPlay,save);
 }
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('button[data-do]');

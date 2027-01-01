@@ -9,6 +9,43 @@ const {router,sessionFor}=require('../lib/speaking');
 const people=require('../public/speaking/cast.json');
 const {TTS_MODEL_ID}=require('../lib/elevenlabs-model');
 
+test('audio choices skip both speakers without renumbering cards, even across split clips',async()=>{
+  const {groupsFor}=await import('../public/speaking/review-audio.mjs');
+  const edits=Array.from({length:11},(_,i)=>({index:i+2,who:i%2?'me':'partner',en:'turn '+i}));
+  edits[9].en='word '.repeat(80);
+  edits[10].en='';
+  const original=structuredClone(edits);
+  const selection=groupsFor(edits,[0,3]);
+  assert.deepEqual(selection.map(g=>g.map(t=>t.row)),[[1,2,4,5,6,7,8],[9,9]]);
+  assert.equal(selection.flat().map(t=>t.en).join(' '),edits.filter((_,i)=>![0,3,10].includes(i)).map(t=>t.en.trim()).join(' '));
+  assert.deepEqual(edits,original);
+  assert.deepEqual(groupsFor(edits),groupsFor(edits,[]));
+  assert.deepEqual(groupsFor(edits,edits.map((_,i)=>i)),[]);
+  assert.deepEqual(groupsFor(edits,edits.map((_,i)=>i).filter(i=>i!==4)),[[{row:4,who:'partner',en:'turn 4'}]]);
+});
+
+test('one long utterance loops across clips without the surrounding speakers',async()=>{
+  const {readTurn}=await import('../public/speaking/turn-loop.mjs');
+  function buffer(samples){
+    const data=Float32Array.from(samples);
+    return {sampleRate:10,numberOfChannels:1,length:data.length,getChannelData:()=>data};
+  }
+  const clips=[
+    {blob:new Blob([Uint8Array.of(9,9,1,2,3)]),cues:[0,.2,.3]},
+    {blob:new Blob([Uint8Array.of(9,4,5,9,9)]),cues:[.1,.3]}
+  ];
+  const groups=[[0,1,1],[1,2]].map(rows=>rows.map(row=>({row})));
+  const ctx={
+    sampleRate:10,decodeAudioData:async bytes=>buffer(new Uint8Array(bytes)),
+    createBuffer:(_,size)=>buffer(new Float32Array(size))
+  };
+  const result=await readTurn(ctx,clips,groups,1,()=>true);
+  assert.deepEqual([...result.getChannelData(0)],[1,2,3,4,5]);
+  assert.equal(await readTurn(ctx,clips,groups,1,()=>false),undefined);
+  clips[1].cues=[.1,.1];
+  await assert.rejects(readTurn(ctx,clips,groups,1,()=>true),/boundary/);
+});
+
 test('eleven partners with nine expressions per person and a learner-paced VAD',()=>{
   assert.equal(people.length,11);
   assert.equal(new Set(people.map(p=>p.id)).size,11);
