@@ -138,10 +138,52 @@ test('pub and random chat have independent settings and review voices',async t=>
   }
   assert.match(sessionFor(people[2],{}).instructions,/study in the Philippines/);
 });
+test('playback limit applies to a single reply and survives changes after playback starts',async t=>{
+  const {ReplyLimit,wantsDetail,excerpt}=await import('../public/speaking/reply-limit.mjs');
+  t.mock.timers.enable({apis:['setTimeout','Date']});
+  let stops=0;
+  const limit=new ReplyLimit(Date.now);
+  const begin=()=>limit.start(false,()=>stops++);
+  begin();
+  t.mock.timers.tick(4999);
+  assert.equal(stops,0);
+  t.mock.timers.tick(1);
+  assert.equal(stops,1);
+  begin();
+  t.mock.timers.tick(1200);
+  limit.setDetail(wantsDetail('Could you tell me more?'));
+  t.mock.timers.tick(7799);
+  assert.equal(stops,1);
+  t.mock.timers.tick(1);
+  assert.equal(stops,2);
+  assert.equal(wantsDetail("Don't tell me more."),false);
+  assert.equal(wantsDetail('詳しく教えて'),true);
+  assert.equal(wantsDetail('What did you do today?'),false);
+  begin();
+  t.mock.timers.tick(3100);
+  const long='That sounds rough. Did you have to stay late at work again?';
+  for(let i=0;i<6;i++)limit.sample(0,long);
+  assert.equal(stops,2);
+  limit.sample(.1,long);
+  for(let i=0;i<4;i++)limit.sample(0,long);
+  assert.equal(stops,3);
+  assert.equal(excerpt(long,false),'That sounds rough.');
+  assert.equal(excerpt(long,true),long);
+  assert.equal(excerpt('word '.repeat(30),false).split(' ').length,12);
+  begin();
+  t.mock.timers.tick(3000);
+  limit.sample(.1,'Short reply.');
+  for(let i=0;i<5;i++)limit.sample(0,'Short reply.');
+  limit.reset();
+  t.mock.timers.tick(30000);
+  assert.equal(stops,3);
+});
+
 test('both call models keep all partners brief without chaining follow-ups',()=>{
   for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
     const s=sessionFor(p,{model,memory:'We really enjoyed talking about travel.'});
     assert.equal(s.model,model);
+    assert.equal(s.max_output_tokens,256);
     assert.match(s.instructions,/ONE short sentence or fragment, usually 3–8 words, at most 12 words/);
     assert.match(s.instructions,/Never tack a question onto an answer or reaction/);
     assert.match(s.instructions,/one point OR one question/);

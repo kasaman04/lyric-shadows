@@ -54,6 +54,17 @@ export class TurnHistory {
     this.tail?.stop();
     this.tail=null;
   }
+  clip(id,text){
+    const turn=this.active;
+    if(!turn||turn.id!==id)return;
+    turn.capture?.stop();
+    if(turn.text!==text){
+      turn.text=text;
+      turn.ja='';
+      turn.failed=turn.loading=false;
+    }
+    this.finish(id,false);
+  }
   finish(id,cancelled){
     const turn=this.active;
     if(!turn || (id && turn.id && id!==turn.id))return;
@@ -106,14 +117,16 @@ export class TurnHistory {
     if(t?.complete && t.text && !t.ja && !t.failed && !t.loading && !this.call.demo)this.translate(t);
   }
   async translate(t){
+    const source=t.text;
     t.loading=true;
     try{
       const result=await api('captions',{person:this.call.p.id,text:t.text},this.call.abort.signal);
+      if(t.text!==source)return;
       t.ja=result.japanese;
       if(!t.ja)t.failed=true;
-    }catch{t.failed=true}
+    }catch{if(t.text===source)t.failed=true}
     finally{
-      t.loading=false;
+      if(t.text===source)t.loading=false;
       if(!this.call.closed && this.selected===t)this.draw();
     }
   }
