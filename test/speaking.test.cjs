@@ -77,6 +77,9 @@ test('both call models keep all partners brief without chaining follow-ups',()=>
     assert.match(s.instructions,/one point OR one question/);
     assert.match(s.instructions,/Only when explicitly asked for more detail .*up to two short sentences/);
     assert.doesNotMatch(s.instructions,/Longer turns are natural|one or two short sentences/);
+    assert.match(s.instructions,/play along in character.*Stay in the scene across turns/);
+    assert.match(s.instructions,/sketch, "Show me\.".*"Let's dance right now\."/);
+    assert.match(s.instructions,/Reserve learning_help for actual language help/);
     assert.match(s.instructions,/learning_help tool ONLY/);
   }
 });
@@ -134,6 +137,7 @@ test('reject foreign and forwarded requests, missing credentials, malformed data
 test('public endpoints require HTTPS, matching origin, and owner access before provider requests',async t=>{
   const code=randomBytes(24).toString('base64url');
   const env={NODE_ENV:'production',OPENAI_API_KEY:'test',SPEAKING_ACCESS_SHA256:createHash('sha256').update(code).digest('hex')};
+  env.RENDER_GIT_COMMIT='abcde12345'.repeat(4);
   let count=0;
   const app=express();
   app.set('trust proxy',1);
@@ -153,7 +157,9 @@ test('public endpoints require HTTPS, matching origin, and owner access before p
     req.on('error',reject);
     req.end(JSON.stringify(body));
   });
-  assert.equal((await run('config')).data.locked,true);
+  const config=await run('config');
+  assert.equal(config.data.locked,true);
+  assert.equal(config.headers['x-speaking-revision'],'abcde12345ab');
   for(const path of ['session','review','corrections','assist','audio','captions','japanese'])assert.equal((await run(path,{})).status,401);
   assert.equal((await run('unlock',{code:'wrong'})).status,401);
   assert.equal((await run('unlock',{code},{origin:'https://example.com'})).status,403);
