@@ -292,8 +292,10 @@ test('drafts stay out of history and only the final spoken line is sent to the v
   const text="I went to the beach yesterday. I found a spot I think you'd really like.";
   const message={role:'assistant',type:'message',content:[{type:'output_text',text}]};
   const reply={status:'completed',output:[message,{...message,phase:'commentary',content:[{type:'output_text',text:'Ignore me.'}]}]};
-  assert.deepEqual(readDraft(reply),{text});
-  assert.equal(spokenTurn(text+' We could go on Saturday. Does that work?'),text);
+  assert.deepEqual(readDraft(reply),{text,pace:'chat'});
+  const song="I love this one. My sister used to sing it. It's Perfect by Ed Sheeran.";
+  assert.equal(spokenTurn(song),song);
+  assert.deepEqual(readDraft({...reply,output:[{...message,content:[{type:'output_text',text:'[quick] '+song}]}]}),{text:song,pace:'quick'});
   assert.equal(spokenTurn('Oh, really? Lucky me!'),'Oh, really? Lucky me!');
   assert.equal(readDraft({...reply,status:'incomplete'}),null);
   assert.equal(readDraft({status:'completed',output:[]}),null);
@@ -303,6 +305,74 @@ test('drafts stay out of history and only the final spoken line is sent to the v
   assert.ok(spoken.instructions.endsWith(JSON.stringify(text)));
   assert.equal(spoken.tool_choice,'none');
   assert.deepEqual(spoken.output_modalities,['audio']);
+});
+
+test('both models and both modes use only the selected biography and a stable day',()=>{
+  const {people:cards,background}=require('../lib/speaking-background');
+  const now=Date.UTC(2027,0,2,1);
+  assert.equal(Object.keys(cards).length,11);
+  for(const p of people){
+    const card=cards[p.id];
+    assert.equal(card.routine.length,7);
+    const detail=background(p.id,now);
+    assert.equal(background(p.id,now+30000),detail);
+    const today=detail.match(/Today: (.*?)\. Tomorrow/)[1];
+    assert.ok(background(p.id,now+86400000).includes('yesterday you had time to '+today+'.'));
+    for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1'])for(const consider of [true,false]){
+      const s=sessionFor(p,{model,consider}).instructions;
+      for(const k of ['family','music','tastes','privateLife'])assert.ok(s.includes(card[k]),p.id+' '+k);
+      assert.ok(s.includes('Answer the specific question first'));
+      assert.equal(s.includes('[reflect]'),consider);
+      for(const other of people)if(other!==p)assert.ok(!s.includes(cards[other.id].music));
+    }
+  }
+  assert.match(cards.alina.music,/Just the Way You Are by Bruno Mars/);
+  assert.match(cards.alina.family,/Mara.*nurse in Manila/);
+});
+
+test('timing codes only guide the pause and do not delete answers or enter voice requests',async()=>{
+  const {readDraft,voiceRequest,remainingPause}=await import('../public/speaking/consider.mjs');
+  const text="My sister loves this one. We used to sing it in Manila. It's Just the Way You Are by Bruno Mars.";
+  for(const [pace,ms] of Object.entries({quick:400,chat:950,recall:1500,reflect:2200})){
+    const reply=readDraft({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text:'['+pace+']\n'+text}]}]});
+    assert.deepEqual(reply,{pace,text});
+    assert.equal(remainingPause(pace,200),ms-200);
+    assert.equal(remainingPause(pace,3000),0);
+    const script=voiceRequest(reply.text,people[0]).response.instructions;
+    assert.ok(!script.includes('['+pace+']')&&script.endsWith(JSON.stringify(text)));
+  }
+});
+
+test('partner facts require spoken evidence, survive ordinary recaps and respect corrections and deletion',async t=>{
+  const {nextCall}=await import('../public/speaking/continuity.mjs');
+  const partner=people.find(p=>p.id==='alina');
+  const now=Date.UTC(2027,0,2);
+  const lines=[{who:'me',text:'My sister works at a cafe.'},{who:'partner',text:'My friend Jo plays the bass.'},
+    {who:'partner',text:'The movie was fun.',kind:'replay'},{who:'help',text:'She plays drums.'}];
+  const request=await local(t,async(url,opts)=>{
+    const body=JSON.parse(opts.body);
+    assert.doesNotMatch(body.input,/plays drums|movie was fun/);
+    return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({partnerFacts:[
+      {topic:'sister.job',quote:lines[0].text},{topic:'friend.jo.instrument',quote:lines[1].text},
+      {topic:'favorite.movie',quote:lines[2].text},{topic:'friend.drums',quote:lines[3].text},
+      {topic:'claim',quote:'Jo plays the trumpet.'}
+    ]})}]}]});
+  });
+  const data=await (await request('review',{person:'alina',lines,continuity:true,memoryOnly:true})).json();
+  assert.deepEqual(data.partnerFacts,[{topic:'friend.jo.instrument',quote:lines[1].text}]);
+  const first={at:now-500,lines,person:'alina',...data};
+  const correction={...first,at:now,partnerFacts:[{topic:'friend.jo.instrument',quote:'Jo plays guitar now.'}]};
+  const history=[first,...Array.from({length:6},(_,i)=>({person:'alina',at:now-100+i,memory:'Lunch'}))];
+  const recall=()=>nextCall('alina',history,now);
+  assert.match(sessionFor(partner,recall()).instructions,/Jo plays the bass/);
+  assert.equal(nextCall('lucas',history,now).partnerMemory,'');
+  history.push(correction);
+  assert.match(recall().partnerMemory,/guitar/);
+  assert.doesNotMatch(recall().partnerMemory,/bass/);
+  correction.deleted=true;
+  assert.match(recall().partnerMemory,/bass/);
+  first.deleted=true;
+  assert.equal(recall().partnerMemory,'');
 });
 
 test('each partner gets only their own quick, everyday and developed examples on both models',()=>{
@@ -559,14 +629,14 @@ test('one structured post-call request returns bounded, attributed memories and 
     calls++;
     assert.match(body.input,/apologized/);
     assert.doesNotMatch(body.input,/unused/);
-    assert.deepEqual(body.text.format.schema.required,['memory','milestone','story','mood','bond']);
+    assert.deepEqual(body.text.format.schema.required,['memory','milestone','story','mood','bond','partnerFacts']);
     return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({
       memory:'They made up',milestone:'A'.repeat(300),story:'sketch',mood:'relieved',bond:'resolved'
     })}]}]});
   });
   const lines=[{who:'me',text:'I apologized.'},{who:'help',text:'unused'}];
   const result=await request('review',{person:'bella',lines,memoryOnly:true,continuity:true});
-  assert.deepEqual(await result.json(),{memory:'They made up',milestone:'A'.repeat(120),story:'sketch',mood:'relieved',bond:'resolved'});
+  assert.deepEqual(await result.json(),{memory:'They made up',milestone:'A'.repeat(120),story:'sketch',mood:'relieved',bond:'resolved',partnerFacts:[]});
   assert.equal(calls,1);
 });
 test('call memory skips drills and excludes coaching from the context',async t=>{

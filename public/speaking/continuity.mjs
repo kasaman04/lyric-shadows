@@ -32,6 +32,22 @@ function recall(calls){
   }
   return calls.slice().reverse().flatMap(r=>notes.get(r)||[]).join('\n');
 }
+// Resolve corrections from the original calls, so deleting a record also
+// retires its facts. A topic such as sister.job can outlive a short recap.
+function partnerMemory(calls){
+  const used=new Set();
+  let result='';
+  for(const r of calls){
+    if(!Array.isArray(r.partnerFacts))continue;
+    for(const fact of r.partnerFacts){
+      if(!fact?.topic||!fact.quote||used.has(fact.topic))continue;
+      used.add(fact.topic);
+      const entry=date(r.at)+' '+fact.topic+' — '+fact.quote+'\n';
+      if(result.length+entry.length<=1200)result+=entry;
+    }
+  }
+  return result.trim();
+}
 export function nextCall(id,history,now=Date.now()){
   const calls=history.filter(r=>r.person===id&&!r.deleted&&!r.demo&&Number.isFinite(r.at)&&
     (r.memory||r.milestone||r.story||r.lines?.some(l=>l.who==='me'))).sort((a,b)=>b.at-a.at);
@@ -66,5 +82,5 @@ export function nextCall(id,history,now=Date.now()){
   // for opening a screen. Previously spoken details override suggested beats.
   const beat=Math.floor(elapsed/4)+Math.floor(calls.filter(r=>r.story).length/2);
   const stage=trust>=12?3:trust>=5?2:trust>=1?1:0;
-  return {continuity:{mood,bond,stage,beat,gap,returning:!!calls.length},memory:recall(calls)};
+  return {continuity:{mood,bond,stage,beat,gap,returning:!!calls.length},memory:recall(calls),partnerMemory:partnerMemory(calls)};
 }

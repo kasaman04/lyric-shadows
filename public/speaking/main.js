@@ -218,6 +218,7 @@ async function remember(r){
     if(r.deleted)return;
     r.memory=data.memory;
     r.story=data.story;
+    r.partnerFacts=data.partnerFacts;
     r.milestone=data.milestone;
     r.mood=data.mood;
     r.bond=data.bond;

@@ -15,20 +15,21 @@ export function readDraft(response){
   const message=output.findLast(item=>item.type==='message'&&item.role==='assistant'&&item.phase!=='commentary');
   const text=message?.content?.filter(part=>part.type==='output_text').map(part=>part.text).join('').trim();
   if(!text)return null;
-  return {text:spokenTurn(text)};
+  const tag=/^\s*\[(quick|chat|recall|reflect)\]\s*/i.exec(text);
+  const spoken=spokenTurn(text.replace(/^(?:\s*\[(?:quick|chat|recall|reflect)\])+\s*/i,''));
+  return spoken?{text:spoken,pace:tag?.[1].toLowerCase()||'chat'}:null;
 }
 
-// Keep everyday exchanges intact. For a runaway paragraph, hand back the
-// conversation at a complete sentence instead of cutting off the speaker.
+// The answer to a follow-up can be in any sentence, including the last one.
 export function spokenTurn(text){
-  const line=text.replace(/\s+/g,' ').trim();
-  if(!Intl.Segmenter)return line;
-  const sentences=Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(line),s=>s.segment.trim());
-  if(sentences.length<=2)return line;
-  // A quick interjection can belong to the answer that follows.
-  const interjection=/^[^.!?]{1,14}[!?]+$/.test(sentences[0]);
-  const count=interjection&&!/[?]["”]?$/.test(sentences[1])?3:2;
-  return sentences.slice(0,count).join(' ');
+  return text.replace(/\s+/g,' ').trim();
+}
+
+// Timing is measured from releasing the mic. Don't add another wait
+// when preparing the draft already took longer than the intended pause.
+export function remainingPause(pace,elapsed){
+  const target={quick:400,chat:950,recall:1500,reflect:2200}[pace]||950;
+  return Math.max(0,target-elapsed);
 }
 
 export function voiceRequest(text,person){

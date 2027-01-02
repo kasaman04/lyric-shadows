@@ -2,7 +2,7 @@ import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
 import { captureJapanese,translateJapanese } from './japanese.js';
 import { bindHold } from './hold.mjs';
 import { ReplyLimit,excerpt,isLongReply,preview } from './reply-limit.mjs';
-import { draftRequest,readDraft,voiceRequest } from './consider.mjs';
+import { draftRequest,readDraft,voiceRequest,remainingPause } from './consider.mjs';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -315,7 +315,8 @@ export class Call {
     }
     if(!draft?.text)return this.draftFailed();
     // Include time already spent committing and composing the reply.
-    const delay=Math.max(0,950-(performance.now()-this.releasedAt));
+    const delay=remainingPause(draft.pace,performance.now()-this.releasedAt);
+    if(delay>0&&!this.jaJob)this.face(draft.pace==='reflect'||draft.pace==='recall'?'think':this.feelings.speaking(draft.text));
     this.speakTimer=setTimeout(()=>{
       if(!this.closed&&this.awaitingReply)this.send(voiceRequest(draft.text,this.p));
     },delay);
