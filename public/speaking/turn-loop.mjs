@@ -1,4 +1,5 @@
 import { turnWave } from './review-audio.mjs';
+import { trackBuffer,trackMedia } from './review-listening.mjs';
 
 // A transcript row can span several synthesis inputs or even two audio files.
 // Slice at sample boundaries so a late timer can't play the next speaker.
@@ -46,7 +47,10 @@ export function repeatBuffer(ctx,speech,rate){
 export function turnLoop(clips,groups,changed,failed,getContext,retry){
   let ctx,buffer,source,request,started,watch,media,url,row;
   let position=0,speed=1,running=false,native=false;
+  let stopListening;
   function stop(){
+    stopListening?.();
+    stopListening=null;
     clearTimeout(watch);
     request=null;
     if(source){
@@ -128,6 +132,7 @@ export function turnLoop(clips,groups,changed,failed,getContext,retry){
         media.currentTime=position;
         media.onerror=()=>recover(token);
         media.onpause=()=>{if(media.paused&&!media.error)pause()};
+        stopListening=trackMedia(media,{period:buffer.duration+1.5*speed,speech:buffer.duration});
         await media.play();
         return;
       }
@@ -139,6 +144,9 @@ export function turnLoop(clips,groups,changed,failed,getContext,retry){
       source=node;
       started=ctx.currentTime;
       node.start(0,position);
+      const initial=position;
+      stopListening=trackBuffer(()=>initial+(ctx.currentTime-started)*speed,speed,
+        {period:node.buffer.duration,speech:buffer.duration});
       // Some devices resolve resume() while the audio clock is still stopped.
       watch=setTimeout(()=>{if(ctx.currentTime===started)recover(token)},1500);
     }catch(error){recover(token,error)}

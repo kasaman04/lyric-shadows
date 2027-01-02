@@ -8,6 +8,7 @@
   let careAmount = 300, careSource = 'coins', chosenElement = 'fire', framePlayer = null, farewellTimer = null;
   let store, cacheKey, offset = 0, collector = null, writing = Promise.resolve();
   const pendingPlayback = new Map();
+  let listeningOnly = false;
   let persistenceError = null;
   const uid = () => crypto.randomUUID();
   const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -164,7 +165,15 @@
         events = events.filter(e => !expired.includes(e)).sort((a, b) => a.start - b.start);
         while (events.length) {
           const batch = events.slice(0, 200);
-          const value = await request('/listen', { events: batch.map(({ start, end, petId, source }) => ({ start, end, petId, source })) });
+          // A review may start before the first pet lookup on this device finishes.
+          if (!save && batch.some(event => event.awaitingPet)) {
+            await load();
+            if (!save) break;
+          }
+          const value = await request('/listen', { events: batch.map(({ start, end, petId, source, awaitingPet }) => {
+            const pet = awaitingPet && save?.pets.at(-1);
+            return { start, end, petId: pet && pet.bornAt <= start ? pet.id : petId, source };
+          }) });
           // Playback may extend a record while its earlier portion is in flight.
           // Acknowledge only the portion sent, preserving new seconds in every tab.
           for (const event of batch) if (collector?.id === event.id) collector.start = Math.max(collector.start, event.end);
@@ -185,6 +194,7 @@
     return flushTask;
   }
   function updateBadge() {
+    if (listeningOnly) return;
     const time = listening();
     document.querySelectorAll('[data-listening-time]').forEach(el => {
       const value = listened(time[el.dataset.listeningTime] || 0);
@@ -433,24 +443,36 @@
     window.visualViewport?.addEventListener('resize', schedule);
     update();
   }
-  async function initialize(id) {
+  async function initialize(id, options = {}) {
+    listeningOnly = !!options.listeningOnly;
     device = id; cacheKey = 'petState:' + id; save = local(cacheKey);
+    const early = [];
+    window.PetPlayback.configure({
+      deviceId: device,
+      petId: () => listeningOnly ? save?.pets.at(-1)?.id : current()?.id,
+      onCredit(event) {
+        if (listeningOnly && !save) event.awaitingPet = true;
+        if (store) record(event); else early.push(event);
+      }
+    });
     try { store = await openQueue(); } catch { store = await fallbackQueue(); }
-    window.PetPlayback.configure({ deviceId: device, petId: () => current()?.id, onCredit: record });
+    for (const event of early) record(event);
     // Playback must be queued locally even while the initial server read waits.
     await load();
-    const badge = document.createElement('button'); badge.id = 'petListeningBadge'; badge.className = 'pet-listening-badge'; badge.setAttribute('aria-label', '聴いた時間と育成を見る'); badge.addEventListener('click', open); document.body.appendChild(badge); updateBadge();
-    positionListeningBadge(badge);
-    new MutationObserver(updateBadge).observe(document.getElementById('app')||document.getElementById('practice')||document.body, { childList: true, subtree: true });
-    setInterval(updateBadge, 1000);
+    if (!listeningOnly) {
+      const badge = document.createElement('button'); badge.id = 'petListeningBadge'; badge.className = 'pet-listening-badge'; badge.setAttribute('aria-label', '聴いた時間と育成を見る'); badge.addEventListener('click', open); document.body.appendChild(badge); updateBadge();
+      positionListeningBadge(badge);
+      new MutationObserver(updateBadge).observe(document.getElementById('app')||document.getElementById('practice')||document.body, { childList: true, subtree: true });
+      setInterval(updateBadge, 1000);
+    }
     await flush();
     setInterval(flush, 15000);
     setInterval(() => { if (overlay) load(); }, 60000);
     window.addEventListener('online', () => flush().then(load));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flush().then(load); else { window.PetPlayback.flush(); collector = null; } });
-    if (location.hash === '#pet') open();
+    if (!listeningOnly && location.hash === '#pet') open();
   }
   function openCare() { open(); if (save && current() && !rules.ended(current()) && !current().needsStarter) showSheet('care'); }
   function openRecords() { open(); if (save) showSheet('records'); else load().then(() => { if (overlay && save) showSheet('records'); }); }
-  window.PetGame = { initialize, open, close, openCare, openRecords, prepareRefresh, getState: () => save, acceptState: accept, refresh: load };
+  window.PetGame = { initialize, open, close, openCare, openRecords, prepareRefresh, flush, getState: () => save, acceptState: accept, refresh: load };
 })();

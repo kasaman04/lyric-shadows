@@ -1,4 +1,5 @@
 import { spacedClip } from './review-audio.mjs';
+import { trackBuffer,trackMedia } from './review-listening.mjs';
 
 // Avoid relying on WAV Blob playback or a delayed play() on iOS.
 // Start Web Audio on the tap and decode the original MP3 directly.
@@ -9,6 +10,10 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
   let method=ios?'buffer':'media';
   let ctx,node,started,timer,media,url,upcoming,current,request;
   let part=-1,index=0,offset=0,rate=1,ended=false;
+  let stopListening;
+  function startListening(){
+    stopListening=node?trackBuffer(()=>Math.min(time(),current.buffer.duration),rate,current):trackMedia(media,current);
+  }
   function getContext(){
     if(!ctx||ctx.state==='closed')ctx=new AudioContext();
     return ctx;
@@ -39,6 +44,8 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
     }
   }
   function stop(){
+    stopListening?.();
+    stopListening=null;
     request=null;
     clearInterval(timer);
     if(node){
@@ -124,6 +131,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
         node.onended=()=>complete(token);
         started=ctx.currentTime;
         node.start(0,offset);
+        startListening();
         timer=setInterval(update,70);
       }else{
         media??=new Audio();
@@ -137,6 +145,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
         media.ontimeupdate=update;
         media.currentTime=offset;
         media.playbackRate=rate;
+        startListening();
         await media.play();
       }
     }catch{recover(token)}
@@ -160,6 +169,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
     },
     resume:start,pause,getContext,
     setRate(value){
+      stopListening?.();
       if(node){
         offset=time();
         started=ctx.currentTime;
@@ -167,6 +177,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
       }
       if(media)media.playbackRate=value;
       rate=value;
+      if(request&&current&&(node||media))startListening();
     },
     close:release
   };

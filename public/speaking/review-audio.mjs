@@ -38,7 +38,7 @@ export async function spacedClip(clip,group,next,decode=decodeClip,ctx){
   const buffer=ctx?.createBuffer(numberOfChannels,frames,sampleRate);
   const view=buffer?null:waveHeader(frames,numberOfChannels,sampleRate);
   const channels=Array.from({length:numberOfChannels},(_,i)=>audio.getChannelData(i));
-  const cues=[];
+  const cues=[],gaps=[];
   let from=0,padding=0;
   for(let i=0;i<group.length;i++){
     cues.push(clip.cues[i]+padding/sampleRate);
@@ -55,10 +55,13 @@ export async function spacedClip(clip,group,next,decode=decodeClip,ctx){
         view.setInt16(offset,Math.max(-32768,Math.min(32767,Math.round(samples[j]*32768))),true);
     }
     from=end;
-    if(changes[i])padding+=gap;
+    if(changes[i]){
+      gaps.push([(end+padding)/sampleRate,(end+padding+gap)/sampleRate]);
+      padding+=gap;
+    }
   }
-  if(buffer)return {buffer,cues};
-  return {blob:new Blob([view],{type:'audio/wav'}),cues};
+  if(buffer)return {buffer,cues,gaps};
+  return {blob:new Blob([view],{type:'audio/wav'}),cues,gaps};
 }
 
 function waveHeader(frames,numberOfChannels,sampleRate){

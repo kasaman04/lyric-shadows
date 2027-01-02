@@ -4,6 +4,7 @@ import { turnLoop } from './turn-loop.mjs';
 import { groupsFor } from './review-audio.mjs';
 import { dialoguePlayer } from './dialogue-player.mjs';
 import { reviewSession } from './review-session.mjs';
+import { connectReview,syncReview } from './review-listening.mjs';
 export { groupsFor };
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
@@ -274,6 +275,7 @@ export async function voiceCorrections(r,save,eleven){
 }
 
 function bindPlayer(clips,groups,label,finish){
+  connectReview();
   const pass=listenPass(finish);
   const bar=$('#editPlayer');
   bar.className='player';
@@ -307,7 +309,10 @@ function bindPlayer(clips,groups,label,finish){
     playing:showPlaying,highlight,notify:toast,
     finished(part){
       if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
-      else if(!pass.end()&&loop)play(targets[0]);
+      else{
+        syncReview();
+        if(!pass.end()&&loop)play(targets[0]);
+      }
     }
   });
   const repeat=turnLoop(clips,groups,showPlaying,()=>{
@@ -357,11 +362,12 @@ function bindPlayer(clips,groups,label,finish){
   function pause(){
     if(single)repeat.pause();
     else player.pause();
+    syncReview();
   }
   const toggle=()=>{
+    if(single?repeat.running:player.running)return pause();
     if(single)return repeat.toggle();
-    if(player.running)player.pause();
-    else if(selected<0||player.ended)play(targets[0]);
+    if(selected<0||player.ended)play(targets[0]);
     else player.resume();
   };
   const jump=row=>single?choose(row):play(targets.find(t=>t.row===row));
@@ -398,5 +404,6 @@ function bindPlayer(clips,groups,label,finish){
     repeat.close();
     player.close();
     session.close();
+    syncReview();
   };
 }
