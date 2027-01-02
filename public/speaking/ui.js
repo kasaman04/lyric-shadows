@@ -133,8 +133,29 @@ export async function records(method,key) {
   const db=await database;
   return new Promise((resolve,reject)=>{
     const tx=db.transaction('calls',method==='getAll'?'readonly':'readwrite');
-    const req=tx.objectStore('calls')[method](key);
-    tx.oncomplete=()=>resolve(req.result);
+    const store=tx.objectStore('calls');
     tx.onabort=()=>reject(tx.error);
+    if(method==='getAll'||method==='put'){
+      const req=store[method](key);
+      tx.oncomplete=()=>resolve(req.result);
+      return;
+    }
+    // Read and write in one transaction. A stale tab must not erase a bookmark
+    // or recreate a removed call when its audio or corrections finish.
+    const req=store.get(method==='delete'?key:key.id);
+    let changed=false;
+    req.onsuccess=()=>{
+      const stored=req.result;
+      if(method==='delete'){
+        if(stored?.saved)return;
+        store.delete(key);
+      }else if(method==='bookmark'&&stored){
+        store.put({...stored,saved:key.saved});
+      }else if(method==='update'&&stored){
+        store.put({...key,saved:!!stored.saved});
+      }else return;
+      changed=true;
+    };
+    tx.oncomplete=()=>resolve(changed);
   });
 }

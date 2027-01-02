@@ -1,5 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call,demoScenes } from './call.js';
+import { bindHistorySwipe } from './history-swipe.mjs';
 import { nextCall,priorReplies } from './continuity.mjs';
 import { goal,plays,done,progress,archived } from './progress.js';
 import { refreshConversation,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
@@ -60,9 +61,9 @@ const date=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',
 const writePrefs=()=>localStorage.setItem('speaking-options',JSON.stringify({...prefs,person:p.id}));
 try{config=await api('config')}catch(e){error=e.message}
 try{historyList=(await records('getAll')).sort((a,b)=>b.at-a.at)}catch{storage=false}
-async function save(r){
+async function save(r,initial=false){
   if(r.demo || r.deleted)return;
-  try{await records('put',r)}catch{storage=false;toast('保存できません。この画面を閉じると記録が消える場合があります。')}
+  try{await records(initial?'put':'update',r)}catch{storage=false;toast('保存できません。この画面を閉じると記録が消える場合があります。')}
 }
 function screen(html,keep=false){
   closeCorrections();
@@ -83,11 +84,14 @@ function finishPlay(r){
   toast(`${goal}回の復習が終わりました。「完了済み」から聞き直せます。`);
   return true;
 }
+bindHistorySwipe(root);
 function historyEntry(r){
   const partner=person(r.person);
   const label=archived(r)?'復習完了':r.editClips?.length?'会話 '+progress(r):'';
-  return `<div class="history-row"><button class="entry" data-do="open" data-id="${esc(r.id)}">${avatar(partner)}<span><strong>${partner.name}　${clock(r.duration)}</strong><small>${date(r.at)}${label?' ・ '+label:''}</small></span>${icon('right')}</button>
-    <button class="ib" data-do="save" data-record="${esc(r.id)}" aria-label="保存済み" aria-pressed="${!!r.saved}">${icon('save')}</button></div>`;
+  return `<div class="history-row">
+    ${r.saved?'':`<button class="history-delete danger" data-do="delete" data-delete-id="${esc(r.id)}">${icon('bin')}削除</button>`}
+    <div class="history-front"><button class="entry" data-do="open" data-id="${esc(r.id)}">${avatar(partner)}<span><strong>${partner.name}　${clock(r.duration)}</strong><small>${date(r.at)}${label?' ・ '+label:''}</small></span>${icon('right')}</button>
+    <button class="ib" data-do="save" data-record="${esc(r.id)}" aria-label="保存済み" aria-pressed="${!!r.saved}">${icon('save')}</button></div></div>`;
 }
 function home(which=tab,keep=false){
   current=null;
@@ -105,7 +109,7 @@ function home(which=tab,keep=false){
       <div class="version" role="status"></div></div>`:
     `<div class="row"><h1>これまでの会話</h1><button data-do="filter" aria-pressed="${savedOnly}" class="pill">${icon('save')} 保存済み</button></div>
     ${rows.map(historyEntry).join('')||(finished.length?`<p class="accent">${icon('check')} すべての会話を復習しました</p>`:`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから会話を確認できます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`)}
-    ${finished.length?`<details class="completed"><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
+    ${finished.length?`<details class="completed" ${keep&&$('.completed')?.open?'open':''}><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
     <p class="mutedtext">このブラウザに保存されます。サイトデータを消すと履歴も削除されます。</p>`}`,keep);
   if(chat){
     showVersion();
@@ -210,7 +214,7 @@ function start(demo){
     if(!r.lines.some(line=>line.who==='me'||line.who==='partner')){home('chat');toast('復習する発言はまだありません。');return}
     r.id=crypto.randomUUID();
     historyList.unshift(r);
-    save(r);
+    save(r,true);
     summary(r);
     remember(r);
     correct(r,save,refreshCorrections);
@@ -240,7 +244,7 @@ function refreshCorrections(r){
 function summary(r){
   current=r;
   const partner=person(r.person);
-  screen(header('通話の振り返り',r.demo?'chat':'list',r.demo?'':ib('delete','bin','記録を削除'))+`
+  screen(header('通話の振り返り',r.demo?'chat':'list',r.demo||r.saved?'':ib('delete','bin','記録を削除'))+`
     <section class="hero"><img src="${image(partner,'smile')}" alt=""><div><small>${r.demo?'画面デモ':date(r.at)}</small>
       <h1>${partner.name}</h1>${icon('phone')} ${clock(r.duration)}</div></section>
     <h2>今回の会話</h2>
@@ -290,22 +294,47 @@ document.addEventListener('click',async e=>{
     case 'open':summary(historyList.find(r=>r.id===id));break;
     case 'correct':correct(current,save,refreshCorrections);break;
     case 'editGenerate':voiceCorrections(current,save,config.eleven);break;
-    case 'delete':modal('この通話を削除しますか？','<p>文字起こし、添削、作成した音声と、この通話から作った相手の記憶を削除します。</p><button class="primary danger" data-do="remove">削除する</button>');break;
+    case 'delete':{
+      const r=btn.hasAttribute('data-delete-id')?historyList.find(item=>item.id===btn.dataset.deleteId):current;
+      if(!r||r.demo||r.deleted||r.saved)return;
+      modal('この通話を削除しますか？',`<p><strong>${esc(person(r.person).name)}　${date(r.at)}（${clock(r.duration)}）</strong></p>
+        <p>文字起こし、添削、作成した音声と、この通話から作った相手の記憶を削除します。</p>
+        <button class="primary danger" data-do="remove" data-delete-id="${esc(r.id)}">削除する</button>
+        <button class="link" data-do="close">キャンセル</button>`);
+      break;
+    }
     case 'remove':{
-      const r=current;
+      const r=historyList.find(item=>item.id===btn.dataset.deleteId);
+      if(!r||r.demo||r.deleted||r.saved)return;
+      let removed;
+      try{removed=await records('delete',r.id)}catch{toast('削除できませんでした。');return}
+      if(!removed){
+        r.saved=true;
+        if(current===r)summary(r);
+        else if($('.history-row'))home('list',true);
+        toast('保存済みのため削除できません。');
+        return;
+      }
       r.deleted=true;
       cancelCorrections(r);
-      try{await records('delete',r.id)}catch{r.deleted=false;toast('削除できませんでした。');return}
-      historyList=historyList.filter(x=>x!==r);home('list');break;
+      historyList=historyList.filter(x=>x!==r);
+      if(current===r)home('list');
+      else if($('.history-row'))home('list',true);
+      break;
     }
     case 'save':{
       const r=historyList.find(item=>item.id===btn.dataset.record);
-      if(!r)return;
-      r.saved=!r.saved;
-      save(r);
+      if(!r||r.deleted)return;
+      const saved=!r.saved;
+      btn.disabled=true;
+      try{
+        if(!await records('bookmark',{id:r.id,saved})){toast('この通話が見つかりません。');return}
+      }catch{toast('保存状態を変更できませんでした。');return}
+      finally{btn.disabled=false}
+      r.saved=saved;
       toast(r.saved?'保存済みに追加しました':'保存済みから外しました');
-      if(savedOnly)home('list',true);
-      else btn.setAttribute('aria-pressed',String(r.saved));
+      if(current===r)summary(r);
+      else if($('.history-row'))home('list',true);
       break;
     }
   }
