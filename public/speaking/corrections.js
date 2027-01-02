@@ -275,14 +275,21 @@ function bindPlayer(clips,groups,label,finish){
   const pass=listenPass(finish);
   const bar=$('#editPlayer');
   bar.className='player';
-  bar.innerHTML=`<div class="play-count" aria-live="polite">${label}</div><div class="row"><button data-do="editRate">1×</button>${ib('editPrev','prev','前の発言')}${ib('editPlay','play','再生・一時停止')}${ib('editNext','next','次の発言')}${ib('editLoop','loop','リピート')}</div>`;
+  bar.innerHTML=`<div class="loop-options">
+    <span class="play-count" aria-live="polite">${label}</span>
+    <button data-do="editLoop">${icon('loop')}全体リピート <span></span></button>
+  </div>
+  <div class="turn-loop" hidden><span>この発言だけ・1.5秒間隔</span><button type="button" data-do="exitTurn">全体に戻る</button></div>
+  <div class="row"><button data-do="editRate">1×</button>${ib('editPrev','prev','前の発言')}${ib('editPlay','play','再生・一時停止')}${ib('editNext','next','次の発言')}
+    <button data-do="editTurn">${icon('loop')}<span>1発言</span></button>
+  </div>`;
   const audio=new Audio();
   const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,time:clips[n].cues[j]})));
   const cards=[...document.querySelectorAll('[data-turn]')];
   const playButton=bar.querySelector('[data-do=editPlay]');
   const loopButton=bar.querySelector('[data-do=editLoop]');
-  const count=bar.querySelector('.play-count');
-  count.insertAdjacentHTML('afterend','<div class="turn-loop" hidden><span>この発言だけ・1.5秒間隔</span><button type="button" data-do="exitTurn">全体に戻る</button></div>');
+  const turnButton=bar.querySelector('[data-do=editTurn]');
+  const options=bar.querySelector('.loop-options');
   const indicator=bar.querySelector('.turn-loop');
   const rates=[1,1.25,.75,.9];
   let part=-1,selected=-1,url,loop=false,rate=0;
@@ -294,10 +301,12 @@ function bindPlayer(clips,groups,label,finish){
   });
   function mode(on){
     single=on;
-    count.hidden=on;
+    options.hidden=on;
     indicator.hidden=!on;
-    loopButton.setAttribute('aria-pressed',String(on||loop));
-    loopButton.setAttribute('aria-label',on?'発言のリピートを解除':'会話全体をリピート');
+    loopButton.setAttribute('aria-pressed',String(loop));
+    loopButton.querySelector('span').textContent=loop?'ON':'OFF';
+    turnButton.setAttribute('aria-pressed',String(on));
+    turnButton.setAttribute('aria-label',on?'この発言を最初からリピート':'今の発言だけを1.5秒間隔でリピート');
   }
   function choose(row){
     audio.pause();
@@ -367,6 +376,8 @@ function bindPlayer(clips,groups,label,finish){
     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}};
   });
   playButton.onclick=toggle;
+  // Re-tapping restarts the highlighted turn without leaving single-turn mode.
+  turnButton.onclick=()=>choose(selected<0?targets[0].row:selected);
   $('[data-do=editNext]').onclick=()=>jump(targets.find(t=>t.row>selected)?.row??targets[0].row);
   $('[data-do=editPrev]').onclick=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
   $('[data-do=editRate]').onclick=e=>{
@@ -376,9 +387,9 @@ function bindPlayer(clips,groups,label,finish){
     e.currentTarget.textContent=rates[rate]+'×';
   };
   loopButton.onclick=()=>{
-    if(single)return exitTurn();
     loop=!loop;
     mode(false);
+    if(loop&&audio.ended)play(targets[0]);
   };
   bar.querySelector('[data-do=exitTurn]').onclick=exitTurn;
   const pause=()=>single?repeat.pause():audio.pause();

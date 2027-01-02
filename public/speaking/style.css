@@ -262,9 +262,14 @@ summary{cursor:pointer}
 #editPlayer.player{background:#253851;box-shadow:0 4px 20px #08122599;border-radius:20px;padding:10px 14px}
 #editPlayer [data-do=editPlay]{background:var(--accent);color:var(--bg);width:52px;height:52px}
 #editPlayer .row{gap:2px}
-#editPlayer .turn-loop:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;font-size:clamp(12px,3.5vw,14px);color:var(--accent);font-weight:650}
-#editPlayer [data-do=exitTurn]{font-size:inherit;min-height:34px;border-radius:17px;padding:0 10px;background:#87f3cb20;color:var(--accent)}
-#editPlayer [data-do=editLoop][aria-pressed=true]{background:#87f3cb20;color:var(--accent)}
+#editPlayer :is(.loop-options,.turn-loop){display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;font-size:clamp(12px,3.5vw,14px);color:var(--accent);font-weight:650}
+#editPlayer .play-count{margin:0 0 0 5px}
+#editPlayer :is([data-do=exitTurn],[data-do=editLoop]){display:flex;align-items:center;gap:5px;font-size:inherit;min-height:36px;border-radius:18px;padding:0 10px;background:#87f3cb18;color:var(--accent)}
+#editPlayer [data-do=editLoop] svg{width:16px;height:16px}
+#editPlayer [data-do=editLoop][aria-pressed=false]{background:#ffffff0d;color:#d1dbec}
+#editPlayer [data-do=editTurn]{display:grid;place-content:center;justify-items:center;gap:2px;border-radius:14px;font-size:11px;font-weight:650}
+#editPlayer :is([data-do=editTurn],[data-do=editRate]){width:48px;height:48px}
+#editPlayer [aria-pressed=true]{background:#87f3cb20;color:var(--accent);box-shadow:inset 0 0 0 1px #87f3cb70}
 @media(max-height:660px){
   .review .hero>div{padding-block:9px}
   .review .hero h1{font-size:24px;margin:2px 0}
