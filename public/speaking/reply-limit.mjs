@@ -1,7 +1,9 @@
 // The model aims for a single exchange. Use actual pauses for overruns.
 // Scale wall time for the chosen voice speed, including the slow setting.
-const MAX_MS=6800;
-const MAX_WORDS=14;
+// Leave room for both halves of a typical 12–16 word exchange. Only the
+// direct (unreviewed) stream needs an emergency cutoff.
+const MAX_MS=9000;
+const MAX_WORDS=20;
 const split=text=>text.trim().replace(/—(?=\S)/g,'— ').split(/\s+/);
 export function isLongReply(text){
   return split(text).length>MAX_WORDS;
@@ -65,9 +67,9 @@ export class ReplyLimit {
     if(!this.heard||++this.quiet<5||!isLongReply(text))return;
     const elapsed=this.now()-this.started;
     const normalMs=elapsed*this.speed;
-    if(normalMs<1600)return;
+    if(normalMs<3600)return;
     const end=boundary(split(text),estimate(elapsed,this.speed));
-    if(end||normalMs>=4000)this.finish();
+    if(end||normalMs>=6800)this.finish();
   }
   finish(){
     const stop=this.stop;
