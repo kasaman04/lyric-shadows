@@ -87,10 +87,12 @@ function finishPlay(r){
 bindHistorySwipe(root);
 function historyEntry(r){
   const partner=person(r.person);
+  const replay=archived(r)&&r.editClips?.length;
   const label=archived(r)?'復習完了':r.editClips?.length?'会話 '+progress(r):'';
   return `<div class="history-row">
     ${r.saved?'':`<button class="history-delete danger" data-do="delete" data-delete-id="${esc(r.id)}">${icon('bin')}削除</button>`}
-    <div class="history-front"><button class="entry" data-do="open" data-id="${esc(r.id)}">${avatar(partner)}<span><strong>${partner.name}　${clock(r.duration)}</strong><small>${date(r.at)}${label?' ・ '+label:''}</small></span>${icon('right')}</button>
+    <div class="history-front${replay?' replayable':''}"><button class="entry" data-do="open" data-id="${esc(r.id)}">${avatar(partner)}<span><strong>${partner.name}　${clock(r.duration)}</strong><small>${date(r.at)}${label?' ・ '+label:''}</small></span>${replay?'':icon('right')}</button>
+    ${replay?`<button class="ib replay" data-do="replay" data-replay-id="${esc(r.id)}" aria-label="${partner.name}との会話をもう一度再生">${icon('play')}</button>`:''}
     <button class="ib" data-do="save" data-record="${esc(r.id)}" aria-label="保存済み" aria-pressed="${!!r.saved}">${icon('save')}</button></div></div>`;
 }
 function home(which=tab,keep=false){
@@ -109,7 +111,7 @@ function home(which=tab,keep=false){
       <div class="version" role="status"></div></div>`:
     `<div class="row"><h1>これまでの会話</h1><button data-do="filter" aria-pressed="${savedOnly}" class="pill">${icon('save')} 保存済み</button></div>
     ${rows.map(historyEntry).join('')||(finished.length?`<p class="accent">${icon('check')} すべての会話を復習しました</p>`:`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから会話を確認できます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`)}
-    ${finished.length?`<details class="completed" ${keep&&$('.completed')?.open?'open':''}><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
+    ${finished.length?`<details class="completed" ${keep&&$('.completed')?.open===false?'':'open'}><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
     <p class="mutedtext">このブラウザに保存されます。サイトデータを消すと履歴も削除されます。</p>`}`,keep);
   if(chat){
     showVersion();
@@ -292,6 +294,14 @@ document.addEventListener('click',async e=>{
     case 'prepare':prepare();break;
     case 'start':case 'demo':start(a==='demo');break;
     case 'open':summary(historyList.find(r=>r.id===id));break;
+    case 'replay':{
+      const r=historyList.find(item=>item.id===btn.dataset.replayId);
+      if(!r||r.deleted)return;
+      summary(r);
+      // Start in this tap so mobile audio is unlocked. Opening the text alone stays silent.
+      $('#editPlayer [data-do=editPlay]')?.click();
+      break;
+    }
     case 'correct':correct(current,save,refreshCorrections);break;
     case 'editGenerate':voiceCorrections(current,save,config.eleven);break;
     case 'delete':{

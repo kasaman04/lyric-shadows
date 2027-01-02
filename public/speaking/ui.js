@@ -132,10 +132,11 @@ export async function records(method,key) {
   });
   const db=await database;
   return new Promise((resolve,reject)=>{
-    const tx=db.transaction('calls',method==='getAll'?'readonly':'readwrite');
+    const read=method==='getAll'||method==='get';
+    const tx=db.transaction('calls',read?'readonly':'readwrite');
     const store=tx.objectStore('calls');
     tx.onabort=()=>reject(tx.error);
-    if(method==='getAll'||method==='put'){
+    if(read||method==='put'){
       const req=store[method](key);
       tx.oncomplete=()=>resolve(req.result);
       return;

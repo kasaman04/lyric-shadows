@@ -1,4 +1,4 @@
-import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
+import { $,api,esc,icon,ib,clock,toast,avatar,records } from './ui.js';
 import { progress,listenPass } from './progress.js';
 import { turnLoop } from './turn-loop.mjs';
 import { groupsFor,playbackClips } from './review-audio.mjs';
@@ -233,7 +233,13 @@ function renderAudio(r,eleven){
     const clips=updated&&!r.originalTyler?r.editClips.map((clip,i)=>r.tylerUpdates[i]||clip):r.editClips;
     dispose?.();
     $('.edited-talk .active')?.classList.remove('active');
-    dispose=bindPlayer(playbackClips(clips),groups,progress(r),finish);
+    const reload=async index=>{
+      const stored=await records('get',r.id);
+      if(active!==r||r.deleted)return;
+      // Reopen exactly the selected voice, including Tyler's alternate recording.
+      return clips[index]===r.editClips[index]?stored?.editClips?.[index]:stored?.tylerUpdates?.[index];
+    };
+    dispose=bindPlayer(playbackClips(clips,reload),groups,progress(r),finish);
     return;
   }
   if(!r.demo&&!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}

@@ -25,12 +25,23 @@ export function groupsFor(edits,excluded=[]){
 // A review can span several files. Keep the compressed bytes for this player
 // only, even when saving the play count replaces the underlying IndexedDB row.
 // decodeAudioData takes ownership of its input, so give it a fresh copy.
-export function playbackClips(clips){
-  return clips.map(clip=>{
+export function playbackClips(clips,reload){
+  return clips.map((clip,index)=>{
     let bytes;
+    async function read(){
+      try{
+        const data=await clip.blob.arrayBuffer();
+        if(data.byteLength||!reload)return data;
+      }catch(error){if(!reload)throw error}
+      // A newly opened player may still have a handle from before the last
+      // count update. Retry once from local storage, never regenerate audio.
+      const fresh=await reload(index);
+      if(!fresh?.blob||fresh.cues?.length!==clip.cues.length)throw Error('Review audio unavailable');
+      return fresh.blob.arrayBuffer();
+    }
     return {...clip,
       async readBytes(){
-        bytes??=await clip.blob.arrayBuffer();
+        bytes??=await read();
         return bytes.slice(0);
       },
       get blob(){

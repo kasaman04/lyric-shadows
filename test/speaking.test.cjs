@@ -74,6 +74,22 @@ test('whole-dialogue audio inserts 700 ms only at speaker changes and shifts cue
   assert.deepEqual([...(await spacedClip(clip,same,null,decode,ctx)).buffer.getChannelData(0)],[...samples]);
 });
 
+test('reopening completed audio retries the matching local clip after a stale or empty read',async()=>{
+  const {playbackClips,clipBytes}=await import('../public/speaking/review-audio.mjs');
+  const stale={cues:[0],blob:{async arrayBuffer(){throw Error('Expired reference')}}};
+  const empty={cues:[0],blob:new Blob([])};
+  const loads=[];
+  const clips=playbackClips([stale,empty],async index=>{
+    loads.push(index);
+    return {cues:[0],blob:new Blob([Uint8Array.of(index+1)])};
+  });
+  for(const index of [1,0,0,1]){
+    assert.equal(new Uint8Array(await clipBytes(clips[index]))[0],index+1);
+  }
+  assert.deepEqual(loads,[1,0]);
+  await assert.rejects(clipBytes(playbackClips([stale],async()=>undefined)[0]),/unavailable/);
+});
+
 test('replaying a multi-file review needs no second read of saved audio',async t=>{
   const {dialoguePlayer}=await import('../public/speaking/dialogue-player.mjs');
   const {playbackClips,clipBytes}=await import('../public/speaking/review-audio.mjs');
