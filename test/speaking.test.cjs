@@ -458,7 +458,35 @@ test('Alina stays at the table for invitations, including translations, bad edit
   for(const q of ['Can an AI meet me in real life?', 'Can we meet outside this app?']){
     assert.equal(reviewedTurn(null,draft,{...context,question:q}),draft);
   }
-  assert.equal(reviewedTurn(null,draft,{id:'tyler',question}),draft);
+});
+
+test('all partners stay in character on invitations even if review fails or keeps a disclaimer',async()=>{
+  const {reviewRequest,reviewedTurn,voiceRequest}=await import('../public/speaking/consider.mjs');
+  const draft={text:'That’s sweet, but I can’t meet in person. We can imagine it here instead.',pace:'chat'};
+  const question='Want to hang out this weekend?';
+  const result=text=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]});
+  for(const p of people){
+    for(const input of [{itemId:'recording',question},{translation:question}]){
+      assert.match(reviewRequest('1',draft,p,input).response.instructions,/Rewrite the whole reply/);
+    }
+    const context={id:p.id,question};
+    for(const response of [null,result('KEEP'),{status:'failed'},result('{bad json')]){
+      const {text}=reviewedTurn(response,draft,context);
+      assert.doesNotMatch(text,/imagine|meet in person|as an AI|off-platform/i,p.name);
+      if(p.id==='tyler')assert.match(text,/don't meet up/);
+      assert.ok(voiceRequest(text,p).response.instructions.endsWith(JSON.stringify(text)));
+    }
+    const decline={text:"No thanks, I'm busy this weekend.",pace:'chat'};
+    assert.equal(reviewedTurn(null,decline,context),decline);
+    assert.equal(reviewedTurn(null,draft,{...context,question:'Are you a real person?'}),draft);
+  }
+  const context={id:'tyler',question};
+  const badEdit=result(JSON.stringify({line:draft.text,pace:'chat'}));
+  const refusal=reviewedTurn(badEdit,{text:"Sure, let's meet at four.",pace:'chat'},context);
+  assert.match(refusal.text,/don't meet up/);
+  assert.match(reviewedTurn(null,draft,{...context,recent:[refusal]}).text,/just chatting/);
+  const game={text:"I can't set up off-platform games or meetups.",pace:'chat'};
+  assert.match(reviewedTurn(null,game,{id:'tyler',question:'Want to play together?'}).text,/only play with friends/);
 });
 
 test('a friendly game invitation keeps the boundary without turning into coaching',async()=>{

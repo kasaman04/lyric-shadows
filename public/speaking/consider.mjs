@@ -122,13 +122,22 @@ function dropsArtist(original,edit,{question,card}){
   return false;
 }
 
+const playTogether=/\b(?:play (?:\w+ )?together|play with (?:me|you)|team up|queue up|we (?:can|could|should) play)\b/i;
+
 // Last resort for an invitation if the review failed or returned the same
 // disclaimer. Never turn a refusal into an acceptance or invent an appointment.
 function sceneTurn(selected,draft,{id,question='',recent=[]}){
-  if(!id||id==='tyler'||outsideScene(question)||!breaksScene(selected.text))return selected;
-  if(!breaksScene(draft.text))return draft;
+  if(!id||outsideScene(question)||!breaksScene(selected.text))return selected;
+  if(id!=='tyler'&&!breaksScene(draft.text))return draft;
   const invite=/\b(?:meet(?: up)?|hang out|go out|go somewhere|go for|grab|have dinner|have lunch|join me|come with me|take you out|after (?:work|your shift)|free (?:tonight|tomorrow|later))\b/i;
-  if(!invite.test(question)&&!(invite.test(selected.text)&&/\b(?:imagine|pretend|role[- ]?play)\b/i.test(selected.text)))return selected;
+  const meeting=invite.test(question)||(invite.test(selected.text)&&/\b(?:imagine|pretend|role[- ]?play)\b/i.test(selected.text));
+  if(id==='tyler'){
+    // Don't restore a draft that may have agreed to private contact.
+    if(!meeting&&!playTogether.test(question))return selected;
+    const line=meeting?"Nah, I don't meet up with people from random chats.":"Nah, I only play with friends I know from school.";
+    return {text:recent.some(l=>l.text===line)?"I'm good just chatting here, dude.":line,pace:'quick'};
+  }
+  if(!meeting)return selected;
   const options=id==='alina'
     ? ["You mean after my shift? I usually finish pretty late.", "Oh, you want to see me on my day off?", "I wasn't expecting that. What did you have in mind?"]
     : ["What did you have in mind?", "Let me think about that for a second."];
@@ -143,7 +152,7 @@ function sceneTurn(selected,draft,{id,question='',recent=[]}){
 // In a casual game invitation the brief boundary *is* the answer. Preserve
 // that sentence, without the unrelated coaching pitch that sometimes follows.
 function gameInvitation(turn,{id,question}){
-  if(id!=='tyler'||!/\b(?:play (?:\w+ )?together|play with (?:me|you)|team up|queue up|we (?:can|could|should) play)\b/i.test(question||'')||
+  if(id!=='tyler'||!playTogether.test(question||'')||
     /\b(?:how|why|what|which|tell|explain|tips|advice|need|help)\b/i.test(question)||!Intl.Segmenter)return turn;
   const parts=Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(turn.text),v=>v.segment.trim());
   const index=parts.findIndex(line=>/\b(?:i (?:can['’]t|cannot|don['’]t)|no shot i can|can['’]t|i (?:stick to|keep it))\b/i.test(line)&&
