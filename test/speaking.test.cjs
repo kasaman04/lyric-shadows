@@ -223,6 +223,34 @@ test('monologues stop at a late break or a hard ceiling and the next reply start
   assert.equal(excerpt(prefix+' '+long,12000),prefix);
 });
 
+test('speaking page keeps its loaded version and exposes the current build via HEAD',async t=>{
+  const previous=process.env.RENDER_GIT_COMMIT;
+  t.after(()=>{
+    if(previous===undefined)delete process.env.RENDER_GIT_COMMIT;
+    else process.env.RENDER_GIT_COMMIT=previous;
+  });
+  const app=express();
+  app.get(/^\/speaking\/(?:index\.html)?$/,require('../lib/speaking-page'));
+  const server=await new Promise(resolve=>{
+    const s=app.listen(0,'127.0.0.1',()=>resolve(s));
+  });
+  t.after(()=>server.close());
+  const url='http://127.0.0.1:'+server.address().port+'/speaking/';
+  process.env.RENDER_GIT_COMMIT='abcd1234'.repeat(5);
+  const page=await fetch(url);
+  assert.equal(page.headers.get('cache-control'),'no-store');
+  assert.equal(page.headers.get('x-speaking-version'),'abcd1234');
+  assert.match(await page.text(),/data-version="abcd1234"/);
+  process.env.RENDER_GIT_COMMIT='ef567890'.repeat(5);
+  const check=await fetch(url,{method:'HEAD'});
+  assert.equal(check.headers.get('x-speaking-version'),'ef567890');
+  assert.equal(await check.text(),'');
+  delete process.env.RENDER_GIT_COMMIT;
+  const local=await fetch(url+'index.html');
+  assert.match(local.headers.get('x-speaking-version'),/^[0-9a-f]{8}$/);
+  assert.ok((await local.text()).includes('data-version="'+local.headers.get('x-speaking-version')+'"'));
+});
+
 test('each partner gets only their own quick, everyday and developed examples on both models',()=>{
   const {lives}=require('../lib/speaking-life');
   for(const p of people){

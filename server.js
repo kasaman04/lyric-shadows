@@ -26,6 +26,7 @@ const SUPABASE_PREFS_TABLE = 'user_phrase_preferences';
 
 app.use(express.json({ limit: '256kb' }));
 app.use('/api/speaking', require('./lib/speaking').router());
+app.get(/^\/speaking\/(?:index\.html)?$/, require('./lib/speaking-page'));
 app.get(['/voice-practice.html', '/sentence-game.html'], (req, res) => res.redirect(302, '/'));
 app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders(res, file) {

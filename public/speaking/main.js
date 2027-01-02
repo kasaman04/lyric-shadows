@@ -7,6 +7,39 @@ import { mobile,enroll,revoke } from './ui.js';
 
 const cast=await fetch('cast.json',{cache:'no-cache'}).then(r=>r.json());
 const person=id=>cast.find(p=>p.id===id)||cast[2];
+const version=document.documentElement.dataset.version;
+let versionState=version?'最新版':'確認できません';
+let checkingVersion=false;
+let lastVersionCheck=Date.now();
+function showVersion(){
+  const label=$('.launch .version');
+  if(!label)return;
+  label.textContent='バージョン '+(version?version+' ・ ':'')+versionState;
+  if(versionState==='更新あり'){
+    const reload=document.createElement('button');
+    reload.textContent='再読み込み';
+    reload.onclick=()=>location.reload();
+    label.append(reload);
+  }
+}
+async function checkVersion(){
+  if(!version||checkingVersion||document.hidden||!$('.launch .version'))return;
+  checkingVersion=true;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+    const response=await fetch('/speaking/',{method:'HEAD',cache:'no-store',signal:controller.signal});
+    const latest=response.headers.get('X-Speaking-Version');
+    if(!response.ok||!latest)throw Error();
+    versionState=latest===version?'最新版':'更新あり';
+  }catch{versionState='確認できません'}
+  finally{clearTimeout(timer);lastVersionCheck=Date.now();checkingVersion=false;showVersion()}
+}
+document.addEventListener('visibilitychange',checkVersion);
+window.addEventListener('pageshow',event=>{if(event.persisted)checkVersion()});
+window.addEventListener('online',checkVersion);
+const versionInterval=5*60*1000;
+setInterval(checkVersion,versionInterval);
 let config={},error='',historyList=[],storage=true;
 let prefs=JSON.parse(localStorage.getItem('speaking-options')||'{}');
 // Older versions stored the standard voice even when only changing hint timing.
@@ -61,11 +94,16 @@ function home(which=tab,keep=false){
     ${chat?`<h1>今日は誰と話す？</h1>
       <div class="grid">${cast.map(c=>`<button class="card" data-do="pick" data-id="${c.id}" aria-pressed="${c===p}"><img src="${image(c)}" alt=""><span>${c.name}<small>${c.role}</small></span><b>${icon('check')}</b></button>`).join('')}</div>
       <div class="launch"><button class="primary" data-do="prepare">${icon('phone')} ${p.name}と話す</button>
-      <button class="link" data-do="demo">無料の画面デモを見る</button></div>`:
+      <button class="link" data-do="demo">無料の画面デモを見る</button>
+      <div class="version" role="status"></div></div>`:
     `<div class="row"><h1>これまでの会話</h1><button data-do="filter" aria-pressed="${savedOnly}" class="pill">${icon('save')} 保存済み</button></div>
     ${rows.map(historyEntry).join('')||(finished.length?`<p class="accent">${icon('check')} すべての会話を復習しました</p>`:`<section class="empty">${icon('book')}<h2>${savedOnly?'保存した会話はありません':'まだ復習はありません'}</h2><p>通話後、ここから会話を確認できます。</p><button class="pill" data-do="chat">相手を選ぶ</button></section>`)}
     ${finished.length?`<details class="completed"><summary>完了済み（${finished.length}）</summary>${finished.map(historyEntry).join('')}</details>`:''}
     <p class="mutedtext">このブラウザに保存されます。サイトデータを消すと履歴も削除されます。</p>`}`,keep);
+  if(chat){
+    showVersion();
+    if(Date.now()-lastVersionCheck>versionInterval)checkVersion();
+  }
 }
 function select(key,label,options,value){
   return `<label>${label}<select id="${key}">${options.map(([v,name])=>`<option value="${v}" ${v===value?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`;

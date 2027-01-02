@@ -280,16 +280,20 @@ summary{cursor:pointer}
 #app:has(>.grid){padding-bottom:max(6px,env(safe-area-inset-bottom))}
 .grid+.launch .primary{margin-top:14px}
 .grid+.launch .link{margin-top:0}
-@media(max-height:820px){
+.launch .version{text-align:center;font-size:12px;line-height:20px;color:var(--muted);letter-spacing:.02em}
+.launch .version button{min-height:36px;padding:0 7px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-height:960px){
   .grid{row-gap:8px}
   .grid .card>span{font-size:16px;padding:4px 1px 6px}
   .grid .card small{margin-top:2px;font-size:11px}
-  .grid .card>img{height:clamp(64px,calc((100dvh - 452px)/4),94px)}
+  .grid .card>img{height:clamp(60px,calc((100dvh - 500px)/4),115px)}
   h1:has(+.grid){font-size:20px;margin:10px 0}
 }
-@media(max-height:710px){
+@media(max-height:740px){
   h1:has(+.grid){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .grid{margin-top:12px}
+  .grid .card>img{height:clamp(54px,calc((100dvh - 434px)/4),78px)}
+  .grid .card[data-id=tyler]>img{object-position:50% 35%}
   .grid+.launch .primary{margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
