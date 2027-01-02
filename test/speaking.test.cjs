@@ -45,6 +45,54 @@ test('whole-dialogue audio inserts 700 ms only at speaker changes and shifts cue
   assert.equal((await spacedClip(clip,group,{who:'me'},decode)).blob.size,spaced.blob.size);
   const same=group.map(t=>({...t,who:'me'}));
   assert.equal(await spacedClip(clip,same,same[0]),clip);
+  const ctx={createBuffer(channels,size){
+    const arrays=Array.from({length:channels},()=>new Float32Array(size));
+    return {getChannelData:c=>arrays[c]};
+  }};
+  const direct=await spacedClip(clip,group,undefined,decode,ctx);
+  assert.equal(direct.blob,undefined);
+  assert.deepEqual(direct.cues,spaced.cues);
+  assert.deepEqual([...direct.buffer.getChannelData(0)],[.25,.25,.5,.5,...silence,-.5,-.5,...silence,1,1]);
+  assert.deepEqual([...(await spacedClip(clip,same,null,decode,ctx)).buffer.getChannelData(0)],[...samples]);
+});
+
+test('iPhone review unlocks on tap, ignores paused decodes and resumes at the saved position',async t=>{
+  const {dialoguePlayer}=await import('../public/speaking/dialogue-player.mjs');
+  const events=[];
+  let context,resolveDecode;
+  const decoding=new Promise(resolve=>{resolveDecode=resolve});
+  class Context {
+    constructor(){context=this;this.currentTime=0}
+    async resume(){events.push('resume');this.state='running'}
+    decodeAudioData(){events.push('decode');return decoding}
+    createBufferSource(){return {
+      playbackRate:{},connect(){},disconnect(){},stop(){},start(_,at){events.push(at)}
+    }}
+    async close(){}
+  }
+  for(const [key,value] of Object.entries({navigator:{userAgent:'iPhone'},AudioContext:Context})){
+    const previous=Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+    t.after(()=>previous?Object.defineProperty(globalThis,key,previous):delete globalThis[key]);
+  }
+  const player=dialoguePlayer([{blob:new Blob([]),cues:[0]}],[[{row:0,who:'partner'}]],{
+    playing(){},highlight(){},finished(){events.push('ended')},notify(message){events.push(message)}
+  });
+  t.after(()=>player.close());
+  player.play({clip:0,index:0,row:0});
+  assert.deepEqual(events,['resume']);
+  await new Promise(resolve=>setImmediate(resolve));
+  player.pause();
+  resolveDecode({duration:2});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(events,['resume','decode']);
+  await player.resume();
+  context.currentTime=.5;
+  player.setRate(.75);
+  context.currentTime=1;
+  player.pause();
+  await player.resume();
+  assert.deepEqual(events,['resume','decode',0,.875]);
 });
 
 test('one long utterance loops across clips without the surrounding speakers',async()=>{

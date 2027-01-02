@@ -1,7 +1,8 @@
 import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
 import { progress,listenPass } from './progress.js';
 import { turnLoop } from './turn-loop.mjs';
-import { groupsFor,spacedClip } from './review-audio.mjs';
+import { groupsFor } from './review-audio.mjs';
+import { dialoguePlayer } from './dialogue-player.mjs';
 export { groupsFor };
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
@@ -283,7 +284,6 @@ function bindPlayer(clips,groups,label,finish){
   <div class="row"><button data-do="editRate">1×</button>${ib('editPrev','prev','前の発言')}${ib('editPlay','play','再生・一時停止')}${ib('editNext','next','次の発言')}
     <button data-do="editTurn">${icon('loop')}<span>1発言</span></button>
   </div>`;
-  const audio=new Audio();
   const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,index:j})));
   const cards=[...document.querySelectorAll('[data-turn]')];
   const playButton=bar.querySelector('[data-do=editPlay]');
@@ -292,22 +292,15 @@ function bindPlayer(clips,groups,label,finish){
   const options=bar.querySelector('.loop-options');
   const indicator=bar.querySelector('.turn-loop');
   const rates=[1,1.25,.75,.9];
-  let part=-1,selected=-1,url,loop=false,rate=0;
-  // Keep only the playing clip and one upcoming clip decoded on the phone.
-  let current,upcoming,pending,pausedRequest;
-  function prepare(n){
-    if(n>=clips.length)return;
-    if(upcoming?.n===n)return upcoming;
-    const entry={n};
-    entry.ready=spacedClip(clips[n],groups[n],groups[n+1]?.[0])
-      .catch(()=>{entry.original=true;return clips[n]})
-      .then(clip=>entry.clip=clip);
-    upcoming=entry;
-    return entry;
-  }
-  prepare(0);
-  let single=false;
+  let selected=-1,loop=false,rate=0,single=false;
   const showPlaying=playing=>playButton.innerHTML=icon(playing?'pause':'play');
+  const player=dialoguePlayer(clips,groups,{
+    playing:showPlaying,highlight,notify:toast,
+    finished(part){
+      if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
+      else if(!pass.end()&&loop)play(targets[0]);
+    }
+  });
   const repeat=turnLoop(clips,groups,showPlaying,()=>{
     exitTurn();
     toast('この発言の音声を再生できませんでした。');
@@ -322,8 +315,7 @@ function bindPlayer(clips,groups,label,finish){
     turnButton.setAttribute('aria-label',on?'この発言を最初からリピート':'今の発言だけを1.5秒間隔でリピート');
   }
   function choose(row){
-    pending=pausedRequest=null;
-    audio.pause();
+    player.pause();
     mode(true);
     highlight(row);
     repeat.select(row,rates[rate]);
@@ -333,7 +325,7 @@ function bindPlayer(clips,groups,label,finish){
     repeat.reset();
     mode(false);
     cards[selected]?.classList.remove('active');
-    selected=part=-1;
+    selected=-1;
     showPlaying(false);
     if(resume)play(targets[0]);
   }
@@ -349,65 +341,19 @@ function bindPlayer(clips,groups,label,finish){
   }
   function play(target,continuing=false){
     if(!target)return;
-    pending=pausedRequest=null;
-    if(part!==target.clip){
-      const entry=prepare(target.clip);
-      if(!entry.clip){
-        // Unlock this media element on a first tap during decoding on iOS.
-        if(!audio.src){
-          url=URL.createObjectURL(clips[target.clip].blob);
-          audio.src=url;
-          audio.play().catch(()=>{});
-        }
-        audio.pause();
-        const request={target,continuing};
-        pending=request;
-        showPlaying(true);
-        entry.ready.then(()=>{if(pending===request)play(target,continuing)});
-        return;
-      }
-      if(entry.original)toast('間を追加できなかったため、元の音声で再生します。');
-      if(!continuing)pass.seek(target===targets[0],audio.ended||target.clip>part);
-      current=entry.clip;
-      upcoming=null;
-      part=target.clip;
-      if(url)URL.revokeObjectURL(url);
-      url=URL.createObjectURL(current.blob);
-      audio.src=url;
-      prepare(part+1);
-    }else if(!continuing){
-      pass.seek(target===targets[0],audio.ended||current.cues[target.index]>audio.currentTime);
-    }
-    audio.currentTime=current.cues[target.index];
-    audio.playbackRate=rates[rate];
-    highlight(target.row);
-    audio.play().catch(e=>{if(e.name!=='AbortError')toast('再生できませんでした。再生ボタンを押してください。')});
+    if(!continuing)pass.seek(target===targets[0],player.ended||target.clip>player.part||
+      (target.clip===player.part&&target.index>player.index));
+    player.play(target);
   }
-  audio.ontimeupdate=()=>{
-    if(single||part<0||audio.ended)return;
-    const cue=current.cues.findLastIndex(t=>t<=audio.currentTime);
-    if(cue>=0)highlight(groups[part][cue].row);
-  };
-  audio.onplay=()=>{if(!single)showPlaying(true)};
-  audio.onpause=()=>{if(!single&&!pending)showPlaying(false)};
-  audio.onended=()=>{
-    if(single||part<0||!audio.ended)return;
-    if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
-    else if(!pass.end()&&loop)play(targets[0]);
-  };
   function pause(){
-    if(pending)pausedRequest=pending;
-    pending=null;
-    if(single)return repeat.pause();
-    audio.pause();
-    showPlaying(false);
+    if(single)repeat.pause();
+    else player.pause();
   }
   const toggle=()=>{
     if(single)return repeat.toggle();
-    if(pending||!audio.paused)pause();
-    else if(pausedRequest)play(pausedRequest.target,pausedRequest.continuing);
-    else if(part<0||audio.ended)play(targets[0]);
-    else audio.play().catch(()=>toast('音声を再生できませんでした。'));
+    if(player.running)player.pause();
+    else if(selected<0||player.ended)play(targets[0]);
+    else player.resume();
   };
   const jump=row=>single?choose(row):play(targets.find(t=>t.row===row));
   cards.forEach((el,i)=>{
@@ -425,23 +371,20 @@ function bindPlayer(clips,groups,label,finish){
   $('[data-do=editPrev]').onclick=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
   $('[data-do=editRate]').onclick=e=>{
     rate=(rate+1)%rates.length;
-    audio.playbackRate=rates[rate];
+    player.setRate(rates[rate]);
     repeat.setRate(rates[rate]);
     e.currentTarget.textContent=rates[rate]+'×';
   };
   loopButton.onclick=()=>{
     loop=!loop;
     mode(false);
-    if(loop&&!pending&&!pausedRequest&&audio.ended)play(targets[0]);
+    if(loop&&player.ended)play(targets[0]);
   };
   bar.querySelector('[data-do=exitTurn]').onclick=exitTurn;
   window.addEventListener('pagehide',pause);
   return ()=>{
-    pending=null;
     window.removeEventListener('pagehide',pause);
     repeat.close();
-    audio.ontimeupdate=audio.onended=audio.onplay=audio.onpause=null;
-    audio.pause();
-    if(url)URL.revokeObjectURL(url);
+    player.close();
   };
 }
