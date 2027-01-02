@@ -1,7 +1,7 @@
 import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
 import { progress,listenPass } from './progress.js';
 import { turnLoop } from './turn-loop.mjs';
-import { groupsFor } from './review-audio.mjs';
+import { groupsFor,spacedClip } from './review-audio.mjs';
 export { groupsFor };
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
@@ -284,7 +284,7 @@ function bindPlayer(clips,groups,label,finish){
     <button data-do="editTurn">${icon('loop')}<span>1発言</span></button>
   </div>`;
   const audio=new Audio();
-  const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,time:clips[n].cues[j]})));
+  const targets=groups.flatMap((g,n)=>g.map((t,j)=>({row:t.row,clip:n,index:j})));
   const cards=[...document.querySelectorAll('[data-turn]')];
   const playButton=bar.querySelector('[data-do=editPlay]');
   const loopButton=bar.querySelector('[data-do=editLoop]');
@@ -293,6 +293,19 @@ function bindPlayer(clips,groups,label,finish){
   const indicator=bar.querySelector('.turn-loop');
   const rates=[1,1.25,.75,.9];
   let part=-1,selected=-1,url,loop=false,rate=0;
+  // Keep only the playing clip and one upcoming clip decoded on the phone.
+  let current,upcoming,pending,pausedRequest;
+  function prepare(n){
+    if(n>=clips.length)return;
+    if(upcoming?.n===n)return upcoming;
+    const entry={n};
+    entry.ready=spacedClip(clips[n],groups[n],groups[n+1]?.[0])
+      .catch(()=>{entry.original=true;return clips[n]})
+      .then(clip=>entry.clip=clip);
+    upcoming=entry;
+    return entry;
+  }
+  prepare(0);
   let single=false;
   const showPlaying=playing=>playButton.innerHTML=icon(playing?'pause':'play');
   const repeat=turnLoop(clips,groups,showPlaying,()=>{
@@ -309,6 +322,7 @@ function bindPlayer(clips,groups,label,finish){
     turnButton.setAttribute('aria-label',on?'この発言を最初からリピート':'今の発言だけを1.5秒間隔でリピート');
   }
   function choose(row){
+    pending=pausedRequest=null;
     audio.pause();
     mode(true);
     highlight(row);
@@ -335,34 +349,63 @@ function bindPlayer(clips,groups,label,finish){
   }
   function play(target,continuing=false){
     if(!target)return;
-    if(!continuing)pass.seek(target===targets[0],audio.ended||target.clip>part||
-      (target.clip===part && target.time>audio.currentTime));
+    pending=pausedRequest=null;
     if(part!==target.clip){
+      const entry=prepare(target.clip);
+      if(!entry.clip){
+        // Unlock this media element on a first tap during decoding on iOS.
+        if(!audio.src){
+          url=URL.createObjectURL(clips[target.clip].blob);
+          audio.src=url;
+          audio.play().catch(()=>{});
+        }
+        audio.pause();
+        const request={target,continuing};
+        pending=request;
+        showPlaying(true);
+        entry.ready.then(()=>{if(pending===request)play(target,continuing)});
+        return;
+      }
+      if(entry.original)toast('間を追加できなかったため、元の音声で再生します。');
+      if(!continuing)pass.seek(target===targets[0],audio.ended||target.clip>part);
+      current=entry.clip;
+      upcoming=null;
       part=target.clip;
       if(url)URL.revokeObjectURL(url);
-      url=URL.createObjectURL(clips[part].blob);
+      url=URL.createObjectURL(current.blob);
       audio.src=url;
+      prepare(part+1);
+    }else if(!continuing){
+      pass.seek(target===targets[0],audio.ended||current.cues[target.index]>audio.currentTime);
     }
-    audio.currentTime=target.time;
+    audio.currentTime=current.cues[target.index];
     audio.playbackRate=rates[rate];
     highlight(target.row);
     audio.play().catch(e=>{if(e.name!=='AbortError')toast('再生できませんでした。再生ボタンを押してください。')});
   }
   audio.ontimeupdate=()=>{
     if(single||part<0||audio.ended)return;
-    const cue=clips[part].cues.findLastIndex(t=>t<=audio.currentTime);
+    const cue=current.cues.findLastIndex(t=>t<=audio.currentTime);
     if(cue>=0)highlight(groups[part][cue].row);
   };
   audio.onplay=()=>{if(!single)showPlaying(true)};
-  audio.onpause=()=>{if(!single)showPlaying(false)};
+  audio.onpause=()=>{if(!single&&!pending)showPlaying(false)};
   audio.onended=()=>{
     if(single||part<0||!audio.ended)return;
     if(part+1<clips.length)play(targets.find(t=>t.clip===part+1),true);
     else if(!pass.end()&&loop)play(targets[0]);
   };
+  function pause(){
+    if(pending)pausedRequest=pending;
+    pending=null;
+    if(single)return repeat.pause();
+    audio.pause();
+    showPlaying(false);
+  }
   const toggle=()=>{
     if(single)return repeat.toggle();
-    if(!audio.paused)audio.pause();
+    if(pending||!audio.paused)pause();
+    else if(pausedRequest)play(pausedRequest.target,pausedRequest.continuing);
     else if(part<0||audio.ended)play(targets[0]);
     else audio.play().catch(()=>toast('音声を再生できませんでした。'));
   };
@@ -389,12 +432,12 @@ function bindPlayer(clips,groups,label,finish){
   loopButton.onclick=()=>{
     loop=!loop;
     mode(false);
-    if(loop&&audio.ended)play(targets[0]);
+    if(loop&&!pending&&!pausedRequest&&audio.ended)play(targets[0]);
   };
   bar.querySelector('[data-do=exitTurn]').onclick=exitTurn;
-  const pause=()=>single?repeat.pause():audio.pause();
   window.addEventListener('pagehide',pause);
   return ()=>{
+    pending=null;
     window.removeEventListener('pagehide',pause);
     repeat.close();
     audio.ontimeupdate=audio.onended=audio.onplay=audio.onpause=null;

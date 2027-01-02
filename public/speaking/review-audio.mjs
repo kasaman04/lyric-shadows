@@ -21,3 +21,46 @@ export function groupsFor(edits,excluded=[]){
   }
   return groups;
 }
+
+// Whole-dialogue playback only. Insert silence into a temporary copy so
+// timer throttling can't leak the next voice, even inside a single MP3.
+// The original clip and its timestamps still drive single-turn practice.
+export async function spacedClip(clip,group,next,decode=decodeClip){
+  const changes=group.map((turn,i)=>turn.who!==(group[i+1]??next??turn).who);
+  if(!changes.some(Boolean))return clip;
+  const audio=await decode(await clip.blob.arrayBuffer());
+  const {sampleRate,length,numberOfChannels}=audio;
+  const gap=Math.round(sampleRate*.7);
+  const frames=length+changes.filter(Boolean).length*gap;
+  const size=frames*numberOfChannels*2;
+  const wav=new ArrayBuffer(44+size);
+  const view=new DataView(wav);
+  const u16=(i,n)=>view.setUint16(i,n,true);
+  const u32=(i,n)=>view.setUint32(i,n,true);
+  const tag=(i,s)=>new Uint8Array(wav,i,s.length).set(new TextEncoder().encode(s));
+  tag(0,'RIFF');u32(4,36+size);tag(8,'WAVEfmt ');u32(16,16);
+  u16(20,1);u16(22,numberOfChannels);u32(24,sampleRate);
+  u32(28,sampleRate*numberOfChannels*2);u16(32,numberOfChannels*2);u16(34,16);
+  tag(36,'data');u32(40,size);
+  const channels=Array.from({length:numberOfChannels},(_,i)=>audio.getChannelData(i));
+  const cues=[];
+  let from=0,padding=0;
+  for(let i=0;i<group.length;i++){
+    cues.push(clip.cues[i]+padding/sampleRate);
+    const end=i+1===group.length?length:Math.min(length,Math.round(clip.cues[i+1]*sampleRate));
+    if(!(end>=from))throw Error('Invalid dialogue cue');
+    for(let c=0;c<numberOfChannels;c++){
+      const samples=channels[c];
+      let offset=44+2*((from+padding)*numberOfChannels+c);
+      for(let j=from;j<end;j++,offset+=2*numberOfChannels)
+        view.setInt16(offset,Math.max(-32768,Math.min(32767,Math.round(samples[j]*32768))),true);
+    }
+    from=end;
+    if(changes[i])padding+=gap;
+  }
+  return {blob:new Blob([wav],{type:'audio/wav'}),cues};
+}
+
+function decodeClip(bytes){
+  return new OfflineAudioContext(1,1,44100).decodeAudioData(bytes);
+}

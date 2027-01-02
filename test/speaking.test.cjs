@@ -24,6 +24,29 @@ test('audio choices skip both speakers without renumbering cards, even across sp
   assert.deepEqual(groupsFor(edits,edits.map((_,i)=>i).filter(i=>i!==4)),[[{row:4,who:'partner',en:'turn 4'}]]);
 });
 
+test('whole-dialogue audio inserts 700 ms only at speaker changes and shifts cues without editing the source',async()=>{
+  const {spacedClip}=await import('../public/speaking/review-audio.mjs');
+  const group=['me','me','partner','me'].map((who,row)=>({who,row}));
+  const clip={blob:new Blob([]),cues:[0,.2,.4,.6]};
+  const samples=Float32Array.of(.25,.25,.5,.5,-.5,-.5,1,1);
+  const decode=async()=>({sampleRate:10,length:8,numberOfChannels:2,getChannelData:c=>c?samples.map(v=>-v):samples});
+  const spaced=await spacedClip(clip,group,undefined,decode);
+  assert.deepEqual(spaced.cues.map(t=>Math.round(t*10)),[0,2,11,20]);
+  assert.deepEqual(clip.cues,[0,.2,.4,.6]);
+  const wav=await spaced.blob.arrayBuffer();
+  const view=new DataView(wav);
+  assert.equal(view.getUint32(40,true),22*4);
+  const silence=Array(7).fill(0);
+  const channel=c=>Array.from({length:22},(_,i)=>view.getInt16(44+4*i+c*2,true));
+  assert.deepEqual(channel(0),[8192,8192,16384,16384,...silence,-16384,-16384,...silence,32767,32767]);
+  assert.deepEqual(channel(1),[-8192,-8192,-16384,-16384,...silence,16384,16384,...silence,-32768,-32768]);
+  const next=await spacedClip(clip,group,{who:'partner'},decode);
+  assert.equal(next.blob.size,spaced.blob.size+7*4);
+  assert.equal((await spacedClip(clip,group,{who:'me'},decode)).blob.size,spaced.blob.size);
+  const same=group.map(t=>({...t,who:'me'}));
+  assert.equal(await spacedClip(clip,same,same[0]),clip);
+});
+
 test('one long utterance loops across clips without the surrounding speakers',async()=>{
   const {readTurn}=await import('../public/speaking/turn-loop.mjs');
   function buffer(samples){
