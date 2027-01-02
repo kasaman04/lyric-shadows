@@ -1,4 +1,4 @@
-import { turnWave } from './review-audio.mjs';
+import { turnWave,clipBytes } from './review-audio.mjs';
 import { trackBuffer,trackMedia } from './review-listening.mjs';
 
 // A transcript row can span several synthesis inputs or even two audio files.
@@ -11,8 +11,8 @@ export async function readTurn(ctx,clips,groups,row,current){
     const first=group.findIndex(t=>t.row===row);
     if(first<0)continue;
     const after=group.findLastIndex(t=>t.row===row)+1;
-    const {blob,cues}=clips[i];
-    const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());
+    const {cues}=clips[i];
+    const decoded=await ctx.decodeAudioData(await clipBytes(clips[i]));
     if(!current())return;
     const begin=Math.round(cues[first]*decoded.sampleRate);
     const end=after===group.length?decoded.length:Math.min(decoded.length,Math.round(cues[after]*decoded.sampleRate));

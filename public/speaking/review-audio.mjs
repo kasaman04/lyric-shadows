@@ -22,13 +22,32 @@ export function groupsFor(edits,excluded=[]){
   return groups;
 }
 
+// A review can span several files. Keep the compressed bytes for this player
+// only, even when saving the play count replaces the underlying IndexedDB row.
+// decodeAudioData takes ownership of its input, so give it a fresh copy.
+export function playbackClips(clips){
+  return clips.map(clip=>{
+    let bytes;
+    return {...clip,
+      async readBytes(){
+        bytes??=await clip.blob.arrayBuffer();
+        return bytes.slice(0);
+      },
+      get blob(){
+        return bytes?new Blob([bytes],{type:clip.blob.type}):clip.blob;
+      }
+    };
+  });
+}
+export const clipBytes=clip=>clip.readBytes?clip.readBytes():clip.blob.arrayBuffer();
+
 // Whole-dialogue playback only. Insert silence into a temporary copy so
 // timer throttling can't leak the next voice, even inside a single MP3.
 // The original clip and its timestamps still drive single-turn practice.
 export async function spacedClip(clip,group,next,decode=decodeClip,ctx){
   const changes=group.map((turn,i)=>turn.who!==(group[i+1]??next??turn).who);
   if(!changes.some(Boolean)&&!ctx)return clip;
-  const audio=await decode(await clip.blob.arrayBuffer());
+  const audio=await decode(await clipBytes(clip));
   if(!changes.some(Boolean))return {buffer:audio,cues:clip.cues};
   const {sampleRate,length,numberOfChannels}=audio;
   const gap=Math.round(sampleRate*.7);

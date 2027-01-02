@@ -1,7 +1,7 @@
 import { $,api,esc,icon,ib,clock,toast,avatar } from './ui.js';
 import { progress,listenPass } from './progress.js';
 import { turnLoop } from './turn-loop.mjs';
-import { groupsFor } from './review-audio.mjs';
+import { groupsFor,playbackClips } from './review-audio.mjs';
 import { dialoguePlayer } from './dialogue-player.mjs';
 import { reviewSession } from './review-session.mjs';
 import { connectReview,syncReview } from './review-listening.mjs';
@@ -233,7 +233,7 @@ function renderAudio(r,eleven){
     const clips=updated&&!r.originalTyler?r.editClips.map((clip,i)=>r.tylerUpdates[i]||clip):r.editClips;
     dispose?.();
     $('.edited-talk .active')?.classList.remove('active');
-    dispose=bindPlayer(clips,groups,progress(r),finish);
+    dispose=bindPlayer(playbackClips(clips),groups,progress(r),finish);
     return;
   }
   if(!r.demo&&!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}

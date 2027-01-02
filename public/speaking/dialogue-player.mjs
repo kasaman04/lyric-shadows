@@ -10,6 +10,10 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
   let method=ios?'buffer':'media';
   let ctx,node,started,timer,media,url,upcoming,current,request;
   let part=-1,index=0,offset=0,rate=1,ended=false;
+  // Reuse short prepared segments on replay without retaining unbounded PCM.
+  const prepared=new Map();
+  const cacheLimit=24*1024*1024;
+  let remaining=cacheLimit;
   let stopListening;
   function startListening(){
     stopListening=node?trackBuffer(()=>Math.min(time(),current.buffer.duration),rate,current):trackMedia(media,current);
@@ -21,11 +25,20 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
   function prepare(n){
     if(n>=clips.length)return;
     if(upcoming?.n===n)return upcoming;
+    if(prepared.has(n))return prepared.get(n);
     const entry={n};
     const context=method==='buffer'?ctx:null;
     entry.ready=spacedClip(clips[n],groups[n],groups[n+1]?.[0],
       context?bytes=>context.decodeAudioData(bytes):undefined,context)
-      .then(clip=>entry.clip=clip,()=>null);
+      .then(clip=>{
+        entry.clip=clip;
+        const size=clip.buffer?clip.buffer.length*clip.buffer.numberOfChannels*4:clip.blob.size;
+        if(remaining>=size&&entry===upcoming){
+          prepared.set(n,entry);
+          remaining-=size;
+        }
+        return clip;
+      },()=>null);
     upcoming=entry;
     return entry;
   }
@@ -63,6 +76,8 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
     stop();
     if(url)URL.revokeObjectURL(url);
     media=url=current=upcoming=null;
+    prepared.clear();
+    remaining=cacheLimit;
     ctx?.close().catch(()=>{});
     ctx=null;
   }
@@ -87,6 +102,8 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
     release();
     offset=resumeAt;
     if(method==='original'){
+      // A failed native fallback must not trap every later tap in that mode.
+      method=ios?'buffer':'media';
       playing(false);
       notify('元の音声を開けませんでした。再生ボタンでもう一度お試しください。');
       return;

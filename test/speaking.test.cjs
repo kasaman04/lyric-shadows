@@ -74,6 +74,54 @@ test('whole-dialogue audio inserts 700 ms only at speaker changes and shifts cue
   assert.deepEqual([...(await spacedClip(clip,same,null,decode,ctx)).buffer.getChannelData(0)],[...samples]);
 });
 
+test('replaying a multi-file review needs no second read of saved audio',async t=>{
+  const {dialoguePlayer}=await import('../public/speaking/dialogue-player.mjs');
+  const {playbackClips,clipBytes}=await import('../public/speaking/review-audio.mjs');
+  const reads=[0,0],starts=[],notes=[];
+  let decodes=0,end;
+  const saved=reads.map((_,i)=>({cues:[0],blob:{type:'audio/mpeg',async arrayBuffer(){
+    if(++reads[i]>1)throw Error('Source is no longer readable');
+    return Uint8Array.of(i+1).buffer;
+  }}}));
+  class Context {
+    state='running';
+    currentTime=0;
+    async decodeAudioData(bytes){
+      decodes++;
+      const data=structuredClone(bytes,{transfer:[bytes]});
+      return {id:new Uint8Array(data)[0],numberOfChannels:1,length:44100,duration:1};
+    }
+    createBufferSource(){return {
+      playbackRate:{},connect(){},disconnect(){},stop(){},
+      start(_,offset){starts.push([this.buffer.id,offset]);end=this.onended}
+    }}
+    async close(){}
+  }
+  for(const [key,value] of Object.entries({navigator:{userAgent:'iPhone'},AudioContext:Context})){
+    const old=Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+    t.after(()=>old?Object.defineProperty(globalThis,key,old):delete globalThis[key]);
+  }
+  const clips=playbackClips(saved);
+  const player=dialoguePlayer(clips,[[{row:0,who:'me'}],[{row:1,who:'me'}]],{
+    playing(){},highlight(){},finished(){},notify(message){notes.push(message)}
+  });
+  t.after(()=>player.close());
+  for(const i of [0,1,0,1]){
+    player.play({clip:i,index:0,row:i});
+    await new Promise(resolve=>setImmediate(resolve));
+    end();
+    assert.equal(player.ended,true);
+  }
+  assert.deepEqual(notes,[]);
+  assert.deepEqual(starts,[[1,0],[2,0],[1,0],[2,0]]);
+  assert.equal(decodes,2);
+  assert.equal(new Uint8Array(await clipBytes(clips[0]))[0],1);
+  assert.equal(new Uint8Array(await clips[1].blob.arrayBuffer())[0],2);
+  assert.deepEqual(reads,[1,1]);
+  assert.equal(saved[0].readBytes,undefined);
+});
+
 test('iPhone review unlocks on tap, ignores paused decodes and resumes at the saved position',async t=>{
   const {dialoguePlayer}=await import('../public/speaking/dialogue-player.mjs');
   const events=[];
