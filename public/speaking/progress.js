@@ -1,4 +1,4 @@
-export const goal=5;
+export const goal=10;
 export const plays=item=>Number.isInteger(item.reviewPlays)?item.reviewPlays:0;
 export const done=item=>plays(item)>=goal;
 export const progress=item=>done(item)?'復習完了':`${plays(item)} / ${goal} 回`;

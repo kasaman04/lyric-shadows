@@ -9,6 +9,24 @@ const {router,sessionFor}=require('../lib/speaking');
 const people=require('../public/speaking/cast.json');
 const {TTS_MODEL_ID}=require('../lib/elevenlabs-model');
 
+test('speaking reviews keep the previous five plays and move to completed after ten full passes',async()=>{
+  const {archived,progress,listenPass}=await import('../public/speaking/progress.js');
+  const record={reviewPlays:5,editClips:[{}]};
+  const pass=listenPass(()=>{record.reviewPlays++;return archived(record)});
+  assert.equal(archived(record),false);
+  assert.equal(progress(record),'5 / 10 回');
+  pass.seek(false,true);
+  assert.equal(pass.end(),false);
+  assert.equal(record.reviewPlays,5);
+  for(let n=6;n<10;n++){
+    assert.equal(pass.end(),false);
+    assert.equal(progress(record),n+' / 10 回');
+  }
+  assert.equal(pass.end(),true);
+  assert.equal(archived(record),true);
+  assert.equal(progress(record),'復習完了');
+});
+
 test('audio choices skip both speakers without renumbering cards, even across split clips',async()=>{
   const {groupsFor}=await import('../public/speaking/review-audio.mjs');
   const edits=Array.from({length:11},(_,i)=>({index:i+2,who:i%2?'me':'partner',en:'turn '+i}));
