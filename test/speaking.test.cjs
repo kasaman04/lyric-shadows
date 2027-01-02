@@ -271,6 +271,40 @@ test('speaking page keeps its loaded version and exposes the current build via H
   assert.ok((await local.text()).includes('data-version="'+local.headers.get('x-speaking-version')+'"'));
 });
 
+test('considered replies keep the persona but drop the strict brief-turn instructions',()=>{
+  for(const p of people)for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
+    const s=sessionFor(p,{model,consider:true,memory:'They made plans for the weekend.'});
+    assert.equal(s.model,model);
+    assert.ok(s.instructions.includes(p.profile));
+    assert.match(s.instructions,/one or two conversational sentences/);
+    assert.match(s.instructions,/plans for the weekend/);
+    assert.doesNotMatch(s.instructions,/3–8 words|up to 14 words|one brief thought/);
+    assert.deepEqual(s.tools.map(t=>t.name),['learning_help']);
+  }
+});
+
+test('drafts stay out of history and only the final spoken line is sent to the voice',async()=>{
+  const {draftRequest,voiceRequest,readDraft,spokenTurn}=await import('../public/speaking/consider.mjs');
+  const request=draftRequest('2').response;
+  assert.equal(request.conversation,'none');
+  assert.deepEqual(request.output_modalities,['text']);
+  assert.equal(request.metadata.draft,'2');
+  const text="I went to the beach yesterday. I found a spot I think you'd really like.";
+  const message={role:'assistant',type:'message',content:[{type:'output_text',text}]};
+  const reply={status:'completed',output:[message,{...message,phase:'commentary',content:[{type:'output_text',text:'Ignore me.'}]}]};
+  assert.deepEqual(readDraft(reply),{text});
+  assert.equal(spokenTurn(text+' We could go on Saturday. Does that work?'),text);
+  assert.equal(spokenTurn('Oh, really? Lucky me!'),'Oh, really? Lucky me!');
+  assert.equal(readDraft({...reply,status:'incomplete'}),null);
+  assert.equal(readDraft({status:'completed',output:[]}),null);
+  const help={kind:'meaning',english:'Nice one!',japanese:'いいね！'};
+  assert.deepEqual(readDraft({status:'completed',output:[{type:'function_call',name:'learning_help',arguments:JSON.stringify(help)}]}),{help});
+  const spoken=voiceRequest(text,people[0]).response;
+  assert.ok(spoken.instructions.endsWith(JSON.stringify(text)));
+  assert.equal(spoken.tool_choice,'none');
+  assert.deepEqual(spoken.output_modalities,['audio']);
+});
+
 test('each partner gets only their own quick, everyday and developed examples on both models',()=>{
   const {lives}=require('../lib/speaking-life');
   for(const p of people){

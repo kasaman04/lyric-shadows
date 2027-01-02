@@ -42,6 +42,7 @@ const versionInterval=5*60*1000;
 setInterval(checkVersion,versionInterval);
 let config={},error='',historyList=[],storage=true;
 let prefs=JSON.parse(localStorage.getItem('speaking-options')||'{}');
+if(prefs.replyMode!=='direct')prefs.replyMode='consider';
 // Older versions stored the standard voice even when only changing hint timing.
 if(!prefs.voiceRevision){
   if(prefs.voices?.alina==='alloy')delete prefs.voices.alina;
@@ -111,6 +112,8 @@ function select(key,label,options,value){
 function settings(){
   modal('通話の設定',`
   ${select('model','会話モデル',(config.models||['gpt-realtime-2.1-mini','gpt-realtime-2.1']).map(v=>[v,v.endsWith('mini')?'Realtime 2.1 mini':'Realtime 2.1']),prefs.model)}
+  ${select('replyMode','返事のしかた',[['consider','ひと呼吸おいて話す'],['direct','すぐに話す']],prefs.replyMode)}
+  <p>「ひと呼吸おいて話す」は、先に返事の文を作ってから声にします。待ち時間とAPI料金が増える場合があります。</p>
   ${select('speed','話す速さ',[[0,'相手に合わせる'],[.85,'ゆっくり'],[1,'ふつう'],[1.1,'速め']],prefs.speed)}
   ${select('voice',p.name+'の声',(config.voices||[p.voice]).map(v=>[v,v+(v===p.voice?'（標準）':'')]),prefs.voices?.[p.id]||p.voice)}
   <p>声は相手ごとに保存し、速さは全員共通です。復習音声には別の声を使います。ヒントは通話中に「ヒント」を押したときだけ表示します。</p>
@@ -161,6 +164,7 @@ function prepare(){
   modal(p.name+'と話す',`
     <div class="profile">${avatar(p)}<div><b>${p.role}</b> <small>${p.level}</small><p>${p.topics}</p></div></div>
     ${p.intro?`<p class="scene-intro">${esc(p.intro)}</p>`:''}
+    ${prefs.replyMode==='consider'?'<p class="accent">ひと呼吸おいて話す ・ 文章と音声を別々に作るため、待ち時間とAPI料金が増える場合があります。</p>':''}
     <p>「長押しで話す」を押したまま話し、話し終えたら指を離します。押している間は黙っても大丈夫です。開始から3秒以内に押さなければ${p.name}から話しかけます。</p>
     <p>「どういう意味？」「What does that mean?」か右上の本のボタンで、英文と訳を確認できます。</p>
     ${config.openai?`<div class="notice">${esc(prefs.model||config.models[0])} ・ ${esc(prefs.voices?.[p.id]||p.voice)}<p>AI音声です。マイク音声と同じ相手の過去の要約をOpenAIに送ります。通話、文字起こし、ヒント、終了時の自動復習にAPI料金がかかります。</p>
@@ -172,6 +176,7 @@ function prepare(){
 }
 function start(demo){
   const opts={model:prefs.model,voice:prefs.voices?.[p.id]||p.voice,speed:prefs.speed,
+    consider:prefs.replyMode==='consider',
     ...nextCall(p.id,demo?[]:historyList)};
   call=new Call(p,opts,demo,(r,reason)=>{
     call=null;
@@ -242,7 +247,7 @@ document.addEventListener('click',async e=>{
   const {do:a,id}=btn.dataset;
   if(call)return call.action(a);
   if(a==='apply'){
-    prefs={...prefs,model:$('#model').value,speed:Number($('#speed').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
+    prefs={...prefs,model:$('#model').value,replyMode:$('#replyMode').value,speed:Number($('#speed').value),voices:{...prefs.voices,[p.id]:$('#voice').value}};
     writePrefs();
   }
   $('#sheet').close();
