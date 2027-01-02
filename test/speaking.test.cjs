@@ -410,6 +410,57 @@ test('a plain spoken example survives a format error without accepting editorial
   assert.equal(reviewedTurn(null,draft,{question:'Tell me the full story.'}),draft);
 });
 
+test('ordinary invitations are fictional dialogue in both modes, with age and role boundaries',()=>{
+  for(const p of people)for(const consider of [false,true]){
+    const {instructions}=sessionFor(p,{consider});
+    assert.match(instructions,/fictional English practice scene/);
+    if(p.id==='tyler'){
+      assert.match(instructions,/No meetup, handles, private invitations/);
+      assert.doesNotMatch(instructions,/accept, hesitate, decline/);
+    }else{
+      assert.match(instructions,/accept, hesitate, decline or counteroffer/);
+      assert.match(instructions,/Carry the same details into follow-ups/);
+      assert.match(instructions,/answer truthfully/);
+    }
+    if(p.id==='alina')assert.match(instructions,/already sitting with the guest/);
+  }
+});
+
+test('Alina stays at the table for invitations, including translations, bad edits and timeouts',async()=>{
+  const {reviewRequest,reviewedTurn,voiceRequest}=await import('../public/speaking/consider.mjs');
+  const p=people.find(p=>p.id==='alina');
+  const question='Do you want to go out with me after work?';
+  const context={id:p.id,question};
+  const draft={text:'That’s sweet, but I can’t meet in person. We can imagine it here instead.',pace:'chat'};
+  const result=text=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]});
+  const edit=line=>result(JSON.stringify({pace:'chat',line}));
+  for(const input of [{itemId:'recording'},{itemId:'recording',question},{translation:question}]){
+    const r=reviewRequest('1',draft,p,input).response;
+    assert.match(r.instructions,/Rewrite the whole reply/);
+    assert.doesNotMatch(r.instructions,/Prefer KEEP/);
+    assert.match(r.input[0].content[0].text,/out-of-character disclaimer/);
+    assert.equal(r.conversation,'none');
+  }
+  for(const line of ["I'd like that. I finish at ten, though. Is that too late?",
+    "Not tonight. I'm working late, and I promised Jo I'd walk home with her.",
+    "I can't meet in person tonight. How about Sunday?", "I'd rather get to know you a bit better first."]){
+    const good={pace:'chat',text:line};
+    assert.deepEqual(reviewedTurn(edit(line),draft,context),good);
+    assert.deepEqual(reviewedTurn(edit(draft.text),good,context),good);
+    assert.equal(reviewedTurn(null,good,context),good);
+    assert.ok(voiceRequest(line,p).response.instructions.endsWith(JSON.stringify(line)));
+  }
+  for(const response of [null,result('KEEP'),{status:'failed'},edit(draft.text),edit("I can't meet you in real life.")]){
+    const line=reviewedTurn(response,draft,context).text;
+    assert.ok(line.length>5);
+    assert.doesNotMatch(line,/imagine|meet in person|real life|chatbot|as an AI/i);
+  }
+  for(const q of ['Can an AI meet me in real life?', 'Can we meet outside this app?']){
+    assert.equal(reviewedTurn(null,draft,{...context,question:q}),draft);
+  }
+  assert.equal(reviewedTurn(null,draft,{id:'tyler',question}),draft);
+});
+
 test('a friendly game invitation keeps the boundary without turning into coaching',async()=>{
   const {reviewedTurn}=await import('../public/speaking/consider.mjs');
   const context={id:'tyler',question:'If you want, we can play together sometime.'};
