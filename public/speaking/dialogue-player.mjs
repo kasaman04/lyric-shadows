@@ -9,6 +9,10 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
   let method=ios?'buffer':'media';
   let ctx,node,started,timer,media,url,upcoming,current,request;
   let part=-1,index=0,offset=0,rate=1,ended=false;
+  function getContext(){
+    if(!ctx||ctx.state==='closed')ctx=new AudioContext();
+    return ctx;
+  }
   function prepare(n){
     if(n>=clips.length)return;
     if(upcoming?.n===n)return upcoming;
@@ -44,7 +48,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
       node=null;
     }
     if(media){
-      media.onended=media.ontimeupdate=media.onerror=null;
+      media.onpause=media.onended=media.ontimeupdate=media.onerror=null;
       media.pause();
     }
   }
@@ -91,7 +95,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
     playing(true);
     try{
       if(method==='buffer'){
-        ctx??=new AudioContext();
+        getContext();
         // Call resume before any await, including loading the clip.
         if(ctx.state!=='running'){
           const timeout=setTimeout(()=>recover(token),3000);
@@ -128,6 +132,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
           media.src=url;
         }
         media.onerror=()=>recover(token);
+        media.onpause=()=>{if(media.paused&&!media.ended&&!media.error)pause()};
         media.onended=()=>{if(media.ended)complete(token)};
         media.ontimeupdate=update;
         media.currentTime=offset;
@@ -153,7 +158,7 @@ export function dialoguePlayer(clips,groups,{playing,highlight,finished,notify})
       highlight(target.row);
       start();
     },
-    resume:start,pause,
+    resume:start,pause,getContext,
     setRate(value){
       if(node){
         offset=time();

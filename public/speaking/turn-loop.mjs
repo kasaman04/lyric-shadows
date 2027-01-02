@@ -1,3 +1,5 @@
+import { turnWave } from './review-audio.mjs';
+
 // A transcript row can span several synthesis inputs or even two audio files.
 // Slice at sample boundaries so a late timer can't play the next speaker.
 export async function readTurn(ctx,clips,groups,row,current){
@@ -32,87 +34,134 @@ export async function readTurn(ctx,clips,groups,row,current){
   return audio;
 }
 
-export function turnLoop(clips,groups,changed,failed){
-  let ctx,buffer,source,timer,request,started,position=0,speed=1,running=false;
+// Include the wait in the audio loop. Background timer throttling should
+// never delay or stop the next repetition. Scale silence to keep 1.5 s real time.
+export function repeatBuffer(ctx,speech,rate){
+  const frames=speech.length+Math.round(1.5*rate*ctx.sampleRate);
+  const loop=ctx.createBuffer(1,frames,ctx.sampleRate);
+  loop.getChannelData(0).set(speech.getChannelData(0));
+  return loop;
+}
+
+export function turnLoop(clips,groups,changed,failed,getContext,retry){
+  let ctx,buffer,source,request,started,watch,media,url,row;
+  let position=0,speed=1,running=false,native=false;
   function stop(){
-    clearTimeout(timer);
+    clearTimeout(watch);
+    request=null;
     if(source){
-      source.onended=null;
-      source.stop();
+      try{source.stop()}catch{}
       source.disconnect();
       source=null;
     }
+    if(media){
+      media.onerror=media.onpause=null;
+      media.pause();
+    }
   }
-  function start(){
-    if(!running||!buffer)return;
-    const node=ctx.createBufferSource();
-    node.buffer=buffer;
-    node.playbackRate.value=speed;
-    node.connect(ctx.destination);
-    node.onended=()=>{
-      if(source!==node)return;
-      node.disconnect();
-      source=null;
-      position=0;
-      timer=setTimeout(start,1500);
-    };
-    source=node;
-    started=ctx.currentTime;
-    node.start(0,position);
+  function clearFile(){
+    if(url)URL.revokeObjectURL(url);
+    url=null;
   }
   function pause(){
-    if(source)position=(position+(ctx.currentTime-started)*speed)%buffer.duration;
+    if(!running)return;
+    if(source)position=(position+(ctx.currentTime-started)*speed)%source.buffer.duration;
+    else if(media&&url)position=media.currentTime;
     stop();
     running=false;
     changed(false);
   }
   function reset(){
     stop();
-    request=null;
+    clearFile();
     buffer=null;
     position=0;
     running=false;
   }
+  function recover(token,error){
+    if(request!==token)return;
+    stop();
+    if(!native){
+      native=true;
+      start();
+    }else if(error?.name==='NotAllowedError'&&url){
+      // Retain the prepared turn so the next tap can play it synchronously.
+      running=false;
+      changed(false);
+      retry();
+    }else{
+      reset();
+      failed();
+    }
+  }
+  async function start(){
+    const token={};
+    request=token;
+    running=true;
+    changed(true);
+    try{
+      if(!native){
+        ctx=getContext();
+        if(ctx.state!=='running'){
+          watch=setTimeout(()=>recover(token),1800);
+          await ctx.resume();
+          if(request!==token)return;
+          clearTimeout(watch);
+        }
+      }
+      if(!buffer){
+        const decoder=native?new OfflineAudioContext(1,1,44100):ctx;
+        watch=setTimeout(()=>recover(token),10000);
+        const result=await readTurn(decoder,clips,groups,row,()=>request===token);
+        if(request!==token)return;
+        clearTimeout(watch);
+        buffer=result;
+      }
+      if(native){
+        media??=new Audio();
+        if(!url){
+          url=URL.createObjectURL(turnWave(buffer,speed));
+          media.src=url;
+        }
+        media.loop=true;
+        media.playbackRate=speed;
+        media.currentTime=position;
+        media.onerror=()=>recover(token);
+        media.onpause=()=>{if(media.paused&&!media.error)pause()};
+        await media.play();
+        return;
+      }
+      const node=ctx.createBufferSource();
+      node.buffer=repeatBuffer(ctx,buffer,speed);
+      node.loop=true;
+      node.playbackRate.value=speed;
+      node.connect(ctx.destination);
+      source=node;
+      started=ctx.currentTime;
+      node.start(0,position);
+      // Some devices resolve resume() while the audio clock is still stopped.
+      watch=setTimeout(()=>{if(ctx.currentTime===started)recover(token)},1500);
+    }catch(error){recover(token,error)}
+  }
   return {
     get running(){return running},
-    async select(row,rate){
+    select(selected,rate){
       reset();
-      const token=request={};
-      running=true;
+      row=selected;
       speed=rate;
-      changed(true);
-      try{
-        // Unlock playback directly inside the tap on mobile Safari.
-        ctx??=new AudioContext();
-        await ctx.resume();
-        if(request!==token)return;
-        const result=await readTurn(ctx,clips,groups,row,()=>request===token);
-        if(request!==token)return;
-        buffer=result;
-        start();
-      }catch{
-        if(request===token){reset();failed()}
-      }
+      return start();
     },
-    toggle(){
-      if(running)return pause();
-      ctx.resume().catch(()=>{if(request)pause()});
-      running=true;
-      changed(true);
-      start();
-    },
+    toggle(){return running?pause():start()},
     setRate(value){
-      if(source){
-        position+=(ctx.currentTime-started)*speed;
-        started=ctx.currentTime;
-        source.playbackRate.value=value;
-      }
+      const resume=running;
+      pause();
+      clearFile();
+      if(buffer&&position>buffer.duration)
+        position=buffer.duration+(position-buffer.duration)*value/speed;
       speed=value;
+      if(resume)start();
     },
     pause,reset,
-    close(){
-      reset();
-      ctx?.close().catch(()=>{});
-    }
+    close(){reset();media=null}
   };
 }

@@ -75,6 +75,16 @@ function waveHeader(frames,numberOfChannels,sampleRate){
   return view;
 }
 
+// A native looping file for a selected row when Web Audio is unavailable.
+export function turnWave(speech,rate){
+  const gap=Math.round(1.5*rate*speech.sampleRate);
+  const view=waveHeader(speech.length+gap,1,speech.sampleRate);
+  const samples=speech.getChannelData(0);
+  for(let i=0;i<samples.length;i++)
+    view.setInt16(44+2*i,Math.max(-32768,Math.min(32767,Math.round(samples[i]*32768))),true);
+  return new Blob([view],{type:'audio/wav'});
+}
+
 function decodeClip(bytes){
   return new OfflineAudioContext(1,1,44100).decodeAudioData(bytes);
 }

@@ -3,6 +3,7 @@ import { progress,listenPass } from './progress.js';
 import { turnLoop } from './turn-loop.mjs';
 import { groupsFor } from './review-audio.mjs';
 import { dialoguePlayer } from './dialogue-player.mjs';
+import { reviewSession } from './review-session.mjs';
 export { groupsFor };
 
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
@@ -293,7 +294,15 @@ function bindPlayer(clips,groups,label,finish){
   const indicator=bar.querySelector('.turn-loop');
   const rates=[1,1.25,.75,.9];
   let selected=-1,loop=false,rate=0,single=false;
-  const showPlaying=playing=>playButton.innerHTML=icon(playing?'pause':'play');
+  const session=reviewSession({
+    play:()=>{if(!(single?repeat.running:player.running))toggle()},
+    pause,stop:pause,
+    nexttrack:()=>next(),previoustrack:()=>previous()
+  });
+  function showPlaying(playing){
+    session.update(playing);
+    playButton.innerHTML=icon(playing?'pause':'play');
+  }
   const player=dialoguePlayer(clips,groups,{
     playing:showPlaying,highlight,notify:toast,
     finished(part){
@@ -304,7 +313,7 @@ function bindPlayer(clips,groups,label,finish){
   const repeat=turnLoop(clips,groups,showPlaying,()=>{
     exitTurn();
     toast('この発言の音声を再生できませんでした。');
-  });
+  },player.getContext,()=>toast('再生ボタンをもう一度押してください。'));
   function mode(on){
     single=on;
     options.hidden=on;
@@ -367,8 +376,10 @@ function bindPlayer(clips,groups,label,finish){
   playButton.onclick=toggle;
   // Re-tapping restarts the highlighted turn without leaving single-turn mode.
   turnButton.onclick=()=>choose(selected<0?targets[0].row:selected);
-  $('[data-do=editNext]').onclick=()=>jump(targets.find(t=>t.row>selected)?.row??targets[0].row);
-  $('[data-do=editPrev]').onclick=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
+  const next=()=>jump(targets.find(t=>t.row>selected)?.row??targets[0].row);
+  const previous=()=>jump(targets.findLast(t=>t.row<selected)?.row??targets[0].row);
+  $('[data-do=editNext]').onclick=next;
+  $('[data-do=editPrev]').onclick=previous;
   $('[data-do=editRate]').onclick=e=>{
     rate=(rate+1)%rates.length;
     player.setRate(rates[rate]);
@@ -386,5 +397,6 @@ function bindPlayer(clips,groups,label,finish){
     window.removeEventListener('pagehide',pause);
     repeat.close();
     player.close();
+    session.close();
   };
 }

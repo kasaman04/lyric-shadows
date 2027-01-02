@@ -113,6 +113,55 @@ test('iPhone review unlocks on tap, ignores paused decodes and resumes at the sa
   assert.deepEqual(events,['resume','decode',0,.875]);
 });
 
+test('review media controls are active only for the opened player and release playback before calls',async()=>{
+  const {reviewSession}=await import('../public/speaking/review-session.mjs');
+  const handlers=new Map(),events=[];
+  const nav={audioSession:{type:'auto'},mediaSession:{setActionHandler(key,fn){
+    if(key==='stop')throw Error('unsupported');
+    if(fn)handlers.set(key,fn);
+    else handlers.delete(key);
+  }}};
+  const session=reviewSession({pause:()=>events.push('pause'),stop:()=>{},play:()=>events.push('play')},nav);
+  session.update(false);
+  assert.equal(nav.audioSession.type,'auto');
+  session.update(true);
+  assert.equal(nav.audioSession.type,'playback');
+  assert.equal(nav.mediaSession.playbackState,'playing');
+  handlers.get('pause')();
+  session.update(false);
+  assert.equal(nav.mediaSession.playbackState,'paused');
+  handlers.get('play')();
+  assert.deepEqual(events,['pause','play']);
+  session.close();
+  assert.equal(handlers.size,0);
+  assert.equal(nav.audioSession.type,'auto');
+  assert.equal(nav.mediaSession.playbackState,'none');
+  const basic=reviewSession({},{});
+  basic.update(true);
+  basic.close();
+});
+
+test('background single-turn loop leaves 1.5 seconds of silence at each speed without timers',async()=>{
+  const {repeatBuffer}=await import('../public/speaking/turn-loop.mjs');
+  const {turnWave}=await import('../public/speaking/review-audio.mjs');
+  const ctx={sampleRate:400,createBuffer(_,length){
+    const data=new Float32Array(length);
+    return {length,sampleRate:400,getChannelData:()=>data};
+  }};
+  const speech=ctx.createBuffer(1,800);
+  speech.getChannelData().fill(.5);
+  for(const speed of [.75,.9,1,1.25]){
+    const loop=repeatBuffer(ctx,speech,speed);
+    assert.equal((loop.length-speech.length)/ctx.sampleRate/speed,1.5);
+    assert.deepEqual(loop.getChannelData().slice(0,800),speech.getChannelData());
+    assert.ok(loop.getChannelData().slice(800).every(n=>n===0));
+    const file=new DataView(await turnWave(speech,speed).arrayBuffer());
+    assert.equal(file.getUint32(40,true),loop.length*2);
+    assert.equal(file.getInt16(44+799*2,true),16384);
+    assert.equal(file.getInt16(44+800*2,true),0);
+  }
+});
+
 test('one long utterance loops across clips without the surrounding speakers',async()=>{
   const {readTurn}=await import('../public/speaking/turn-loop.mjs');
   function buffer(samples){
