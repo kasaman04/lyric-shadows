@@ -75,16 +75,19 @@ export function openingLines(id,context={}){
 export function nextOpening(id, storage, context={}){
   const lines=openingLines(id,context);
   const key='speaking-opening:'+id;
-  let last;
+  let recent=[];
   try{
     storage??=window.localStorage;
-    last=storage.getItem(key);
-    // Earlier versions stored an index. Store text so changing the pool
-    // (first visit, returning, mood) cannot repeat a line at another index.
-    if(/^\d+$/.test(last))last=lines[Number(last)];
+    const last=storage.getItem(key);
+    // Older builds saved a single index or a single line.
+    if(last?.startsWith('[')){
+      const saved=JSON.parse(last);
+      if(Array.isArray(saved))recent=saved.filter(s=>typeof s==='string').slice(0,5);
+    }else if(last)recent=[/^\d+$/.test(last)?lines[Number(last)]:last];
   }catch{} // A greeting still works if persistent storage is unavailable.
-  const choices=lines.filter(line=>line!==last);
+  const blocked=recent.filter(line=>lines.includes(line)).slice(0,lines.length-1);
+  const choices=lines.filter(line=>!blocked.includes(line));
   const line=choices[Math.floor(Math.random()*choices.length)];
-  try{storage.setItem(key,line)}catch{}
+  try{storage.setItem(key,JSON.stringify([line,...recent.filter(s=>s!==line)].slice(0,5)))}catch{}
   return line;
 }

@@ -42,7 +42,8 @@ const actions=[['hint','ヒント'],['japanese','日本語'],['phone','終了']]
 const translateIcon=`<svg viewBox="0 0 32 32" class="translate-icon" aria-hidden="true"><path d="M16 17h-5l-5 4v-4H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2ZM18 11h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2v4l-6-4h-5a2 2 0 0 1-2-2v-7"/><text x="4" y="14">あ</text><path d="M18.5 23l3.5-9 3.5 9m-5.7-3h4.4"/></svg>`;
 const expressions=['listen','warm','talk','smile','laugh','surprise','think','concern','serious'];
 export class Call {
-  constructor(person,opts,demo,onEnd) {
+  constructor(person,opts,demo,onEnd,priorReplies) {
+    this.priorReplies=priorReplies;
     this.p=person;
     this.opts=opts;
     this.feelings=new Feelings(person.id,demo?{}:opts.continuity);
@@ -120,7 +121,8 @@ export class Call {
       dc.onclose=()=>this.end('通話が終了しました。');
       const offer=await pc.createOffer();
       await pc.setLocalDescription(offer);
-      const {sdp,reviewCard}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
+      const {sdp,reviewCard,topicKeys}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
+      this.topicKeys=topicKeys;
       this.reviewCard=reviewCard;
       if(!this.closed)await pc.setRemoteDescription({type:'answer',sdp});
     }catch(e){
@@ -287,7 +289,8 @@ export class Call {
     if(!this.opts.consider)return this.send({type:'response.create'});
     // Snapshot before transcription arrives or the adopted translation is logged.
     this.reviewContext={
-      itemId,translation:this.jaJob?.english,card:this.reviewCard,memory:this.opts.partnerMemory,
+      priorReplies:this.priorReplies,
+      itemId,translation:this.jaJob?.english,card:this.reviewCard,memory:this.opts.partnerMemory,recentSubjects:this.opts.continuity?.recentTopics,
       recent:this.lines.filter(l=>l.who!=='help'&&l.kind!=='replay').slice(-6)
         .map(l=>({speaker:l.who==='me'?'learner':this.p.name,text:l.text.slice(0,600)}))
     };
@@ -339,7 +342,7 @@ export class Call {
     if(this.closed||!this.review||this.review.key!==key)return;
     const {draft,context}=this.review;
     this.clearReview();
-    this.speakDraft(reviewedTurn(response,draft,{id:this.p.id,question:context.translation||context.question,card:this.reviewCard}));
+    this.speakDraft(reviewedTurn(response,draft,{id:this.p.id,question:context.translation||context.question,card:this.reviewCard,recent:context.recent}));
   }
   speakDraft(draft){
     // Include time already spent committing and composing the reply.
@@ -779,6 +782,7 @@ export class Call {
   finishAndSave(){
     if(this.closed)return;
     const record={person:this.p.id,at:this.started,duration:this.seconds(),lines:this.lines.sort((a,b)=>a.at-b.at),demo:this.demo};
+    if(this.topicKeys&&record.lines.some(l=>l.who==='me'))record.topicKeys=this.topicKeys;
     this.stop();
     this.onEnd(record);
   }

@@ -1,6 +1,6 @@
 import { $,root,api,esc,icon,clock,ib,image,avatar,header,modal,toast,records } from './ui.js';
 import { Call,demoScenes } from './call.js';
-import { nextCall } from './continuity.mjs';
+import { nextCall,priorReplies } from './continuity.mjs';
 import { goal,plays,done,progress,archived } from './progress.js';
 import { refreshConversation,correct,showCorrections,closeCorrections,voiceCorrections,cancelCorrections } from './corrections.js';
 import { mobile,enroll,revoke } from './ui.js';
@@ -214,7 +214,7 @@ function start(demo){
     summary(r);
     remember(r);
     correct(r,save,refreshCorrections);
-  });
+  },!demo&&opts.consider?priorReplies(p.id,historyList):undefined);
   call.start();
 }
 async function remember(r){

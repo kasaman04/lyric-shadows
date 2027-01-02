@@ -48,9 +48,50 @@ function partnerMemory(calls){
   }
   return result.trim();
 }
-export function nextCall(id,history,now=Date.now()){
-  const calls=history.filter(r=>r.person===id&&!r.deleted&&!r.demo&&Number.isFinite(r.at)&&
+// Classify existing transcripts locally. No additional call content is sent.
+const subjects={
+  food:/food|eat|ate|cook\w*|lunch|dinner|breakfast|ramen|adobo|coffee|restaurant|snacks?|desserts?/,
+  neighborhood:/neighbou?rs?|neighbou?rhood|street|local|parks?|shopkeeper/,
+  learning:/school|class\w*|homework|study\w*|learn\w*|exam\w*|lessons?/,
+  travel:/trips?|travel\w*|vacation|beach|trains?|flights?|tokyo|tourists?|suitcase/,
+  sports:/sports?|soccer|football|gym|surf\w*|basketball|jogging|bowling|workout|skating/,
+  family:/family|dad|mom|mum|father|mother|sisters?|brothers?|siblings?|parents?/,
+  habits:/habits?|routine|alarm|sleep\w*|overslept|morning/,
+  technology:/phones?|internet|online|apps?|computer|technology|robot|autocorrect|ai/,
+  animals:/pets?|dogs?|cats?|puppy|animals?|birds?|squirrel|parrot/,
+  money:/money|price\w*|cheap|expensive|budget|costs?|bought|paid|bills?/,
+  culture:/culture|festival\w*|museums?|manners|traditions?|customs/,
+  childhood:/childhood|playground|growing up|as a kid|little kid/,
+  music:/karaoke|duet|sing(?:s|ing|ers?)?|sang|music\w*|songs?|guitar|concerts?|bruno mars|norah jones/,
+  gaming:/gam(?:e|es|ing|er)|rocket league|fortnite|lag|ping|controller|ranked|tournament/,
+  work:/work(?:ing|ed)?(?! out\b)|jobs?|boss|business|customers?|office|career|sales|orders?|fired|overtime|manager|salary|co-?workers?|colleagues?|laid off/,
+  art:/art|sketch\w*|draw\w*|illustrat\w*|design\w*|studio|seaside|paint\w*|photos?|photography/,
+  relationships:/marriage|married|wedding|dates?|dating|romance|girlfriend|boyfriend|relationship\w*/,
+  film:/films?|movies?|cinema|camera|filming|documentary|anime/,
+  language:/language\w*|vocabulary|grammar|pronounc\w*|translation/
+};
+const subjectPatterns=Object.entries(subjects).map(([k,re])=>[k,new RegExp('\\b(?:'+re.source+')\\b','i')]);
+export function subjectsIn(text){
+  return subjectPatterns.filter(([,re])=>re.test(text)).map(([key])=>key);
+}
+function recentContext(calls){
+  const text=calls.slice(0,4).flatMap(r=>[r.memory,r.story,...(r.lines||[])
+    .filter(l=>(l.who==='me'||l.who==='partner')&&l.kind!=='replay').slice(-40).map(l=>l.text)]).join('\n');
+  const offeredTopics=[...new Set(calls.slice(0,6).flatMap(r=>Array.isArray(r.topicKeys)?r.topicKeys:[]))];
+  return {recentTopics:subjectsIn(text),offeredTopics};
+}
+function savedCalls(id,history){
+  return history.filter(r=>r.person===id&&!r.deleted&&!r.demo&&Number.isFinite(r.at)&&
     (r.memory||r.milestone||r.story||r.lines?.some(l=>l.who==='me'))).sort((a,b)=>b.at-a.at);
+}
+export const lineKey=text=>text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// Kept outside session options: past transcript lines never leave the browser here.
+export function priorReplies(id,history){
+  return new Set(savedCalls(id,history).slice(0,4).flatMap(r=>(r.lines||[])
+    .filter(l=>l.who==='partner'&&l.kind!=='replay'&&l.text).slice(-40).map(l=>lineKey(l.text))));
+}
+export function nextCall(id,history,now=Date.now()){
+  const calls=savedCalls(id,history);
   const today=day(now);
   const age=r=>Math.max(0,today-day(r.at));
   const gap=calls.length?age(calls[0]):0;
@@ -82,5 +123,5 @@ export function nextCall(id,history,now=Date.now()){
   // for opening a screen. Previously spoken details override suggested beats.
   const beat=Math.floor(elapsed/4)+Math.floor(calls.filter(r=>r.story).length/2);
   const stage=trust>=12?3:trust>=5?2:trust>=1?1:0;
-  return {continuity:{mood,bond,stage,beat,gap,returning:!!calls.length},memory:recall(calls),partnerMemory:partnerMemory(calls)};
+  return {continuity:{mood,bond,stage,beat,gap,returning:!!calls.length,...recentContext(calls)},memory:recall(calls),partnerMemory:partnerMemory(calls)};
 }

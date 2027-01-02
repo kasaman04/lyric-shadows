@@ -739,6 +739,90 @@ test('WebRTC exchanges the two form fields and returns only an SDP answer',async
   assert.match(s.instructions,/Speak naturally in character/);
   assert.equal(s.max_output_tokens,512);
 });
+test('rotate fresh subjects per partner, keep old conversations local and honor deletion',async()=>{
+  const {nextCall,priorReplies,subjectsIn}=await import('../public/speaking/continuity.mjs');
+  const {selectTopics}=require('../lib/speaking-topics');
+  const now=Date.UTC(2027,0,5);
+  const all=new Set();
+  for(const {id} of people){
+    const history=[];
+    for(let i=0;i<6;i++){
+      const {continuity}=nextCall(id,history,now);
+      const pair=selectTopics(id,continuity);
+      assert.equal(pair.keys.length,2);
+      assert.ok(pair.keys.every(k=>!continuity.offeredTopics.includes(k)));
+      for(const idea of pair.ideas){assert.ok(idea?.length>10);all.add(idea)}
+      history.push({at:now-10+i,person:id,topicKeys:pair.keys,lines:[{who:'me',text:'Thanks!'}]});
+    }
+    const next=nextCall(id,history,now);
+    assert.equal(next.continuity.offeredTopics.length,12);
+    assert.deepEqual(new Set(selectTopics(id,next.continuity).keys),new Set(history[0].topicKeys));
+  }
+  assert.equal(all.size,132);
+  const r={person:'alina',at:now,lines:[{who:'me',text:'Karaoke again?'},{who:'partner',text:'I usually eat ramen after work.'},
+    {who:'partner',text:'Play soccer?',kind:'replay'},{who:'help',text:'The neighbors have a cat.'}]};
+  const old=[r,{...r,person:'tyler',topicKeys:['sports']},{...r,demo:true,topicKeys:['tech']}];
+  const context=nextCall('alina',old,now);
+  assert.deepEqual(context.continuity.recentTopics,['food','music','work']);
+  assert.deepEqual(context.continuity.offeredTopics,[]);
+  assert.doesNotMatch(JSON.stringify(context),/ramen|Karaoke/);
+  assert.deepEqual([...priorReplies('alina',old)],['i usually eat ramen after work']);
+  assert.ok(!selectTopics('alina',context.continuity).keys.includes('food'));
+  assert.deepEqual(subjectsIn('I worked out at the gym.'),['sports']);
+  assert.deepEqual(subjectsIn("I'm single."),[]);
+  r.deleted=true;
+  assert.equal(priorReplies('alina',old).size,0);
+  assert.deepEqual(nextCall('alina',old,now).continuity.recentTopics,[]);
+});
+
+test('only server-owned ideas can enter the session and each mode yields to the learner',async t=>{
+  let instructions;
+  const request=await local(t,async(url,opts)=>{
+    const form=await new Response(opts.body).formData();
+    instructions=JSON.parse(form.get('session')).instructions;
+    return new Response('v=0\r\nanswer');
+  });
+  for(const p of people)for(const consider of [false,true]){
+    const continuity={recentTopics:['food','music','INJECTED'],offeredTopics:['travel','sports','INJECTED']};
+    const response=await request('session',{person:p.id,consider,continuity,sdp:'v=0\r\no=offer\r\n'});
+    const data=await response.json();
+    assert.equal(data.topicKeys.length,2);
+    assert.ok(data.topicKeys.every(k=>!['food','travel','sports'].includes(k)));
+    assert.match(instructions,/avoid leading with: food, music/);
+    assert.doesNotMatch(instructions,/INJECTED/);
+    assert.match(instructions,/The latest user turn takes priority/);
+    assert.match(instructions,/Only return if they bring it up themselves/);
+    assert.doesNotMatch(instructions,/Resume the original topic|return to a familiar topic/);
+  }
+});
+
+test('the editor catches old topic redirects and repeats, while allowing learner-led callbacks',async()=>{
+  const {reviewRequest,reviewedTurn}=await import('../public/speaking/consider.mjs');
+  const tyler=people.find(p=>p.id==='tyler');
+  const recent=[{speaker:'Tyler',text:'What games do you play?'}];
+  const question='My boss made me work overtime.';
+  const good={text:'Man, working late is rough. Did your boss at least say thanks?',pace:'chat'};
+  const bad={text:'That sounds tough. Anyway, do you play Rocket League?',pace:'chat'};
+  const rewrite=turn=>({status:'completed',output:[{type:'message',role:'assistant',content:[
+    {type:'output_text',text:JSON.stringify({pace:turn.pace,line:turn.text})}
+  ]}]});
+  const editor=(draft,context)=>reviewRequest('1',draft,tyler,{recent,...context}).response;
+  for(const ctx of [{question,itemId:'audio'},{translation:question}]){
+    const req=editor(bad,ctx);
+    assert.doesNotMatch(req.instructions,/Prefer KEEP/);
+    assert.match(req.input[0].content[0].text,/return to an old topic/);
+    assert.match(editor(good,ctx).instructions,/Prefer KEEP/);
+  }
+  assert.equal(reviewedTurn(rewrite(bad),good,{question,recent}),good);
+  assert.deepEqual(reviewedTurn(rewrite(good),bad,{question,recent}),good);
+  assert.deepEqual(reviewedTurn(rewrite(bad),good,{question:'What game should I try after work?',recent}),bad);
+  const repeat=editor({text:'What games do you play?'},{itemId:'audio'});
+  assert.match(repeat.input[0].content[0].text,/Same line again/);
+  const prior=editor({text:'My brother tried to cut his hair.'},{translation:'Anything new?',priorReplies:new Set(['my brother tried to cut his hair','private test phrase'])});
+  assert.match(prior.input[0].content[0].text,/Same line again/);
+  assert.doesNotMatch(JSON.stringify(prior),/private test phrase/);
+});
+
 test('each character only receives their own disposition and current life event',async()=>{
   const {lives}=require('../lib/speaking-life');
   const {nextCall}=await import('../public/speaking/continuity.mjs');
