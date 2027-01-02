@@ -306,6 +306,8 @@ test('drafts stay out of history and only the final spoken line is sent to the v
   const spoken=voiceRequest(text,people[0]).response;
   assert.ok(spoken.instructions.endsWith(JSON.stringify(text)));
   assert.equal(spoken.tool_choice,'none');
+  assert.deepEqual(spoken.input,[]);
+  assert.notEqual(spoken.conversation,'none');
   assert.deepEqual(spoken.output_modalities,['audio']);
 });
 
@@ -360,6 +362,55 @@ test('natural reactions and requested stories stay intact, weak and oversized dr
     result('[chat] Try this instead:\nSure!'),result('[chat] Sure! [quick] Yep.')]){
     assert.equal(reviewedTurn(response,vague),vague);
   }
+});
+
+test('live Realtime review wrappers preserve the edit without reading commentary',async()=>{
+  const {reviewedTurn,reviewRequest}=await import('../public/speaking/consider.mjs');
+  const draft={pace:'chat',text:'Not much, honestly. The game, something to play on, and a stable internet connection. Most people do better with a controller, but keyboard is fine if that’s your thing.'};
+  const context={question:'Okay, is there anything I need?',itemId:'q'};
+  const r=reviewRequest('1',draft,people.find(p=>p.id==='tyler'),context).response;
+  assert.ok(r.instructions.includes(context.question)&&r.instructions.includes(draft.text));
+  assert.doesNotMatch(r.instructions,/KEEP/);
+  const result=text=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]});
+  const expected={pace:'chat',line:'Just the game, something to play on, and decent internet.'};
+  const raw=JSON.stringify(expected);
+  const fence='\x60\x60\x60';
+  for(const s of ['স'+raw,'='+raw,'('+raw+')','['+raw.slice(1,-1)+']','>'+raw,'> '+raw,raw,fence+'json\n'+raw+'\n'+fence,'> '+fence+'json\n> '+raw+'\n> '+fence]){
+    assert.equal(reviewedTurn(result(s),draft).text,expected.line);
+  }
+  assert.equal(reviewedTurn(result('My answer: '+raw),draft),draft);
+  assert.equal(reviewedTurn(result('>'+raw+'\n'+raw),draft),draft);
+  const double=reviewRequest('2',{text:'What’s the role, and what are you most excited about?'},people[0],context);
+  assert.doesNotMatch(double.response.instructions,/KEEP/);
+  const teacher=reviewRequest('3',draft,people.find(p=>p.id==='adrian'),{...context,question:'Can you give me an example?'});
+  assert.match(teacher.response.instructions,/Keep the reasoning and one specific example/);
+  assert.doesNotMatch(teacher.response.instructions,/5–15 words/);
+  assert.match(r.instructions,/No tutorial/);
+});
+
+test('a plain spoken example survives a format error without accepting editorial notes',async()=>{
+  const {reviewedTurn}=await import('../public/speaking/consider.mjs');
+  const result=text=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]});
+  const reason='People often choose security over enjoyment when money feels tight.';
+  const example='For example, a designer might take a boring office job to cover rent and support family.';
+  const draft={pace:'reflect',text:reason+' '+example+' Someone else might hesitate to move or go back to school. There is also the question of how to explore options without giving up the current job.'};
+  const context={question:'Why? Can you give me an example?'};
+  const plain='Bills come first. '+example;
+  assert.equal(reviewedTurn(result(plain),draft,context).text,plain);
+  assert.equal(reviewedTurn(result('The original draft should be shortened.'),draft,context).text,reason+' '+example);
+  assert.equal(reviewedTurn(null,draft,{question:'Tell me the full story.'}),draft);
+});
+
+test('a friendly game invitation keeps the boundary without turning into coaching',async()=>{
+  const {reviewedTurn}=await import('../public/speaking/consider.mjs');
+  const context={id:'tyler',question:'If you want, we can play together sometime.'};
+  const draft={pace:'chat',text:'Nice, welcome to the chaos. Rocket League is car soccer with physics trolling you. I can’t set up a private session or swap contact stuff, but we can talk clips or your funniest whiff right here.'};
+  assert.equal(reviewedTurn(null,draft,context).text,'Nice, welcome to the chaos. I can’t set up a private session or swap contact stuff.');
+  for(const text of ["Nice invite, but I can't play off this chat—respect, though.",'Nice invite, but I can’t play off this chat—respect, though.']){
+    assert.equal(reviewedTurn(null,{...draft,text},context).text,text);
+  }
+  assert.equal(reviewedTurn(null,draft,{...context,id:'lucas'}),draft);
+  assert.equal(reviewedTurn(null,draft,{...context,question:'Can we play together? What do I need?'}),draft);
 });
 
 test('an edit should not add an interview or lose the artist the learner asked about',async()=>{

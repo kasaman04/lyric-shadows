@@ -339,7 +339,7 @@ export class Call {
     if(this.closed||!this.review||this.review.key!==key)return;
     const {draft,context}=this.review;
     this.clearReview();
-    this.speakDraft(reviewedTurn(response,draft,{question:context.translation||context.question,card:this.reviewCard}));
+    this.speakDraft(reviewedTurn(response,draft,{id:this.p.id,question:context.translation||context.question,card:this.reviewCard}));
   }
   speakDraft(draft){
     // Include time already spent committing and composing the reply.
