@@ -309,6 +309,79 @@ test('drafts stay out of history and only the final spoken line is sent to the v
   assert.deepEqual(spoken.output_modalities,['audio']);
 });
 
+test('the editor receives one partner and the current input, without adding history',async t=>{
+  const {reviewRequest}=await import('../public/speaking/consider.mjs');
+  const {people:cards}=require('../lib/speaking-background');
+  const request=await local(t,async()=>new Response('v=0\r\nanswer'));
+  for(const p of people){
+    const data=await (await request('session',{person:p.id,sdp:'v=0\r\no=offer\r\n',consider:true})).json();
+    assert.deepEqual(data.reviewCard,cards[p.id]);
+    const itemId='turn-'+p.id;
+    const {response:r,event_id}=reviewRequest('4',{text:'Yep.'},p,{itemId,card:data.reviewCard,recent:[]});
+    assert.equal(event_id,'review-4');
+    assert.equal(r.metadata.review,'4');
+    assert.equal(r.conversation,'none');
+    assert.deepEqual(r.output_modalities,['text']);
+    assert.equal(r.tool_choice,'none');
+    assert.deepEqual(r.input.at(-1),{type:'item_reference',id:itemId});
+    const context=JSON.parse(r.input[0].content[0].text);
+    assert.equal(context.candidate,'Yep.');
+    assert.deepEqual(context.card,cards[p.id]);
+    assert.ok(r.instructions.includes(p.profile));
+    if(p.id==='tyler')assert.match(r.instructions,/public chat/);
+  }
+  const translated=reviewRequest('5',{text:'Sure.'},people[0],{translation:'Can we meet tomorrow?'});
+  assert.equal(translated.response.input.at(-1).content[0].text,'Can we meet tomorrow?');
+});
+
+test('natural reactions and requested stories stay intact, weak and oversized drafts are editable',async()=>{
+  const {reviewedTurn,reviewCues}=await import('../public/speaking/consider.mjs');
+  const result=text=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]});
+  const invitation={pace:'reflect',text:"Haha, that’s a sweet offer. I can’t set up off-platform games or meetups, though. But we can totally talk through it here—like what you’d enjoy, how to start, or I can give you a couple beginner tips for whatever you try. If you pick one, I’ll help you get set without the skill issue pain."};
+  assert.ok(reviewCues(invitation.text).some(v=>v.includes('service')));
+  const rewrite=(pace,line)=>result(JSON.stringify({pace,line}));
+  assert.deepEqual(reviewedTurn(rewrite('quick',"Ha, you'd probably destroy me."),invitation),
+    {pace:'quick',text:"Ha, you'd probably destroy me."});
+  assert.ok(reviewCues("Nice! Where do you want to go? When?").length);
+  const vague={text:'I love it!',pace:'quick'};
+  assert.ok(reviewCues(vague.text).length);
+  assert.equal(reviewedTurn(rewrite('chat','Bruno Mars. My sister got me into his music.'),vague).text,
+    'Bruno Mars. My sister got me into his music.');
+  for(const text of ['Barely!', 'Bruno Mars.', 'No, thanks.', 'My sister Mara. She works in Manila.',
+    'I used to hate mornings. Then I started walking to the market with my mum on Saturdays. We always stopped for coffee on the way back. That was the only time we really had to ourselves.']){
+    const original={text,pace:'recall'};
+    assert.deepEqual(reviewedTurn(result('KEEP'),original),original);
+  }
+  for(const response of [null,{status:'failed'},{status:'incomplete'},result('My analysis: too short.'),
+    rewrite('quick','KEEP'),rewrite('chat','REWRITE: incomplete'),rewrite('quick','[laughs]'),rewrite('chat',' '),
+    rewrite('chat','KEEP because it sounds natural.'),rewrite('fast','Hi!'),rewrite('quick',123),result('null'),
+    result('{"line":"Hi!","pace":"chat","notes":"x"}'),result('{"line":"Hi!","pace":"chat"'),
+    result('[quick] KEEP because it sounds natural.'),result('[chat] Here is the revised reply: Sure!'),
+    result('[chat] Try this instead:\nSure!'),result('[chat] Sure! [quick] Yep.')]){
+    assert.equal(reviewedTurn(response,vague),vague);
+  }
+});
+
+test('an edit should not add an interview or lose the artist the learner asked about',async()=>{
+  const {reviewedTurn}=await import('../public/speaking/consider.mjs');
+  const {people:cards}=require('../lib/speaking-background');
+  const result=line=>({status:'completed',output:[{type:'message',role:'assistant',content:[
+    {type:'output_text',text:JSON.stringify({line,pace:'chat'})}
+  ]}]});
+  const draft={text:'Ha, you’d probably win.',pace:'quick'};
+  for(const line of ["What do you play? How often? Are you any good?",
+    "I can give you a couple of beginner tips or we can talk through your options, and if you pick one I can help you get set up and then walk you through the next steps."]){
+    assert.equal(reviewedTurn(result(line),draft),draft);
+  }
+  for(const [id,artist] of [['alina','Bruno Mars'],['minjun','IU'],['lucas','M83'],['emma','Édith Piaf']]){
+    const song={text:"I love this one. It's by "+artist+".",pace:'quick'};
+    const context={question:'Who sings this one?',card:cards[id]};
+    assert.equal(reviewedTurn(result('My sister loves it too.'),song,context),song);
+    assert.equal(reviewedTurn(result(artist+'.'),song,context).text,artist+'.');
+    assert.equal(reviewedTurn(result('My sister.'),song,{...context,question:'Who showed you this song?'}).text,'My sister.');
+  }
+});
+
 test('both models and both modes use only the selected biography and a stable day',()=>{
   const {people:cards,background}=require('../lib/speaking-background');
   const now=Date.UTC(2027,0,2,1);

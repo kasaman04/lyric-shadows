@@ -2,7 +2,7 @@ import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
 import { captureJapanese,translateJapanese } from './japanese.js';
 import { bindHold } from './hold.mjs';
 import { ReplyLimit,excerpt,isLongReply,preview } from './reply-limit.mjs';
-import { draftRequest,readDraft,voiceRequest,remainingPause } from './consider.mjs';
+import { draftRequest,readDraft,reviewRequest,reviewedTurn,voiceRequest,remainingPause } from './consider.mjs';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -120,7 +120,8 @@ export class Call {
       dc.onclose=()=>this.end('通話が終了しました。');
       const offer=await pc.createOffer();
       await pc.setLocalDescription(offer);
-      const {sdp}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
+      const {sdp,reviewCard}=await api('session',{sdp:offer.sdp,person:p.id,...this.opts},this.abort.signal);
+      this.reviewCard=reviewCard;
       if(!this.closed)await pc.setRemoteDescription({type:'answer',sdp});
     }catch(e){
       this.end(e.name==='NotAllowedError'?'通話にはマイクの許可が必要です。':e.name==='NotFoundError'?'マイクが見つかりません。':e.message);
@@ -282,8 +283,14 @@ export class Call {
       this.listen();
     }else this.history.finish(this.responseId,true);
   }
-  askPartner(){
+  askPartner(itemId){
     if(!this.opts.consider)return this.send({type:'response.create'});
+    // Snapshot before transcription arrives or the adopted translation is logged.
+    this.reviewContext={
+      itemId,translation:this.jaJob?.english,card:this.reviewCard,memory:this.opts.partnerMemory,
+      recent:this.lines.filter(l=>l.who!=='help'&&l.kind!=='replay').slice(-6)
+        .map(l=>({speaker:l.who==='me'?'learner':this.p.name,text:l.text.slice(0,600)}))
+    };
     const key=String(++this.draftNumber);
     this.draftKey=key;
     this.waiting=true;
@@ -294,6 +301,7 @@ export class Call {
   }
   draftFailed(){
     this.draftKey=null;
+    this.clearReview();
     clearTimeout(this.replyTimeout);
     clearTimeout(this.speakTimer);
     this.waiting=this.awaitingReply=false;
@@ -314,6 +322,26 @@ export class Call {
       return;
     }
     if(!draft?.text)return this.draftFailed();
+    const key=response.metadata.draft;
+    const context=this.reviewContext;
+    this.reviewContext=null;
+    if(!context?.itemId&&!context?.translation)return this.speakDraft(draft);
+    this.review={key,draft,context};
+    this.reviewTimer=setTimeout(()=>this.finishReview(key),6000);
+    this.send(reviewRequest(key,draft,this.p,context));
+  }
+  clearReview(){
+    clearTimeout(this.reviewTimer);
+    this.review=null;
+    this.reviewContext=null;
+  }
+  finishReview(key,response){
+    if(this.closed||!this.review||this.review.key!==key)return;
+    const {draft,context}=this.review;
+    this.clearReview();
+    this.speakDraft(reviewedTurn(response,draft,{question:context.translation||context.question,card:this.reviewCard}));
+  }
+  speakDraft(draft){
     // Include time already spent committing and composing the reply.
     const delay=remainingPause(draft.pace,performance.now()-this.releasedAt);
     if(delay>0&&!this.jaJob)this.face(draft.pace==='reflect'||draft.pace==='recall'?'think':this.feelings.speaking(draft.text));
@@ -343,6 +371,14 @@ export class Call {
     this.history.showPosition();
   }
   event(e){
+    if(e.response?.metadata?.review){
+      if(e.type==='response.done')this.finishReview(e.response.metadata.review,e.response);
+      return;
+    }
+    if(e.type==='error'&&e.error?.event_id?.startsWith('review-')){
+      this.finishReview(e.error.event_id.slice(7));
+      return;
+    }
     if(e.response?.metadata?.draft){
       if(e.type==='response.done')this.finishDraft(e.response);
       return;
@@ -356,10 +392,14 @@ export class Call {
         this.pendingCommit=false;
         this.turnTimes.set(e.item_id,this.since??this.seconds());
         // Only ask for a reply once the server has accepted this turn.
-        this.askPartner();
+        this.askPartner(e.item_id);
         break;
       case 'conversation.item.input_audio_transcription.completed':
         if(this.jaJob&&!this.turnTimes.has(e.item_id))return;
+        if(e.item_id){
+          const context=this.reviewContext||this.review?.context;
+          if(context?.itemId===e.item_id)context.question=e.transcript;
+        }
         this.log('me',e.transcript,'',this.turnTimes.get(e.item_id)??this.since);
         this.turnTimes.delete(e.item_id);
         if(!this.userSpeaking && (this.awaitingReply||(this.waiting&&!this.partial))){
@@ -718,6 +758,7 @@ export class Call {
   }
   stop(){
     this.closed=true;
+    this.clearReview();
     clearTimeout(this.speakTimer);
     this.draftKey=null;
     this.limit.reset();
