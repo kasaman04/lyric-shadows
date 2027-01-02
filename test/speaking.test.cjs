@@ -122,7 +122,7 @@ test('pub and random chat have independent settings and review voices',async t=>
     return Response.json({audio_base64:'dGVzdA==',voice_segments:segments});
   });
   const config=await (await request('config')).json();
-  for(const [id,scene,voice,review] of [['alina',/karaoke pub in Japan/,'marin','laura'],['tyler',/random video chat/,'ballad','liam']]){
+  for(const [id,scene,voice,review] of [['alina',/karaoke pub in Japan/,'marin','laura'],['tyler',/random video chat/,'ballad','harry']]){
     const p=people.find(p=>p.id===id);
     assert.equal((await request('session',{person:id,sdp:'v=0\r\no=offer\r\n'})).status,200);
     const session=sent;
@@ -133,10 +133,9 @@ test('pub and random chat have independent settings and review voices',async t=>
     assert.equal(session.audio.output.voice,voice);
     assert.ok(config.voices.includes(voice));
     assert.equal(p.review,review);
-    assert.ok(VOICE_PROFILES.some(v=>v.key===review));
     const turns=[{who:'partner',en:openings[id][0]},{who:'me',en:'Hey!'}];
     assert.deepEqual((await (await request('audio',{person:id,turns})).json()).cues,[0,1]);
-    assert.equal(reviewId,VOICE_PROFILES.find(v=>v.key===review).id);
+    assert.equal(reviewId,id==='tyler'?'SOYHLrjzK2X1ezoPC6cr':VOICE_PROFILES.find(v=>v.key===review).id);
   }
   assert.match(sessionFor(people[2],{}).instructions,/study in the Philippines/);
 });
@@ -896,6 +895,30 @@ test('full review preserves the original, checks every learner turn and rejects 
     assert.equal((await request('corrections',{...body,turns})).status,400);
   }
   assert.equal(calls.length,2);
+});
+test('Tyler and the learner use distinct voices for dialogue and solo, Min-jun still uses Liam',async t=>{
+  const {VOICE_PROFILES}=require('../lib/voice-catalog');
+  const mark=VOICE_PROFILES.find(v=>v.key==='mark').id;
+  const liam=VOICE_PROFILES.find(v=>v.key==='liam').id;
+  const harry='SOYHLrjzK2X1ezoPC6cr';
+  let ids;
+  const request=await local(t,async(url,opts)=>{
+    const {inputs}=JSON.parse(opts.body);
+    if(!inputs){
+      ids=[url.match(/text-to-speech\/([^?]+)/)[1]];
+      return new Response(Buffer.from('test'));
+    }
+    ids=inputs.map(v=>v.voice_id);
+    return Response.json({audio_base64:'dGVzdA==',voice_segments:inputs.map((v,i)=>({...v,dialogue_input_index:i,start_time_seconds:i}))});
+  });
+  for(const [person,key,id] of [['tyler','harry',harry],['minjun','liam',liam]]){
+    const partner={who:'partner',en:'Your turn.'},me={who:'me',en:'Got it.'};
+    for(const turns of [[partner],[me],[me,partner,me]]){
+      const data=await (await request('audio',{person,turns})).json();
+      assert.equal(data.reviewVoice,turns.includes(partner)?key:undefined);
+      assert.deepEqual(ids,turns.map(t=>t===partner?id:mark));
+    }
+  }
 });
 test('last single line of a corrected call uses the assigned voice and starts at zero',async t=>{
   const request=await local(t,async(url,opts)=>{

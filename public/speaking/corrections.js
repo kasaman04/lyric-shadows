@@ -7,6 +7,7 @@ export { groupsFor };
 const labels={grammar:'文法',polish:'より自然に',good:'自然な表現',unclear:'要確認'};
 const jobs=new Map();
 const voicing=new Set();
+const updatingVoice=new Set();
 const spoken=r=>r.lines.map((line,index)=>({...line,index})).filter(l=>l.who==='me'||l.who==='partner');
 const complete=r=>r.edits?.length>0 && r.edits.length===spoken(r).length;
 let active,dispose,finish;
@@ -81,6 +82,14 @@ export function showCorrections(r,p,config,finishPlay,save){
   active=r;
   finish=()=>finishPlay(r);
   const talk=$('.edited-talk');
+  if(r.person==='tyler'&&!r.demo){
+    const button=document.createElement('button');
+    button.id='updateTyler';
+    button.className='link';
+    button.hidden=true;
+    talk.before(button);
+    button.onclick=()=>updateTyler(r,config.eleven,save);
+  }
   function select(excluded){
     if(active!==r||!selectable(r))return;
     r.audioExcluded=excluded;
@@ -160,6 +169,43 @@ function selectionControls(r,editable){
   });
   return {selected,total};
 }
+// Original cached dialogue is never overwritten. Reuse learner-only groups,
+// and save each new mixed clip so a failed request can resume without charging twice.
+function oldTylerGroups(r,groups){
+  if(r.person!=='tyler'||r.demo)return [];
+  return groups.flatMap((g,i)=>g.some(t=>t.who==='partner')&&r.editClips[i].reviewVoice!=='harry'?[i]:[]);
+}
+async function updateTyler(r,eleven,save){
+  if(r!==active||r.deleted||updatingVoice.has(r))return;
+  const groups=groupsFor(r.edits,r.audioExcluded);
+  if(r.editClips?.length!==groups.length)return;
+  const pending=oldTylerGroups(r,groups).filter(i=>!r.tylerUpdates?.[i]);
+  if(!pending.length){
+    r.originalTyler=!r.originalTyler;
+    renderAudio(r,eleven);
+    await save(r);
+    return;
+  }
+  const chars=pending.reduce((n,i)=>n+groups[i].reduce((m,t)=>m+t.en.length,0),0);
+  if(!eleven||!confirm(`Tylerの声をHarryに変更しますか？\nTylerを含む区間を2人の声で作り直します。あなた役はMarkのままです。\nElevenLabsのクレジットを使用（${chars}文字）。元の音声にも戻せます。`))return;
+  updatingVoice.add(r);
+  r.tylerUpdates??={};
+  renderAudio(r,eleven);
+  try{
+    for(const i of pending){
+      if(r.deleted)return;
+      const clip=await createClip(r,groups[i]);
+      if(r.deleted)return;
+      if(clip.reviewVoice!=='harry')throw Error('新しい声を確認できませんでした。');
+      r.tylerUpdates[i]=clip;
+      await save(r);
+    }
+  }catch(e){if(!r.deleted)toast(e.message)}
+  finally{
+    updatingVoice.delete(r);
+    if(!r.deleted)renderAudio(r,eleven);
+  }
+}
 function renderAudio(r,eleven){
   if(active!==r)return;
   const area=$('#voiceOrder');
@@ -171,7 +217,20 @@ function renderAudio(r,eleven){
   if(voicing.has(r)){area.innerHTML=`<p class="working">音声を作成中…　${done} / ${groups.length}</p>`;return}
   if(done&&done===groups.length){
     area.innerHTML='';
-    dispose=bindPlayer(r.editClips,groups,progress(r),finish);
+    const old=oldTylerGroups(r,groups);
+    const updated=old.length&&old.every(i=>r.tylerUpdates?.[i]);
+    if(old.length){
+      const button=$('#updateTyler');
+      button.hidden=!eleven&&!updated;
+      button.disabled=updatingVoice.has(r);
+      button.textContent=button.disabled?'Tylerの新しい音声を作成中…':updated
+        ?(r.originalTyler?'新しい声（Harry）で聞く':'元の声（Liam）で聞く')
+        :(old.some(i=>r.tylerUpdates?.[i])?'Tylerの音声変更を再開':'Tylerの声を変更する');
+    }
+    const clips=updated&&!r.originalTyler?r.editClips.map((clip,i)=>r.tylerUpdates[i]||clip):r.editClips;
+    dispose?.();
+    $('.edited-talk .active')?.classList.remove('active');
+    dispose=bindPlayer(clips,groups,progress(r),finish);
     return;
   }
   if(!r.demo&&!eleven){area.textContent='音声作成にはElevenLabsの設定が必要です。';return}
@@ -184,6 +243,12 @@ function renderAudio(r,eleven){
     <small>${r.demo?'画面デモでは音声を作成しません':`ElevenLabsのクレジットを使用（${remaining.toLocaleString('ja-JP')}文字）`}</small>`;
 }
 
+async function createClip(r,group){
+  const turns=group.map(({who,en})=>({who,en}));
+  const data=await api('audio',{person:r.person,turns});
+  const blob=new Blob([Uint8Array.from(atob(data.audio),c=>c.charCodeAt(0))],{type:'audio/mpeg'});
+  return {blob,cues:data.cues,reviewVoice:data.reviewVoice};
+}
 export async function voiceCorrections(r,save,eleven){
   if(r.demo||r.deleted||!complete(r)||r!==active||!eleven||voicing.has(r))return;
   const groups=groupsFor(r.edits,r.audioExcluded);
@@ -193,11 +258,9 @@ export async function voiceCorrections(r,save,eleven){
   renderAudio(r,eleven);
   try{
     while(!r.deleted && r.editClips.length<groups.length){
-      const turns=groups[r.editClips.length].map(({who,en})=>({who,en}));
-      const data=await api('audio',{person:r.person,turns});
+      const clip=await createClip(r,groups[r.editClips.length]);
       if(r.deleted)return;
-      const blob=new Blob([Uint8Array.from(atob(data.audio),c=>c.charCodeAt(0))],{type:'audio/mpeg'});
-      r.editClips.push({blob,cues:data.cues});
+      r.editClips.push(clip);
       await save(r);
       if(r.editClips.length<groups.length)renderAudio(r,eleven);
     }
