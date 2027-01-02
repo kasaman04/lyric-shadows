@@ -1,7 +1,7 @@
 import { $,root,api,esc,clock,icon,ib,image,toast,modal } from './ui.js';
 import { captureJapanese,translateJapanese } from './japanese.js';
 import { bindHold } from './hold.mjs';
-import { ReplyLimit,excerpt,isLongReply } from './reply-limit.mjs';
+import { ReplyLimit,excerpt,isLongReply,preview } from './reply-limit.mjs';
 import { TurnHistory } from './turn-history.js';
 import { nextOpening } from './openings.mjs';
 
@@ -339,7 +339,7 @@ export class Call {
         this.waiting=true;this.partial='';this.spokenAt=this.seconds();this.updateHold();break;
       case 'response.output_audio_transcript.delta':
         this.partial+=e.delta;
-        this.history.words(e.response_id,this.partial,false);
+        this.history.words(e.response_id,this.replayId?this.partial:preview(this.partial),false);
         if(!this.userSpeaking)this.face(this.feelings.speaking(this.partial));
         break;
       case 'response.output_audio_transcript.done':
@@ -347,7 +347,7 @@ export class Call {
         const repeated=this.replayId!=null&&this.replayId===e.response_id;
         // A long, already-generated transcript may still be cut during playback.
         // Translate only the final caption in that case.
-        this.history.words(e.response_id,this.partial,repeated||!isLongReply(this.partial));
+        this.history.words(e.response_id,repeated?this.partial:preview(this.partial),repeated||!isLongReply(this.partial));
         this.log('partner',e.transcript,repeated?'replay':'',this.spokenAt);
         if(e.transcript?.trim())this.partnerLine=this.lines.at(-1);
         if(!repeated&&!this.userSpeaking){
@@ -359,7 +359,7 @@ export class Call {
       case 'output_audio_buffer.started':
         if(this.playing)break;
         this.audio.muted=!this.sound;
-        if(!this.replayId)this.limit.start(elapsed=>this.stopPartner(elapsed));
+        if(!this.replayId)this.limit.start(elapsed=>this.stopPartner(elapsed),this.opts.speed||this.p.speed);
         this.awaitingReply=false;
         if(this.jaJob?.sent)this.stopJapanese();
         if((this.hint||this.translation) && !this.userSpeaking)this.clear();
@@ -369,7 +369,11 @@ export class Call {
         break;
       case 'output_audio_buffer.cleared':
       case 'output_audio_buffer.stopped':
+        if(id&&this.responseId&&id!==this.responseId)break;
         this.limit.reset();
+        if(e.type==='output_audio_buffer.stopped'&&!this.replayId&&isLongReply(this.partial)){
+          this.history.words(e.response_id,this.partial,true);
+        }
         this.history.finish(e.response_id,e.type==='output_audio_buffer.cleared');
         this.listen();break;
       case 'response.done': {

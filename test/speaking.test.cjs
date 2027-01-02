@@ -175,52 +175,72 @@ test('replay moves through partner turns, jumps to latest and resets on push-to-
   assert.equal(history.selected.text,'fourth');
 });
 
-test('normal speech can cross both old deadlines and pause without being cut',async t=>{
-  const {ReplyLimit,isLongReply}=await import('../public/speaking/reply-limit.mjs');
+test('short turns and a complete reason survive thinking pauses at all voice speeds',async t=>{
+  const {ReplyLimit,isLongReply,preview}=await import('../public/speaking/reply-limit.mjs');
   t.mock.timers.enable({apis:['setTimeout','Date']});
   const limit=new ReplyLimit(Date.now);
-  const stops=[];
-  const normal="Oh no, what happened? I thought you were looking forward to your first day.";
-  assert.equal(isLongReply(normal),false);
-  limit.start(ms=>stops.push(ms));
-  for(const gap of [5100,4100,3100]){
-    limit.sample(.1,normal);
-    t.mock.timers.tick(gap);
-    for(let i=0;i<10;i++)limit.sample(0,normal);
+  for(const speed of [.85,1,1.1]){
+    for(const normal of ['Oh, really? Lucky me!',"I had to miss my last train because the meeting ran late last night."]){
+      assert.equal(isLongReply(normal),false);
+      assert.equal(preview(normal),normal);
+      limit.start(()=>assert.fail('early cut'),speed);
+      limit.sample(.1,normal);
+      t.mock.timers.tick(Math.round(5300/speed));
+      for(let i=0;i<10;i++)limit.sample(0,normal);
+      limit.reset();
+      t.mock.timers.tick(20000);
+    }
   }
-  limit.reset();
-  t.mock.timers.tick(20000);
-  assert.deepEqual(stops,[]);
 });
 
-test('monologues stop at a late break or a hard ceiling and the next reply starts fresh',async t=>{
-  const {ReplyLimit,excerpt}=await import('../public/speaking/reply-limit.mjs');
+test('hand off at sentence gaps, then longer phrase breaks, even with queued audio',async t=>{
+  const {ReplyLimit,excerpt,preview}=await import('../public/speaking/reply-limit.mjs');
   t.mock.timers.enable({apis:['setTimeout','Date']});
   const limit=new ReplyLimit(Date.now);
   const stops=[];
-  const start=()=>limit.start(ms=>stops.push(ms));
-  const long='word '.repeat(60);
-  start();
+  const stop=ms=>stops.push(ms);
+  const long="That's great! Coffee's on me. Do you want to go somewhere else, or should we go to the movies?";
+  const alina="Nice, that’s a perfect way to spend a little free time—just popping by like you own the place, huh? I love that. You look like you want a little chat and a drink, maybe? Or are you here just to steal the spotlight with a karaoke pick later?";
+  assert.ok(!preview(alina).includes('karaoke'));
+  limit.start(stop);
+  t.mock.timers.tick(2000);
+  for(let i=0;i<7;i++)limit.sample(0,long);
   limit.sample(.1,long);
-  t.mock.timers.tick(11999);
-  for(let i=0;i<10;i++)limit.sample(0,long);
+  for(let i=0;i<4;i++)limit.sample(0,long);
   assert.deepEqual(stops,[]);
-  t.mock.timers.tick(1);
-  for(let i=0;i<6;i++)limit.sample(0,long);
-  assert.deepEqual(stops,[12000]);
-  start();
-  t.mock.timers.tick(15999);
+  limit.sample(0,long);
+  assert.deepEqual(stops,[2000]);
+  assert.equal(excerpt(long,2000),"That's great! Coffee's on me.");
+  limit.start(stop);
+  limit.sample(.1,alina);
+  t.mock.timers.tick(3100);
+  for(let i=0;i<6;i++)limit.sample(0,alina);
   assert.equal(stops.length,1);
-  t.mock.timers.tick(1);
-  assert.deepEqual(stops,[12000,16000]);
-  start();
-  limit.reset();
-  t.mock.timers.tick(20000);
-  assert.equal(stops.length,2);
-  assert.equal(excerpt(long,16000).split(' ').length,40);
-  assert.equal(excerpt(long,16000,.85).split(' ').length,34);
-  const prefix='word '.repeat(26)+'done.';
-  assert.equal(excerpt(prefix+' '+long,12000),prefix);
+  limit.sample(.1,alina);
+  t.mock.timers.tick(1400);
+  for(let i=0;i<5;i++)limit.sample(0,alina);
+  assert.deepEqual(stops,[2000,4500]);
+  assert.equal(excerpt(alina,4500),'Nice, that’s a perfect way to spend a little free time…');
+});
+
+test('continuous speech or missing meter has a speed-adjusted ceiling and resets cleanly',async t=>{
+  const {ReplyLimit,excerpt}=await import('../public/speaking/reply-limit.mjs');
+  const long='Depends on the hours. I could go into more detail about every single thing that happened the other day. Any thoughts?';
+  assert.equal(excerpt(long,6800),'Depends on the hours. I could go into more detail about every single thing that happened the…');
+  t.mock.timers.enable({apis:['setTimeout','Date']});
+  const limit=new ReplyLimit(Date.now);
+  const stops=[];
+  for(const speed of [1,.85,1.1]){
+    const deadline=Math.floor(6800/speed);
+    limit.start(ms=>stops.push(ms),speed);
+    t.mock.timers.tick(deadline-1);
+    assert.deepEqual(stops,[]);
+    t.mock.timers.tick(1);
+    assert.equal(stops.pop(),deadline);
+    limit.start(()=>assert.fail('timer left over'));
+    limit.reset();
+    t.mock.timers.tick(20000);
+  }
 });
 
 test('speaking page keeps its loaded version and exposes the current build via HEAD',async t=>{
@@ -257,12 +277,12 @@ test('each partner gets only their own quick, everyday and developed examples on
     const examples=lives[p.id].rhythm;
     assert.equal(examples.length,3,p.id);
     const [quick,chat,detail]=examples.map(([,answer])=>answer.trim().split(/\s+/).length);
-    assert.ok(quick<=5 && quick<chat && chat<=15 && detail>15,p.id);
+    assert.ok(quick<=4 && quick<chat && chat<=8 && detail>chat && detail<=14,p.id);
     for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-2.1']){
       const {instructions}=sessionFor(p,{model,memory:'We discussed a trip last time.'});
-      assert.match(instructions,/first natural handoff.*last few replies ran long/);
-      assert.match(instructions,/5–15 words, a guide only/);
-      assert.match(instructions,/short follow-up can invite a fuller answer/);
+      assert.match(instructions,/first natural handoff/);
+      assert.match(instructions,/usually 3–8 words/);
+      assert.match(instructions,/one concrete detail or reason in up to 14 words/);
       assert.match(instructions,/Never treat these as memories or scripts/);
       const pairs=instructions.split('\n').filter(line=>line.startsWith('Learner: '));
       assert.deepEqual(pairs,examples.map(([q,a])=>'Learner: '+q+' → You: '+a));
@@ -276,8 +296,8 @@ test('both call models leave pacing to the conversation for every partner',()=>{
     assert.equal(s.model,model);
     assert.equal(s.max_output_tokens,512);
     assert.match(s.instructions,/conversation so far.*Do not rely on keywords/);
-    assert.match(s.instructions,/react and ask a genuine follow-up/);
-    assert.match(s.instructions,/Avoid monologues/);
+    assert.match(s.instructions,/Never stack questions/);
+    assert.match(s.instructions,/learner should do most of the talking/);
     assert.doesNotMatch(s.instructions,/give_context|within three seconds|at most \d+ words|ONE short sentence|Never tack|Pick ONE move/);
     assert.deepEqual(s.tools.map(t=>t.name),['learning_help']);
     assert.match(s.instructions,/play along in character.*Stay in the scene across turns/);

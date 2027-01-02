@@ -1,36 +1,60 @@
-// A backstop for monologues. The partner decides when a normal reply is done.
-const PAUSE_AFTER_MS=12000;
-const MAX_MS=16000;
-
+// The model aims for a single exchange. Use actual pauses for overruns.
+// Scale wall time for the chosen voice speed, including the slow setting.
+const MAX_MS=6800;
+const MAX_WORDS=14;
+const split=text=>text.trim().replace(/—(?=\S)/g,'— ').split(/\s+/);
 export function isLongReply(text){
-  return text.trim().split(/\s+/).length>30;
+  return split(text).length>MAX_WORDS;
 }
 
-// Only used after a forced stop. WebRTC transcripts can lead playback,
-// so approximate the audible portion and prefer a nearby sentence end.
-export function excerpt(text,elapsed,speed=1){
-  const words=text.trim().split(/\s+/);
-  const estimate=Math.round(elapsed/1000*2.5*speed);
-  if(words.length<=estimate)return text.trim();
-  for(let i=estimate-1;i>=estimate-8&&i>=0;i--){
-    if(/[!?。！？.]["”’)]*$/.test(words[i])&&!/^(?:Mr|Mrs|Ms|Dr|St|e\.g|i\.e)\.$/i.test(words[i])){
-      return words.slice(0,i+1).join(' ');
-    }
+// Streaming text can run far ahead of the voice. Don't show the whole
+// monologue while we are still waiting for an audible sentence boundary.
+export function preview(text){
+  return isLongReply(text)?split(text).slice(0,MAX_WORDS).join(' ')+'…':text;
+}
+
+function estimate(elapsed,speed){
+  return Math.max(1,Math.round(elapsed/1000*2.5*speed));
+}
+function sentenceEnd(word){
+  return /[!?。！？.]["”’)]*$/.test(word)&&!/^(?:Mr|Mrs|Ms|Dr|St|e\.g|i\.e)\.$/i.test(word);
+}
+// No word timestamps on the incoming WebRTC track. Look just around
+// the estimated word position rather than returning a much earlier sentence.
+function boundary(words,n,allowAhead=true){
+  for(const end of allowAhead?[n,n-1,n+1,n-2]:[n,n-1,n-2]){
+    if(end>=2&&end<words.length&&sentenceEnd(words[end-1]))return end;
   }
-  return words.slice(0,estimate).join(' ')+'…';
+  return 0;
+}
+
+export function excerpt(text,elapsed,speed=1){
+  const words=split(text);
+  const n=estimate(elapsed,speed);
+  if(words.length<=n)return text.trim();
+  // When speech had no pause, don't round up to an unheard sentence end.
+  const end=boundary(words,n,elapsed*speed<MAX_MS-1);
+  if(end)return words.slice(0,end).join(' ');
+  let cut=n;
+  for(let i=n-1;i>=Math.max(0,n-3);i--){
+    if(/[,;:–—]$/.test(words[i])){cut=i+1;break}
+  }
+  const fragment=words.slice(0,cut).join(' ').replace(/[,;:–—]+$/,'');
+  return sentenceEnd(fragment)?fragment:fragment+'…';
 }
 
 export class ReplyLimit {
   constructor(now=()=>performance.now()){
     this.now=now;
   }
-  start(stop){
+  start(stop,speed=1){
     this.reset();
     this.started=this.now();
+    this.speed=speed;
     this.stop=stop;
-    this.timer=setTimeout(()=>this.finish(),MAX_MS);
+    this.timer=setTimeout(()=>this.finish(),Math.floor(MAX_MS/speed));
   }
-  // The level meter samples every 40 ms. Ignore pauses in normal replies.
+  // At 40 ms per sample, wait for a real gap, not a quiet consonant.
   sample(rms,text){
     if(!this.stop)return;
     if(rms>.008){
@@ -38,8 +62,12 @@ export class ReplyLimit {
       this.quiet=0;
       return;
     }
-    if(!this.heard||this.now()-this.started<PAUSE_AFTER_MS)return;
-    if(++this.quiet>=6 && isLongReply(text))this.finish();
+    if(!this.heard||++this.quiet<5||!isLongReply(text))return;
+    const elapsed=this.now()-this.started;
+    const normalMs=elapsed*this.speed;
+    if(normalMs<1600)return;
+    const end=boundary(split(text),estimate(elapsed,this.speed));
+    if(end||normalMs>=4000)this.finish();
   }
   finish(){
     const stop=this.stop;
