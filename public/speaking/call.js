@@ -17,7 +17,7 @@ export const demoScenes={
     retry:{english:'Actually, I came here last week.',japanese:'実は先週も来たんだ。'}
   },
   tyler:{
-    first:'Yo, you play anything?',ja:'よっ、なんかゲームやってる？',
+    first:'Yo, do you play anything online?',ja:'よっ、オンラインで何かゲームやってる？',
     hint:{kind:'hint',english:'I play',japanese:'やってるのは',continuation:'shooters with my friends.',fullJapanese:'友達とシューティングゲームをやってるよ。'},
     mistake:'I plays shooters with my friends.',
     last:'Bet I could beat you.',lastJa:'俺の方が絶対強いって。',
@@ -173,7 +173,7 @@ export class Call {
       const delivery=this.p.delivery?this.p.delivery+' ':'';
       const context=this.opts.continuity||{};
       const tone=context.mood?'Sound '+context.mood+' but keep it subtle. ':'';
-      this.reply(delivery+tone+'Say only the following greeting verbatim, once, in a natural conversational voice. Stop there and wait. No extra words or tools. '+JSON.stringify(nextOpening(this.p.id,undefined,context)));
+      this.reply(delivery+tone+'This is the start of a new call. Say only the following greeting verbatim, once, in a natural conversational voice. Stop there and wait. No extra words or tools. '+JSON.stringify(nextOpening(this.p.id,undefined,context)));
     };
     this.greeting=setTimeout(greet,3000);
   }

@@ -566,6 +566,35 @@ test('both call models leave pacing to the conversation for every partner',()=>{
   }
 });
 
+test('a new call never opens mid-topic, even after a prior call or a change in mood',async()=>{
+  const {openingLines,nextOpening}=await import('../public/speaking/openings.mjs');
+  const {reviewRequest}=await import('../public/speaking/consider.mjs');
+  for(const p of people){
+    const history=new Map();
+    const storage={getItem:k=>history.get(k),setItem:(k,v)=>history.set(k,v)};
+    let previous;
+    for(const context of [{},{returning:true},{bond:'strained'},{bond:'repairing'},{returning:true,bond:'resolved'}]){
+      const lines=openingLines(p.id,context);
+      for(const line of lines){
+        assert.match(line,/^(?:Hi|Hey|Hello|Yo)\b/);
+        assert.doesNotMatch(line,/\b(?:song|sing|that|ping|wrecked|timing|plan|news|idea|debate|again today|as I said)\b/i);
+        if(context.returning)assert.doesNotMatch(line,/first time|nice to meet you|I'm Alina/i);
+      }
+      const line=nextOpening(p.id,storage,context);
+      assert.ok(lines.includes(line));
+      assert.notEqual(line,previous);
+      previous=line;
+    }
+    for(const consider of [false,true]){
+      assert.match(sessionFor(p,{consider,memory:'They discussed a song.'}).instructions,/For a simple hello, greet them back and wait/);
+    }
+    const draft={text:'Hey, how are you?'};
+    const review=recent=>reviewRequest('1',draft,p,{translation:'Hi!',recent}).response.instructions;
+    assert.match(review([]),/start of a new call/);
+    assert.doesNotMatch(review([{speaker:p.name,text:'Hey!'}]),/start of a new call/);
+  }
+});
+
 test('all partners have varied brief greetings without a required question',async()=>{
   const {openings,nextOpening}=await import('../public/speaking/openings.mjs');
   const history=new Map();
