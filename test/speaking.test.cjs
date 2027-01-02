@@ -86,7 +86,9 @@ test('all eleven partners use manual end-of-turn for both realtime models',()=>{
   assert.equal(new Set(people.map(p=>p.voice)).size,9);
   for(const p of people) {
     const s=sessionFor(p,{voice:'fake',model:'invalid',speed:50});
-    assert.equal(s.model,'gpt-realtime-2.1-mini');
+    assert.equal(s.model,'gpt-realtime-2.1');
+    assert.equal(sessionFor(p,{}).model,'gpt-realtime-2.1');
+    assert.equal(sessionFor(p,{model:'gpt-realtime-2.1-mini'}).model,'gpt-realtime-2.1-mini');
     assert.equal(s.audio.output.voice,p.voice);
     assert.equal(s.audio.output.speed,p.speed);
     assert.equal(s.audio.input.turn_detection,null);

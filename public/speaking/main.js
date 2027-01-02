@@ -42,6 +42,12 @@ const versionInterval=5*60*1000;
 setInterval(checkVersion,versionInterval);
 let config={},error='',historyList=[],storage=true;
 let prefs=JSON.parse(localStorage.getItem('speaking-options')||'{}');
+const modelChoices=['gpt-realtime-2.1','gpt-realtime-2.1-mini'];
+// Move existing mini settings once. Later choices, including mini, persist.
+if(!prefs.modelRevision||!modelChoices.includes(prefs.model)){
+  prefs.model=modelChoices[0];
+  prefs.modelRevision=1;
+}
 if(prefs.replyMode!=='direct')prefs.replyMode='consider';
 // Older versions stored the standard voice even when only changing hint timing.
 if(!prefs.voiceRevision){
@@ -111,7 +117,7 @@ function select(key,label,options,value){
 }
 function settings(){
   modal('通話の設定',`
-  ${select('model','会話モデル',(config.models||['gpt-realtime-2.1-mini','gpt-realtime-2.1']).map(v=>[v,v.endsWith('mini')?'Realtime 2.1 mini':'Realtime 2.1']),prefs.model)}
+  ${select('model','会話モデル',(config.models||modelChoices).map(v=>[v,v.endsWith('mini')?'Realtime 2.1 mini':'Realtime 2.1']),prefs.model)}
   ${select('replyMode','返事のしかた',[['consider','ひと呼吸おいて話す'],['direct','すぐに話す']],prefs.replyMode)}
   <p>「ひと呼吸おいて話す」は、先に返事の文を作ってから声にします。待ち時間とAPI料金が増える場合があります。</p>
   ${select('speed','話す速さ',[[0,'相手に合わせる'],[.85,'ゆっくり'],[1,'ふつう'],[1.1,'速め']],prefs.speed)}
@@ -164,6 +170,7 @@ function prepare(){
   modal(p.name+'と話す',`
     <div class="profile">${avatar(p)}<div><b>${p.role}</b> <small>${p.level}</small><p>${p.topics}</p></div></div>
     ${p.intro?`<p class="scene-intro">${esc(p.intro)}</p>`:''}
+    ${config.openai&&prefs.model===modelChoices[0]?'<p class="accent">Realtime 2.1（通常版）・ miniより料金が高くなります。設定で変更できます。</p>':''}
     ${prefs.replyMode==='consider'?'<p class="accent">ひと呼吸おいて話す ・ 文章と音声を別々に作るため、待ち時間とAPI料金が増える場合があります。</p>':''}
     <p>「長押しで話す」を押したまま話し、話し終えたら指を離します。押している間は黙っても大丈夫です。開始から3秒以内に押さなければ${p.name}から話しかけます。</p>
     <p>「どういう意味？」「What does that mean?」か右上の本のボタンで、英文と訳を確認できます。</p>
